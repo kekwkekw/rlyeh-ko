@@ -39,6 +39,47 @@ internal static class ImageCatalogChecks
             var dimensions = Entry(""); dimensions.Width = 2; Write(dimensions);
             check(Rejected(), "cropped sprite exports cannot silently change the original canvas");
             Write(Entry(""));
+            var first = Entry(""); first.SourceSignature = new string('0', 16384);
+            var second = Entry(""); second.SourceSignature = new string('f', 16384);
+            Write(first, second);
+            catalog = ImageCatalog.Load(directory);
+            check(catalog.Find("sprite", "theme_title", 1, 1, "") == null &&
+                catalog.Find("sprite", "theme_title", 1, 1, "", new byte[8192])?.Entry.SourceSignature == first.SourceSignature &&
+                catalog.Find("sprite", "theme_title", 1, 1, "", Enumerable.Repeat((byte)255, 8192).ToArray())?.Entry.SourceSignature == second.SourceSignature,
+                "same name and size require matching source pixels; missing identity never selects a banner");
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", Enumerable.Repeat((byte)128, 8192).ToArray()) == null,
+                "unknown source pixels retain original rather than closest unrelated banner");
+            var red = ImageCatalog.CreateSignature(new byte[] { 255, 0, 0, 255 }, 1, 1, 16, 16, 0, 0);
+            check(red.Take(30 * 64 * 4).All(x => x == 0) && red[30 * 64 * 4] == 255 && red[30 * 64 * 4 + 3] == 255,
+                "native bottom-up atlas offset is reconstructed without stretching cropped sprites");
+            var invisible = ImageCatalog.CreateSignature(new byte[] { 255, 42, 190, 0 }, 1, 1, 1, 1, 0, 0);
+            check(invisible.All(x => x == 0), "transparent source RGB does not affect visual identity");
+            first.SourcePixelHash = new string('0', 64); second.SourcePixelHash = new string('f', 64);
+            Write(first, second); catalog = ImageCatalog.Load(directory);
+            check(catalog.Find("sprite", "theme_title", 1, 1, "") == null &&
+                catalog.Find("sprite", "theme_title", 1, 1, "", new byte[8192], second.SourcePixelHash)?.Entry.SourcePixelHash == second.SourcePixelHash,
+                "exact source pixels take precedence; no source evidence never selects an image");
+            check(ImageCatalog.CreatePixelHash(new byte[] {255,42,190,0},1,1,1,1,0,0) ==
+                ImageCatalog.CreatePixelHash(new byte[] {0,0,0,0},1,1,1,1,0,0), "exact identity ignores only invisible RGB");
+            var gpuNoise = new byte[8192]; Array.Fill(gpuNoise, (byte)1, 0, 800);
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", gpuNoise, new string('1',64))?.Entry.SourcePixelHash == first.SourcePixelHash,
+                "bounded low-level GPU decode noise can match the same source artwork");
+            gpuNoise[4101] = 6;
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", gpuNoise, new string('1',64)) != null,
+                "sparse DXT5 color decoder differences remain within the mean bound");
+            gpuNoise[4100] = 9;
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", gpuNoise, new string('1',64)) == null,
+                "a local artwork change outside GPU tolerance rejects even a low average difference");
+            var alphaChange = new byte[8192]; alphaChange[3] = 3;
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", alphaChange) == null,
+                "alpha changes are not treated as compressed color decoder noise");
+            var manyColorChanges = new byte[8192];
+            for (int i = 0; i < 129; i++) manyColorChanges[i * 4] = 3;
+            check(catalog.Find("sprite", "theme_title", 1, 1, "", manyColorChanges) == null,
+                "widespread color changes reject despite a small global average");
+            Write(Enumerable.Range(0, 300).Select(i => Entry("test:" + i)).ToArray());
+            check(ImageCatalog.Load(directory).Count == 300, "expanded catalogs load with deduplicated PNG payloads");
+            Write(Entry(""));
             byte[] corrupt = png.ToArray(); corrupt[^1] ^= 1;
             File.WriteAllBytes(Path.Combine(directory, "files", hash + ".png"), corrupt);
             check(Rejected(), "modified PNG bytes are rejected before Unity decoding");

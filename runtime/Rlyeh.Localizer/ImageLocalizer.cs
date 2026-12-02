@@ -29,9 +29,12 @@ internal sealed class ImageLocalizer
     private readonly Dictionary<int, string> scopes = new();
     private readonly Dictionary<string, Texture2D> textures = new();
     private readonly Dictionary<(int, string), SpritePair> sprites = new();
+    private readonly Dictionary<(int, string), (Sprite Source, ImageCatalog.Asset? Asset)> resolved = new();
     private readonly Dictionary<int, Sprite> originalSprites = new();
     private readonly Dictionary<int, Texture> originalTextures = new();
     private readonly HashSet<string> logged = new();
+    private readonly Dictionary<int, (Object Source, byte[]? Signature, string PixelHash)> signatures = new();
+    private readonly Dictionary<int, (Object Source, HideFlags Flags)> pinnedSources = new();
     private bool applying;
     private float nextPrune;
     internal bool Enabled { get; private set; }
@@ -94,8 +97,11 @@ internal sealed class ImageLocalizer
         value = Original(value);
         rawViews[view.GetInstanceID()] = new() { View = view, Original = value };
         if (!Enabled || !value || view.uvRect != new Rect(0, 0, 1, 1)) return;
-        var asset = catalog.Find("texture", value!.name, value.width, value.height, "");
+        var asset = catalog.Find("texture", value!.name, value.width, value.height, "",
+            catalog.NeedsSignature("texture", value.name, value.width, value.height, "") ? Signature(value, null) : null,
+            signatures.GetValueOrDefault(value.GetInstanceID()).PixelHash);
         if (asset == null) return;
+        Pin(value);
         Texture? translated = Load(asset);
         if (!translated) return;
         originalTextures[translated!.GetInstanceID()] = value;
@@ -132,8 +138,17 @@ internal sealed class ImageLocalizer
     {
         if (!original) return original;
         var rect = original!.rect;
-        var asset = catalog.Find("sprite", original.name, (int)rect.width, (int)rect.height, scope);
+        var selectionKey = (original.GetInstanceID(), scope);
+        if (!resolved.TryGetValue(selectionKey, out var selected) || selected.Source != original)
+        {
+            var match = catalog.Find("sprite", original.name, (int)rect.width, (int)rect.height, scope,
+                catalog.NeedsSignature("sprite", original.name, (int)rect.width, (int)rect.height, scope) ? Signature(original.texture, original) : null,
+                signatures.GetValueOrDefault(original.GetInstanceID()).PixelHash);
+            resolved[selectionKey] = selected = (original, match);
+        }
+        var asset = selected.Asset;
         if (asset == null) return original;
+        Pin(original); Pin(original.texture);
         var key = (original.GetInstanceID(), asset.Entry.Key);
         if (sprites.TryGetValue(key, out var pair) && pair.Original == original && pair.Replacement && pair.Replacement.texture)
             return pair.Replacement;
@@ -148,6 +163,69 @@ internal sealed class ImageLocalizer
         originalSprites[replacement.GetInstanceID()] = original;
         if (logged.Add(asset.Entry.Key)) plugin.Log.LogInfo($"IMAGE applied scope={scope} name={original.name} size={rect.width}x{rect.height}");
         return replacement;
+    }
+    // Managed references alone do not keep original Unity assets alive across UnloadUnusedAssets.
+    // Keep originals restorable while a captured UI view can still use them, including inactive views.
+    private void Pin(Object source)
+    {
+        if (!source || pinnedSources.ContainsKey(source.GetInstanceID())) return;
+        pinnedSources[source.GetInstanceID()] = (source, source.hideFlags);
+        source.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+    }
+    private void ReleaseUnusedPins()
+    {
+        var used = new HashSet<int>();
+        void SpriteUsed(Sprite? sprite)
+        {
+            if (!sprite) return;
+            used.Add(sprite!.GetInstanceID());
+            if (sprite.texture) used.Add(sprite.texture.GetInstanceID());
+        }
+        foreach (var view in views.Values) { SpriteUsed(view.Original); SpriteUsed(view.OriginalOverride); }
+        foreach (var view in rawViews.Values) if (view.Original) used.Add(view.Original!.GetInstanceID());
+        foreach (int id in pinnedSources.Keys.Where(id => !used.Contains(id)).ToArray())
+        {
+            var pin = pinnedSources[id];
+            if (pin.Source) pin.Source.hideFlags = pin.Flags;
+            pinnedSources.Remove(id);
+        }
+    }
+    private byte[]? Signature(Texture source, Sprite? sprite)
+    {
+        Object identity = sprite ? sprite! : source;
+        int id = identity.GetInstanceID();
+        if (signatures.TryGetValue(id, out var cached) && cached.Source == identity) return cached.Signature;
+        byte[]? result = null; string pixelHash = "";
+        RenderTexture? temp = null; Texture2D? copy = null;
+        var previous = RenderTexture.active; bool previousSrgb = GL.sRGBWrite;
+        try
+        {
+            if (sprite && sprite!.packed && sprite.packingRotation != SpritePackingRotation.None)
+                throw new NotSupportedException("Rotated packed sprite retains original");
+            var rect = sprite ? sprite!.textureRect : new Rect(0, 0, source.width, source.height);
+            var offset = sprite ? sprite!.textureRectOffset : Vector2.zero;
+            int w = (int)rect.width, h = (int)rect.height;
+            temp = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+            Graphics.Blit(source, temp); RenderTexture.active = temp;
+            copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            copy.ReadPixels(rect, 0, 0, false); copy.Apply(false, false);
+            byte[] bytes = copy.GetRawTextureData().ToArray();
+            result = ImageCatalog.CreateSignature(bytes, w, h, sprite ? (int)sprite!.rect.width : w,
+                sprite ? (int)sprite!.rect.height : h, (int)offset.x, (int)offset.y);
+            pixelHash = ImageCatalog.CreatePixelHash(bytes, w, h, sprite ? (int)sprite!.rect.width : w,
+                sprite ? (int)sprite!.rect.height : h, (int)offset.x, (int)offset.y);
+            if (plugin.TraceCatalog) plugin.Log.LogInfo($"IMAGE identity name={identity.name} crop={w}x{h} offset={offset.x},{offset.y} hash={pixelHash} signature={Convert.ToHexString(result).ToLowerInvariant()}");
+        }
+        catch (Exception ex) { plugin.Log.LogWarning($"Image identity {identity.name}: {ex.Message}"); }
+        finally
+        {
+            RenderTexture.active = previous; GL.sRGBWrite = previousSrgb;
+            if (temp) RenderTexture.ReleaseTemporary(temp!);
+            if (copy) Object.Destroy(copy!);
+        }
+        signatures[id] = (identity, result, pixelHash);
+        return result;
     }
     // Future F2 can call this at the chosen screen/scene reload boundary.
     internal void SetEnabled(bool enabled)
@@ -178,6 +256,9 @@ internal sealed class ImageLocalizer
         foreach (int id in views.Where(x => !x.Value.View).Select(x => x.Key).ToArray())
         { views.Remove(id); scopes.Remove(id); }
         foreach (int id in rawViews.Where(x => !x.Value.View).Select(x => x.Key).ToArray()) rawViews.Remove(id);
+        ReleaseUnusedPins();
+        foreach (int id in signatures.Where(x => !x.Value.Source).Select(x => x.Key).ToArray()) signatures.Remove(id);
+        foreach (var key in resolved.Where(x => !x.Value.Source).Select(x => x.Key).ToArray()) resolved.Remove(key);
         foreach (var key in sprites.Where(x => !x.Value.Original || !x.Value.Replacement || !x.Value.Replacement.texture).Select(x => x.Key).ToArray())
         {
             var pair = sprites[key];

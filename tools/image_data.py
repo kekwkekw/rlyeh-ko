@@ -13,13 +13,20 @@ def image_files(root: Path) -> list[Path]:
         return []
     document = json.loads(path.read_text(encoding='utf-8'))
     entries = document.get('entries')
-    if document.get('version') != 1 or not isinstance(entries, list) or len(entries) > 256:
+    if document.get('version') != 1 or not isinstance(entries, list) or len(entries) > 4096:
         raise ValueError('Invalid local image catalog')
     files = {path}
     keys = set()
     total = 0
+    seen_payloads = set()
     for entry in entries:
-        key = tuple(entry.get(k, '') for k in ('scope', 'kind', 'name', 'width', 'height'))
+        key = tuple(entry.get(k, '') for k in ('scope', 'kind', 'name', 'width', 'height')) + (entry.get('sourcePixelHash') or entry.get('sourceSignature', ''),)
+        signature = entry.get('sourceSignature', '')
+        if signature and not re.fullmatch('[0-9a-f]{16384}', signature):
+            raise ValueError('Invalid source image signature')
+        source_hash = entry.get('sourcePixelHash', '')
+        if source_hash and not re.fullmatch('[0-9a-f]{64}', source_hash):
+            raise ValueError('Invalid source pixel hash')
         digest = entry.get('sha256', '')
         if entry.get('kind') not in ('sprite', 'texture') or not entry.get('name') or key in keys:
             raise ValueError('Invalid or duplicate image target')
@@ -35,10 +42,12 @@ def image_files(root: Path) -> list[Path]:
         dimensions = struct.unpack('>II', data[16:24])
         if dimensions != (entry['width'], entry['height']) or not all(1 <= n <= 4096 for n in dimensions):
             raise ValueError('Image canvas does not match the native target')
-        total += len(data)
+        if digest not in seen_payloads:
+            total += len(data)
+            seen_payloads.add(digest)
         files.add(file)
-    if total > 64 * 1024 * 1024:
-        raise ValueError('Local images exceed 64 MiB')
+    if total > 512 * 1024 * 1024:
+        raise ValueError('Local images exceed 512 MiB of unique payloads')
     return sorted(files)
 
 
