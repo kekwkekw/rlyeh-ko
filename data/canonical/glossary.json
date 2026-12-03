@@ -162,6 +162,22 @@
     ]
   },
   {
+    "entry_id": "02d84e7051cb831d77d6",
+    "ja": "黒蹄カリブー",
+    "ko": "검은굽 순록",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "611fdee02c3a3c3f0b2c2cfcd91809669ec2aec438b0a51db990c1f56924aece",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "033fd9ad96cac8120be8",
     "ja": "純朴な少女",
     "ko": "순박한 소녀",
@@ -637,6 +653,23 @@
     ]
   },
   {
+    "entry_id": "0b8ca0fb1d6c7ea207a6",
+    "ja": "伝令のヴァイス",
+    "ko": "전령 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "6199242ee5d50e47fe13e0d771820382a237ddd100d7903785f9b5415ddc2f13",
+    "evidence_source_ids": [
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r145",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r147"
+    ]
+  },
+  {
     "entry_id": "0c1421b92f18fc50a0ee",
     "ja": "語り部",
     "ko": "이야기꾼",
@@ -971,6 +1004,39 @@
     "evidence_hash": "8fac4c4a8d8266de76eccfbbcc2a94149560d1e33d282cf485d3fb60fc5847e7",
     "evidence_source_ids": [
       "live-ui:52C400CE47B2"
+    ]
+  },
+  {
+    "entry_id": "11f552497608552a1a48",
+    "ja": "新人ヴァイス",
+    "ko": "신입 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "9b2b91e22e46fa216c61b28ad5ce9443cde628a662419ac8bcea9acafae06a7f",
+    "evidence_source_ids": [
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r28",
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r32",
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r33",
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r36",
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r43",
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r47",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r55",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r57",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r60",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r119",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r122",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r126",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r167",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r171",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r36",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r80",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r83",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r86"
     ]
   },
   {
@@ -1683,6 +1749,22 @@
     ]
   },
   {
+    "entry_id": "201dae9a7912873d796b",
+    "ja": "第八回TD祭り",
+    "ko": "여덟 번째 TD 축제",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "03c25d0eb531cdd7a274f790c268a09560c48d2f90d89e9ab21e7cf8c25228f4",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "2096a8009e476bf9fc39",
     "ja": "オートマトン",
     "ko": "오토마톤",
@@ -2342,6 +2424,22 @@
     ]
   },
   {
+    "entry_id": "2bfc22c84f767a3d3f6a",
+    "ja": "ブラックサンタ",
+    "ko": "암흑 산타",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "53effe6f711eb3b846a529d79566a1b7a503a37c9fc59af3eff07805b422c095",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "2c051a7fa45f67b6fabc",
     "ja": "無表情の守衛",
     "ko": "무표정한 경비병",
@@ -2396,6 +2494,42 @@
     "evidence_hash": "af5edcf52059b6ecb1c00539ed17ec637d400d7a7a46b07d479772d86ddd978e",
     "evidence_source_ids": [
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:7365451413392446067"
+    ]
+  },
+  {
+    "entry_id": "2d30d6829c19ce384040",
+    "ja": "露店屋のヴァイス",
+    "ko": "노점상 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "9393fbf5d78b839f824f6e7099c4e448b98f449fadf5a2932e9684fa78d50d71",
+    "evidence_source_ids": [
+      "4e400732a1ea0e552725f2504200cd6d1cdea77f7a3be730eeed6a6db17458b1.bytes:-8213566591820355161:g0:r11",
+      "4e400732a1ea0e552725f2504200cd6d1cdea77f7a3be730eeed6a6db17458b1.bytes:-8213566591820355161:g0:r21",
+      "4e400732a1ea0e552725f2504200cd6d1cdea77f7a3be730eeed6a6db17458b1.bytes:-8213566591820355161:g0:r23",
+      "4e400732a1ea0e552725f2504200cd6d1cdea77f7a3be730eeed6a6db17458b1.bytes:-8213566591820355161:g0:r24",
+      "4e400732a1ea0e552725f2504200cd6d1cdea77f7a3be730eeed6a6db17458b1.bytes:-8213566591820355161:g0:r25"
+    ]
+  },
+  {
+    "entry_id": "2d80e34597dcfe7a1c4e",
+    "ja": "黒い月と名状しがたき聖夜",
+    "ko": "검은 달과 형언할 수 없는 성야",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "dbafec9a7ad8ef8c9fabfc54ca5486685ee1ba512bef8b565d2616ec639a5fd9",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -2483,6 +2617,23 @@
     "evidence_hash": "a4c156be41c12e889b1d60143d02a4c38f8a6389e7fadefb0d3635228dd54402",
     "evidence_source_ids": [
       "50dab4d40b5cb9412299d0fffab94d55bb3410a48b97a9552c52679fefd40cc7:-7603657838468563416:g0:r43"
+    ]
+  },
+  {
+    "entry_id": "31da47a0b07ec0c2fee4",
+    "ja": "黄衣の魔女",
+    "ko": "황의를 입은 마녀",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "7a2e37dcb7292ba358bc54f7ca241a160e3d7b4b8da396ccadac9ede31411c0b",
+    "evidence_source_ids": [
+      "1e0d8724087b8acb4166866112d8a4b874aa19a6d72b9651afee368a59b1df81.bytes:2371319896055089519:g0:r110",
+      "1e0d8724087b8acb4166866112d8a4b874aa19a6d72b9651afee368a59b1df81.bytes:2371319896055089519:g0:r151"
     ]
   },
   {
@@ -3553,6 +3704,22 @@
     ]
   },
   {
+    "entry_id": "3d770cb21c8fec236a4c",
+    "ja": "幻影都市カルコサ",
+    "ko": "환영도시 카르코사",
+    "entry_type": "place",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "e6410edba23f62c2670ba345a6e40e3ee0c18c0bfddb5a367f073bf13800b04d",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "3f3bb6d54557e4fe4c87",
     "ja": "シリウス３",
     "ko": "시리우스3",
@@ -3682,6 +3849,22 @@
     "evidence_hash": "2b73c510c8e95c86d1fc0cb78ae189320a09c68b22da71129484b3e793238c6b",
     "evidence_source_ids": [
       "live-ui:52C400CE47B2"
+    ]
+  },
+  {
+    "entry_id": "42fd1ca2606dccc80e0b",
+    "ja": "ミスカトニック大学",
+    "ko": "미스캐토닉 대학",
+    "entry_type": "place",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "a46388290275149a0951420711805ecab4ff7cb8ec0ba0c0f0e0a654ec406d27",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -3815,6 +3998,22 @@
       "fc203f4d61f14b23e6237a5046bf8a883f015f281a3e154d9321feedbe33eda0:3692933555815550285:g0:r134",
       "fc203f4d61f14b23e6237a5046bf8a883f015f281a3e154d9321feedbe33eda0:3692933555815550285:g0:r135",
       "fc203f4d61f14b23e6237a5046bf8a883f015f281a3e154d9321feedbe33eda0:3692933555815550285:g0:r148"
+    ]
+  },
+  {
+    "entry_id": "4446e4fb48ea3065edce",
+    "ja": "クリスマス_イリム",
+    "ko": "이리무",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "866cf9b02c0d0eec93ab25ba6b1fe755bbc6727d1ba38ddad1864539fbfc3287",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -4562,6 +4761,22 @@
     ]
   },
   {
+    "entry_id": "482f2e39e6c25a44b124",
+    "ja": "ブリキの兵士（銃）",
+    "ko": "양철 병사(총)",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "9190e60811502b7351470e906a82d346f933e5325fdc7c188ba4a3f17d41a99e",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "487481d582429e4371b5",
     "ja": "入隊希望のヴァイス",
     "ko": "입대를 희망하는 바이스",
@@ -4599,6 +4814,22 @@
     ]
   },
   {
+    "entry_id": "49381c0f5ec661bac903",
+    "ja": "チュピナ",
+    "ko": "츄피나",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "aa8d91ca3ac3f6bfafe37f7384b6631658dfe1e5eb3cf645d24f728043209ad7",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "49b29a75083dc8c07851",
     "ja": "ドライなヴァイス",
     "ko": "무심한 바이스",
@@ -4619,6 +4850,41 @@
       "544b0ab2890c172b38108b7d7cdb234c4cccc87c8cafbc8be873b072d76a2738:-2675549998946151911:g0:r87",
       "d110139b667a283a2be12607e87fff713da520184a180f93dcce1060e78e310c:-7615025999694788902:g0:r165",
       "d110139b667a283a2be12607e87fff713da520184a180f93dcce1060e78e310c:-7615025999694788902:g0:r170"
+    ]
+  },
+  {
+    "entry_id": "4a8499fb87efa5b0f450",
+    "ja": "リーダー格のヴァイス",
+    "ko": "리더 격인 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "c487f3366eb92892814bb60159c7cf6ff027d02e0b74bb0feac55259ea827c12",
+    "evidence_source_ids": [
+      "d0db64f17e549381b37f71cd7ef5314d7d35896685a35d8403012b83333a2171.bytes:-3419675984859247397:g0:r14",
+      "d0db64f17e549381b37f71cd7ef5314d7d35896685a35d8403012b83333a2171.bytes:-3419675984859247397:g0:r17",
+      "d0db64f17e549381b37f71cd7ef5314d7d35896685a35d8403012b83333a2171.bytes:-3419675984859247397:g0:r23",
+      "d0db64f17e549381b37f71cd7ef5314d7d35896685a35d8403012b83333a2171.bytes:-3419675984859247397:g0:r36",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r30",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r33",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r37",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r46",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r52",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r97",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r106",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r130",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r135",
+      "4e7947ad9803d7aef5053c3c3c0fe04cb18885e695d6a94da3095ec782e42d7d.bytes:3383259660090444299:g0:r148",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r9",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r21",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r27",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r61",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r65",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r79"
     ]
   },
   {
@@ -4863,6 +5129,22 @@
       "fad4a66754762f55f89abff201ec5dac9f27f287f67f85bd806d375435a44824:-1995886771457944547:g0:r150",
       "fad4a66754762f55f89abff201ec5dac9f27f287f67f85bd806d375435a44824:-1995886771457944547:g0:r193",
       "fad4a66754762f55f89abff201ec5dac9f27f287f67f85bd806d375435a44824:-1995886771457944547:g0:r200"
+    ]
+  },
+  {
+    "entry_id": "4e7f4a56ca16de3ce0f0",
+    "ja": "フィネス",
+    "ko": "피네스",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "75620fb3dcc5ae270519f9fef2371163eda4aae20fce7be8510dca3b7844b20f",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -5179,6 +5461,22 @@
       "149db571d19b46b9f4019c006206d40cbbfdfffa18e49088efaa466ef6e32247:-383467246405862400:g0:r82",
       "149db571d19b46b9f4019c006206d40cbbfdfffa18e49088efaa466ef6e32247:-383467246405862400:g0:r85",
       "149db571d19b46b9f4019c006206d40cbbfdfffa18e49088efaa466ef6e32247:-383467246405862400:g0:r91"
+    ]
+  },
+  {
+    "entry_id": "526c344481c088ec4db6",
+    "ja": "ミミクリーギフト",
+    "ko": "미미크리 기프트",
+    "entry_type": "term",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "userdict",
+    "evidence_hash": "1eafe082be37819d3a84597d9f373ccc940eaf882e249755228958b6671c9563",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -5519,6 +5817,28 @@
     ]
   },
   {
+    "entry_id": "583dfd80bbd8b30d1ec7",
+    "ja": "城娘",
+    "ko": "시로무스메",
+    "entry_type": "term",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "userdict",
+    "evidence_hash": "3b927ccbfbafb8fe82e150061db92652ab1787d077e2804f5db3e248184b77e7",
+    "evidence_source_ids": [
+      "1e0d8724087b8acb4166866112d8a4b874aa19a6d72b9651afee368a59b1df81.bytes:2371319896055089519:g0:r40",
+      "1e0d8724087b8acb4166866112d8a4b874aa19a6d72b9651afee368a59b1df81.bytes:2371319896055089519:g0:r41",
+      "1e0d8724087b8acb4166866112d8a4b874aa19a6d72b9651afee368a59b1df81.bytes:2371319896055089519:g0:r53",
+      "1031f5fbb0ab487cf588030dae7f4f4d818bdf01ddc7f1b2ca1de8b056632cc8.bytes:-8727518026980006582:g0:r66",
+      "1031f5fbb0ab487cf588030dae7f4f4d818bdf01ddc7f1b2ca1de8b056632cc8.bytes:-8727518026980006582:g0:r69",
+      "c167001a0ffdae107e14cd24cf4813b7def59d531540c9e1a2542789f31bfab7.bytes:5979756674398481827:g0:r217",
+      "c167001a0ffdae107e14cd24cf4813b7def59d531540c9e1a2542789f31bfab7.bytes:5979756674398481827:g0:r221"
+    ]
+  },
+  {
     "entry_id": "58d611936be3c6280067",
     "ja": "強盗の少女",
     "ko": "강도 소녀",
@@ -5774,6 +6094,22 @@
     ]
   },
   {
+    "entry_id": "5d5dd0b5c4abaa482425",
+    "ja": "クリスマス_フィロス",
+    "ko": "필로스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "b8be7f1ae1d4fca38738fb9c6c2c3d0c0c82682a810a0d5aea6c48a46ca1a3fe",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "5dfd84b92ae42d792e9b",
     "ja": "アーティファクト",
     "ko": "아티팩트",
@@ -5839,6 +6175,36 @@
     "evidence_hash": "cee32aadbf3e268bf242b3ede1d33d3d6dae73688b6b1728bd432ef013c35f95",
     "evidence_source_ids": [
       "f08a2fda04906d13ffa230740dc494c266307aa2d98387e660afec0af36b4ce3:-2409172686891304880"
+    ]
+  },
+  {
+    "entry_id": "5ebcc82b73988603a7b7",
+    "ja": "不気味な邪教徒",
+    "ko": "섬뜩한 사교도",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "f14833354aa55d39c33c8c7fb47318f179b0ba75d45e6ff49690a97eeb5115ce",
+    "evidence_source_ids": [
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r13",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r17",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r20",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r21",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r25",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r27",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r28",
+      "0551af64586bace5f4f1ebe514ea56496a11e148a91fcfe2dc221e2e49652b7a.bytes:3876857265731052150:g0:r34",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r15",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r17",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r22",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r26",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r30",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r34",
+      "796639a45c7d682063815c75399a9a08a31db65a4fe5333306330f897d689753.bytes:4143713643333875465:g0:r38"
     ]
   },
   {
@@ -6406,6 +6772,29 @@
     ]
   },
   {
+    "entry_id": "65d49d5471d72475aba9",
+    "ja": "冷徹なヴァイス",
+    "ko": "냉철한 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "551e2d7b2f89ac42e81d646994661da965871f51e723f240ad3c29d6b0d8cd53",
+    "evidence_source_ids": [
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r16",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r20",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r24",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r27",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r30",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r28",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r43",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r47"
+    ]
+  },
+  {
     "entry_id": "66f49398cbade940585c",
     "ja": "ムルミィ・ゾォム",
     "ko": "무르미 좀",
@@ -6473,6 +6862,22 @@
     "evidence_hash": "1a379ddb233880c491b61497edad898181f84f79647b3266a628ce4bef3aff07",
     "evidence_source_ids": [
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:1371362984864427633"
+    ]
+  },
+  {
+    "entry_id": "699852ea1b0fa06941f0",
+    "ja": "ミスカトニック大学",
+    "ko": "미스캐토닉 대학",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "a46388290275149a0951420711805ecab4ff7cb8ec0ba0c0f0e0a654ec406d27",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -7217,6 +7622,25 @@
     ]
   },
   {
+    "entry_id": "7570fd96a094eb1fe3fa",
+    "ja": "チュパカブラ娘",
+    "ko": "추파카브라 소녀",
+    "entry_type": "term",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "userdict",
+    "evidence_hash": "74fbf99ca7226e1c926d6b222ddc4126bf924ce6700b6977e0ac31721394d719",
+    "evidence_source_ids": [
+      "d60c2a41b15c128123ac1aab60428de95255bc06f8b62ba1bf42c632f8aaedc3.bytes:-986464332837873886:g0:r75",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r22",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r24",
+      "92dabd73917a0903f08a3a4ef19351e0fedc4cd199dfdb068cdb927609f02fd3.bytes:4048580683624853093:g0:r137"
+    ]
+  },
+  {
     "entry_id": "7673fc431605353a1a9e",
     "ja": "夢見の館",
     "ko": "꿈의 저택",
@@ -7299,6 +7723,40 @@
     ]
   },
   {
+    "entry_id": "79226e2dbe1413d42d99",
+    "ja": "中堅ヴァイス",
+    "ko": "중견 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "71173b10a9c46bd708cb670929063828dcbdb4f0017a5cc40b1571d291c57c43",
+    "evidence_source_ids": [
+      "f1e3777c051ab60c353b1407cb6022dc5aae85443e7c7151dedaef3b90f4005b.bytes:2097932206122597388:g0:r34",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r65",
+      "bcee11b52cb721c41608738424779be67f96b57c45aa790654c5c9282778b4e2.bytes:3090335511310061396:g0:r68"
+    ]
+  },
+  {
+    "entry_id": "79355661319290a9df0d",
+    "ja": "ブリキの兵士（剣）",
+    "ko": "양철 병사(검)",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "4f8be505733270396c8fd7c7df0c9dd7a111d61fea016a3a49acce568d45185e",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "795bcc88d67536f8d4c2",
     "ja": "メシツカイ",
     "ko": "하인",
@@ -7325,6 +7783,22 @@
       "c0e0705346d660455e2d14d21f820abc4f0724944491dbd9a1a8b491f19267dd:1147328171699889606:g0:r321",
       "fc4fb20361c3c36edc7ff753664592cd3a6c99603581329d74be69a95ba8f808:237151039843649731:g0:r83",
       "fc4fb20361c3c36edc7ff753664592cd3a6c99603581329d74be69a95ba8f808:237151039843649731:g0:r86"
+    ]
+  },
+  {
+    "entry_id": "797b182e30e19d2f6aa0",
+    "ja": "[白想]イリム",
+    "ko": "[백상] 이리무",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "90ecdd0fa8ce40ab7eba1287950418c544c0616b840708e42eda7f218dbccc89",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -7667,6 +8141,22 @@
     ]
   },
   {
+    "entry_id": "7e82b9931f6662e29e84",
+    "ja": "戦場を編む者フィネス",
+    "ko": "전장을 엮는 자 피네스",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "3fea6d2a0006ef90ac13eff6c347be20f068adbe043449fffd64d6c36ef761e4",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "7ee3a73e8c49b41572b7",
     "ja": "熱血漢の用心棒",
     "ko": "열혈 경호원",
@@ -7793,6 +8283,22 @@
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:-1797862778744772682",
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:1216370580376380008",
       "f08a2fda04906d13ffa230740dc494c266307aa2d98387e660afec0af36b4ce3:7936844740839597312"
+    ]
+  },
+  {
+    "entry_id": "801c8e4465390b4f5e14",
+    "ja": "ヘリのおもちゃ",
+    "ko": "장난감 헬리콥터",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "d0ed25f60718122d4de72adba4e52e68bcac730559fff7116f202c8e08cd0e08",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -8057,6 +8563,24 @@
     ]
   },
   {
+    "entry_id": "8753ff2c2ed72fb7abec",
+    "ja": "ロッティ",
+    "ko": "로티",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "25916d33f9f9923d647333d3c2154ba0d0b10d91c5d7cada8e50b2b8cb543e13",
+    "evidence_source_ids": [
+      "5a31508ad965ac062b64d8047886677f7503a82dcdcd7fc80b65a45be7977ea9.bytes:3867332121920076092:g0:r35",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r56",
+      "8181049406e82a3ce0c357685b94fd37f26659f77689a2600772e269d094d0b2.bytes:-6291938431728008405:g0:r57"
+    ]
+  },
+  {
     "entry_id": "885824bcc66ac39d50d0",
     "ja": "アーフナ",
     "ko": "아프나",
@@ -8186,6 +8710,22 @@
       "1f90067d6e8308d7dc42cd9b7a7e19ec859910060ad0445b86f66bada5d895ec:6169035688040528339:g0:r31",
       "1f90067d6e8308d7dc42cd9b7a7e19ec859910060ad0445b86f66bada5d895ec:6169035688040528339:g0:r39",
       "1f90067d6e8308d7dc42cd9b7a7e19ec859910060ad0445b86f66bada5d895ec:6169035688040528339:g0:r55"
+    ]
+  },
+  {
+    "entry_id": "8c28952e4dbd6c13a640",
+    "ja": "爆祝Bros.",
+    "ko": "폭축 Bros.",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "f6c516557478cff1be2bea817a3b3833b11182264aeec35a6b8d61b1d81264df",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -8725,6 +9265,22 @@
     ]
   },
   {
+    "entry_id": "95d5e5a3b2466530aac6",
+    "ja": "幻影都市カルコサ",
+    "ko": "환영도시 카르코사",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "e6410edba23f62c2670ba345a6e40e3ee0c18c0bfddb5a367f073bf13800b04d",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "95d64438a7d0eea95690",
     "ja": "雷鳴のアクィラ",
     "ko": "뇌명의 아퀼라",
@@ -8826,6 +9382,22 @@
       "live-ui:DDBB1DC0A3A2",
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:-4646559565489998983",
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:2047364074605177320"
+    ]
+  },
+  {
+    "entry_id": "9714c08a1ea165d9f819",
+    "ja": "ナイトメア・トゥルー・クリスマス",
+    "ko": "나이트메어 트루 크리스마스",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "f70e925a0233b56be9cf3f33c8d5fdec0bdcb4fd8cd5c5b1503e8e1f31cc2358",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -8939,6 +9511,22 @@
       "e5f100e2772452e8f43f17d08938fbcbedf66369a8d847f2a88643daaf8996bd:3737028319235731266:g0:r117",
       "e5f100e2772452e8f43f17d08938fbcbedf66369a8d847f2a88643daaf8996bd:3737028319235731266:g0:r268",
       "e5f100e2772452e8f43f17d08938fbcbedf66369a8d847f2a88643daaf8996bd:3737028319235731266:g0:r300"
+    ]
+  },
+  {
+    "entry_id": "986be3e79df29e415320",
+    "ja": "【チュパカブラ娘】チュピナ",
+    "ko": "【추파카브라 소녀】 츄피나",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "c1447853a4c967c1aa7b5539a76da7b8c2f3cebb0f89b778b267c8f9f0abf800",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -9141,6 +9729,22 @@
     ]
   },
   {
+    "entry_id": "9a8b7981cdd88dae62eb",
+    "ja": "チュピナ",
+    "ko": "츄피나",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "aa8d91ca3ac3f6bfafe37f7384b6631658dfe1e5eb3cf645d24f728043209ad7",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "9aa7a54630e1949704a4",
     "ja": "純朴な新入り",
     "ko": "순박한 신입",
@@ -9283,6 +9887,22 @@
     "evidence_hash": "0bc6cc90ded7baa46cbf3991992794d8e1b7ab9e3f0ef0e13e3dd4c2a476ec93",
     "evidence_source_ids": [
       "metadata:19042"
+    ]
+  },
+  {
+    "entry_id": "9cea38bc2fa54221c85a",
+    "ja": "暗黒サンタ",
+    "ko": "암흑 산타",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "9b5be846f1083ac12b53c4674a974d4ec0d0d20c1f5a7f1b1848181261cc7efc",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -9803,6 +10423,24 @@
     ]
   },
   {
+    "entry_id": "a37e6976a269b3831e4c",
+    "ja": "ベテランヴァイス",
+    "ko": "베테랑 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "88fe3b53ed3270158fd9adedbd8185e33515f3d61fad47b10652d7d3fde048f2",
+    "evidence_source_ids": [
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r101",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r102",
+      "6fadbc3f8b65fc8e84814837fbb0ef8bd54d4125cae97856bc629f3d651c4029.bytes:-1958299492453769597:g0:r104"
+    ]
+  },
+  {
     "entry_id": "a530d5643b0de74115e6",
     "ja": "マギス・ワン",
     "ko": "마기스 원",
@@ -9923,6 +10561,22 @@
       "dce62f4477d0ae69c0ba0acfc13aeb1335d3c549d31fc3e40a697b445abb55eb:3095288638889121656:g0:r100",
       "dce62f4477d0ae69c0ba0acfc13aeb1335d3c549d31fc3e40a697b445abb55eb:3095288638889121656:g0:r57",
       "f990d07c799e6ed88119392882043c0d47519286e4e9202b70945ab09c67a637:-9188494147775307427:g0:r166"
+    ]
+  },
+  {
+    "entry_id": "a6c91dd03901e2fd737a",
+    "ja": "戦場を編む者フィネス【黒英傑】",
+    "ko": "전장을 엮는 자 피네스【흑영걸】",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "8c7bfafb65db2b4b0837e6b2127aa2c957dae9b9c731ab0166e93e42bb8e45df",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -10061,6 +10715,22 @@
     ]
   },
   {
+    "entry_id": "ad2f6c9b5783836a13c7",
+    "ja": "ミスルルイエ",
+    "ko": "미스 루루이에",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "412c6fa22a6a180c086b48fe3561812b062994983221dbb312f17a491847f821",
+    "evidence_source_ids": [
+      "1031f5fbb0ab487cf588030dae7f4f4d818bdf01ddc7f1b2ca1de8b056632cc8.bytes:-8727518026980006582:g0:r69"
+    ]
+  },
+  {
     "entry_id": "ad901a1f6d012ba2299c",
     "ja": "明るい黄衣乙女",
     "ko": "명랑한 황의소녀",
@@ -10090,6 +10760,22 @@
     "evidence_hash": "d056e878bc82b27e8366fd3953ea9fe91b2349077a5089a8cd6a491d15f86a28",
     "evidence_source_ids": [
       "live-ui:52C400CE47B2"
+    ]
+  },
+  {
+    "entry_id": "ade76739288bf4605a93",
+    "ja": "フィネス",
+    "ko": "피네스",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "75620fb3dcc5ae270519f9fef2371163eda4aae20fce7be8510dca3b7844b20f",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -11648,6 +12334,22 @@
     ]
   },
   {
+    "entry_id": "c51baae9ad86cceaa6e9",
+    "ja": "暗黒サンタ",
+    "ko": "암흑 산타",
+    "entry_type": "character",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "9b5be846f1083ac12b53c4674a974d4ec0d0d20c1f5a7f1b1848181261cc7efc",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "c51ebe0b29994b4dccdf",
     "ja": "オリヴィア",
     "ko": "올리비아",
@@ -11881,6 +12583,26 @@
     ]
   },
   {
+    "entry_id": "c9528c1ed20bc38b51e4",
+    "ja": "ゲシュペンス島",
+    "ko": "게슈펜스 섬",
+    "entry_type": "place",
+    "scope": "global",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "names",
+    "evidence_hash": "ca2890fbe3d0141b02fb5fd3958d79dd54074a170ce87d5ea1df3175bfd9c699",
+    "evidence_source_ids": [
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r22",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r24",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r56",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r69",
+      "92dabd73917a0903f08a3a4ef19351e0fedc4cd199dfdb068cdb927609f02fd3.bytes:4048580683624853093:g0:r8"
+    ]
+  },
+  {
     "entry_id": "c970d6bfff8e416a8664",
     "ja": "デービー・ジョーンズ・ロッカー",
     "ko": "데이비 존스 로커",
@@ -11912,6 +12634,22 @@
     "evidence_source_ids": [
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:-1797862778744772682",
       "f08a2fda04906d13ffa230740dc494c266307aa2d98387e660afec0af36b4ce3:6932407321344604208"
+    ]
+  },
+  {
+    "entry_id": "c9ff59761b5cd463f45b",
+    "ja": "ご機嫌な酔っ払い",
+    "ko": "기분 좋은 취객",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "8220d5cb55ecc932a92070be7d19d67b2c700a9ccd34f2b2b191a7bd571ab1ec",
+    "evidence_source_ids": [
+      "05595cd42ce01903b7a7e506e6df8d7d44baf8a1ce969fda05c0252a04a8ddbd.bytes:-7570397092514698753:g0:r60"
     ]
   },
   {
@@ -12625,6 +13363,22 @@
     ]
   },
   {
+    "entry_id": "d74e1af0103214857dbe",
+    "ja": "巨大くまのぬいぐるみ",
+    "ko": "거대한 곰 인형",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "fb21f14a9fdf3c7eb86809f70e8312f180f950757fc839214e895f4cbd6f5a1c",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "d797a5493a527070a90e",
     "ja": "魔法ダメージ",
     "ko": "마법 피해",
@@ -13177,6 +13931,54 @@
     ]
   },
   {
+    "entry_id": "dbb599d142d492e37434",
+    "ja": "第八回超TD祭り",
+    "ko": "여덟 번째 초 TD 축제",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "c550b1ab753fe33b6dd3b5006efbc626f67366ea956ab12448dbfbda167288b3",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
+    "entry_id": "dbf4a2b6bf91d6e9bbd9",
+    "ja": "ミスカトニック大学_私",
+    "ko": "미스캐토닉 대학",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "80c9ccfa4b140909c53d9fbdb2563d30bcdfbb0a31253eb1e5e025233c17638b",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
+    "entry_id": "dc0765ace3bd5e4370d0",
+    "ja": "ブラックサンタ",
+    "ko": "암흑 산타",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "53effe6f711eb3b846a529d79566a1b7a503a37c9fc59af3eff07805b422c095",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "dd632caac77611233a7f",
     "ja": "ハイパーボリア",
     "ko": "하이퍼보리아",
@@ -13632,6 +14434,22 @@
     ]
   },
   {
+    "entry_id": "e1171c5bdcb654d3d5d3",
+    "ja": "[護霜]フィロス",
+    "ko": "[호상] 필로스",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "3340a4cdb05f5758bec27d69854b816b4399111f3580227f29a1286de80d04ad",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
+    ]
+  },
+  {
     "entry_id": "e12cd72d0ecfb7d6dfa1",
     "ja": "ルルカ",
     "ko": "루루카",
@@ -13767,6 +14585,27 @@
     ]
   },
   {
+    "entry_id": "e1d130b40c6b215933c5",
+    "ja": "翼を負傷したヴァイス",
+    "ko": "날개를 다친 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "45a0be732bf3207677a2b255e4e4577eeea48609a0cd3b172b5af667d306bede",
+    "evidence_source_ids": [
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r8",
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r10",
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r11",
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r15",
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r16",
+      "516f3a7af3772be3b339d52d5f873d8194caf0fc7edb628414e571d63c8f9539.bytes:-3662491540251766261:g0:r17"
+    ]
+  },
+  {
     "entry_id": "e1decf3bd4de30abf367",
     "ja": "目ざといヴァイス",
     "ko": "눈썰미 좋은 바이스",
@@ -13815,6 +14654,22 @@
     "evidence_source_ids": [
       "live-ui:52C400CE47B2",
       "8ced893e53969c93f05328155768e81fc8fe981361f54d5d4315a3394281a458:-9087194748491984878"
+    ]
+  },
+  {
+    "entry_id": "e317e335e520d847d6a6",
+    "ja": "車のおもちゃ",
+    "ko": "장난감 자동차",
+    "entry_type": "ui",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+    "review_notes": "Verified in 5abb00aa9d Master and/or UTAGE dialogue. Translation proposal reviewed by Codex, not user approved.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "24604ac1c8c81fead4d10bb4bdd3e67d366d8718751995f33ac060784e7ca52c",
+    "evidence_source_ids": [
+      "asset-catalog:5abb00aa9d"
     ]
   },
   {
@@ -15818,6 +16673,22 @@
     ]
   },
   {
+    "entry_id": "f73baff8eb0c8ee1dc72",
+    "ja": "楽しげなヴァイス",
+    "ko": "즐거워하는 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "0c90dea2d2c8115fb5a2efe6ea7ab05992ddf58a93175c5426ac4c9e9f06e3b1",
+    "evidence_source_ids": [
+      "05595cd42ce01903b7a7e506e6df8d7d44baf8a1ce969fda05c0252a04a8ddbd.bytes:-7570397092514698753:g0:r30"
+    ]
+  },
+  {
     "entry_id": "f827eead3de7898c1a72",
     "ja": "シャーリー",
     "ko": "셜리",
@@ -16002,6 +16873,24 @@
       "80425e36e12bacaa500a2fd1703ed1b8cbc856cc50dbab5d6c34dda8e9519abc:-2756809743485726134:g0:r150",
       "80425e36e12bacaa500a2fd1703ed1b8cbc856cc50dbab5d6c34dda8e9519abc:-2756809743485726134:g0:r177",
       "80425e36e12bacaa500a2fd1703ed1b8cbc856cc50dbab5d6c34dda8e9519abc:-2756809743485726134:g0:r183"
+    ]
+  },
+  {
+    "entry_id": "fbee8e19848f10607fea",
+    "ja": "強面のヴァイス",
+    "ko": "험상궂은 바이스",
+    "entry_type": "character",
+    "scope": "speaker",
+    "review_status": "reviewed",
+    "reviewer": "Codex contextual update review, 2026-12-03 (not user-approved)",
+    "review_notes": "Native UTAGE dialogue context reviewed. Compared actual hdTrans 0.9.5 output before/after across all 1637 new lines. Speaker replacements are scoped to labels only; no general prose rewrite.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_hash": "0e6ba6e0df67f0ae4389aaddadb05e17d6d4f1494c0bbc4fdc3b1756e8f18044",
+    "evidence_source_ids": [
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r34",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r39",
+      "07b94701a59d5fdaf4d0fa361a42786277572d2e6bf6b5999ffb78321f70d27c.bytes:-2046061900218245068:g0:r43"
     ]
   },
   {

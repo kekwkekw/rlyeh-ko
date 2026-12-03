@@ -1,0 +1,536 @@
+{
+  "update": "2026-12-03",
+  "sourceCatalog": "5abb00aa9d",
+  "generator": "built-in image_gen; original-preserving masked compositing authorized by user",
+  "existingEntriesPreserved": 675,
+  "assets": [
+    {
+      "auditIndex": 24,
+      "originalPngSha256": "31e8b8fd03f58e0e0f8a1d3b0a46d4c72687c779e298d209a63dbaf2b56ff359",
+      "finalPngSha256": "d122396a7db43f8d1c98dac3e4da4a007f3de6094451010fcb8d2e68946017c6",
+      "nativeSize": [
+        2048,
+        920
+      ],
+      "allowedRegions": [
+        [
+          610,
+          94,
+          1085,
+          345
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "gacha_back",
+          "sourcePixelHash": "febc317cc6575e91566fa5121115683477003a9f888ecf5a45d2bcaf35ffc0ef",
+          "sha256": "d122396a7db43f8d1c98dac3e4da4a007f3de6094451010fcb8d2e68946017c6",
+          "bundle": "294d2375c2873edeec1c5bc4c709f2c5.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "gacha_back",
+          "sourcePixelHash": "febc317cc6575e91566fa5121115683477003a9f888ecf5a45d2bcaf35ffc0ef",
+          "sha256": "d122396a7db43f8d1c98dac3e4da4a007f3de6094451010fcb8d2e68946017c6",
+          "bundle": "294d2375c2873edeec1c5bc4c709f2c5.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 25,
+      "originalPngSha256": "52d44ec8ed7ae16749d7f52458686578d8e4a072d50eb594956376f496d6de35",
+      "finalPngSha256": "5b78fe0b3817ace00ea7b2d5cda86e725f1cf463133940f756424d5d8e3270ef",
+      "nativeSize": [
+        2048,
+        920
+      ],
+      "allowedRegions": [
+        [
+          620,
+          43,
+          1095,
+          299
+        ],
+        [
+          640,
+          488,
+          1145,
+          637
+        ],
+        [
+          1540,
+          492,
+          1687,
+          541
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "gacha_back",
+          "sourcePixelHash": "effd8198f633fe13b54ce35d2028cbcbc0d1a6e0f4945c0b5101c713b80a45e8",
+          "sha256": "5b78fe0b3817ace00ea7b2d5cda86e725f1cf463133940f756424d5d8e3270ef",
+          "bundle": "2966b45eb0e0e9487972f4357afa3b47.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "gacha_back",
+          "sourcePixelHash": "effd8198f633fe13b54ce35d2028cbcbc0d1a6e0f4945c0b5101c713b80a45e8",
+          "sha256": "5b78fe0b3817ace00ea7b2d5cda86e725f1cf463133940f756424d5d8e3270ef",
+          "bundle": "2966b45eb0e0e9487972f4357afa3b47.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 49,
+      "originalPngSha256": "47223717e7d930904e0557b87bc84ff3da74bfffa9f79322e953a493c19d9477",
+      "finalPngSha256": "db56cd66703a809d55e04985d84b38c183e09f9f305c154ab6a415ec17a428ed",
+      "nativeSize": [
+        2048,
+        920
+      ],
+      "allowedRegions": [
+        [
+          620,
+          43,
+          1095,
+          299
+        ],
+        [
+          640,
+          490,
+          1140,
+          637
+        ],
+        [
+          1545,
+          505,
+          1870,
+          555
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "gacha_back",
+          "sourcePixelHash": "5786494608c428af670ac0bd682a93c28abb94b11d6e95f68d668ea438c8222c",
+          "sha256": "db56cd66703a809d55e04985d84b38c183e09f9f305c154ab6a415ec17a428ed",
+          "bundle": "96e95bf8607a9766f33884b653bbba32.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "gacha_back",
+          "sourcePixelHash": "5786494608c428af670ac0bd682a93c28abb94b11d6e95f68d668ea438c8222c",
+          "sha256": "db56cd66703a809d55e04985d84b38c183e09f9f305c154ab6a415ec17a428ed",
+          "bundle": "96e95bf8607a9766f33884b653bbba32.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 96,
+      "originalPngSha256": "1b535867177b395bccb57c1bf9c6b5f86c8549aa7d1e7c7aecf7a93884bad84c",
+      "finalPngSha256": "6432bceac39737f3edcd259b994776c5e09fcabd8db6d66bdb4973360ef3a962",
+      "nativeSize": [
+        2048,
+        920
+      ],
+      "allowedRegions": [
+        [
+          620,
+          43,
+          1095,
+          299
+        ],
+        [
+          640,
+          490,
+          1158,
+          638
+        ],
+        [
+          1540,
+          299,
+          1798,
+          347
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "gacha_back",
+          "sourcePixelHash": "2c8dc8957cbd8cd5c0a96383a283ea1c377f5069fb4a1daabd1577763d8c87cc",
+          "sha256": "6432bceac39737f3edcd259b994776c5e09fcabd8db6d66bdb4973360ef3a962",
+          "bundle": "f9048ef48048260d7ad50dcb8c2d38c7.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "gacha_back",
+          "sourcePixelHash": "2c8dc8957cbd8cd5c0a96383a283ea1c377f5069fb4a1daabd1577763d8c87cc",
+          "sha256": "6432bceac39737f3edcd259b994776c5e09fcabd8db6d66bdb4973360ef3a962",
+          "bundle": "f9048ef48048260d7ad50dcb8c2d38c7.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 34,
+      "originalPngSha256": "bd375410609ccb2850202eabfd499fa596a3790b3c16774529989de61408ab17",
+      "finalPngSha256": "f42a56697a7fb100285fdcb13f6a3616039ff9040d4f3ff87f55c3b486431656",
+      "nativeSize": [
+        524,
+        160
+      ],
+      "allowedRegions": [
+        [
+          16,
+          5,
+          157,
+          36
+        ],
+        [
+          20,
+          45,
+          321,
+          148
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "sprite",
+          "name": "banner1",
+          "sourcePixelHash": "90acf57957cc448bcd6a5a3f8c2205609a8dd6cfa881235948157e9ef0865fe3",
+          "sha256": "f42a56697a7fb100285fdcb13f6a3616039ff9040d4f3ff87f55c3b486431656",
+          "bundle": "5aa993985d862c0adf5da40d57517c94.bytes"
+        },
+        {
+          "kind": "texture",
+          "name": "banner1",
+          "sourcePixelHash": "90acf57957cc448bcd6a5a3f8c2205609a8dd6cfa881235948157e9ef0865fe3",
+          "sha256": "f42a56697a7fb100285fdcb13f6a3616039ff9040d4f3ff87f55c3b486431656",
+          "bundle": "5aa993985d862c0adf5da40d57517c94.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 44,
+      "originalPngSha256": "8a53a7026db6490f05a8dcc1eccecb77c90b68b2b167694c74284b7c1d0a085b",
+      "finalPngSha256": "6a5c5adc87523848a701796108e644f23454ca39d51afe7e7285c230516559fa",
+      "nativeSize": [
+        524,
+        160
+      ],
+      "allowedRegions": [
+        [
+          16,
+          5,
+          157,
+          36
+        ],
+        [
+          18,
+          45,
+          318,
+          149
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "sprite",
+          "name": "banner1",
+          "sourcePixelHash": "d3526dc94cc57de31e9b56f07118f00df82cc98a455fbafcfbd12a369a4a737c",
+          "sha256": "6a5c5adc87523848a701796108e644f23454ca39d51afe7e7285c230516559fa",
+          "bundle": "816668dbc16187eb91b6837c68cb5980.bytes"
+        },
+        {
+          "kind": "texture",
+          "name": "banner1",
+          "sourcePixelHash": "d3526dc94cc57de31e9b56f07118f00df82cc98a455fbafcfbd12a369a4a737c",
+          "sha256": "6a5c5adc87523848a701796108e644f23454ca39d51afe7e7285c230516559fa",
+          "bundle": "816668dbc16187eb91b6837c68cb5980.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 50,
+      "originalPngSha256": "914e3ea7f377c42293610664767f6881a6554bd5df175dd779dce594cb1518b1",
+      "finalPngSha256": "baec9982d204983fc14e665c30e89b2eb51fdf09465abe3b096fd4b52e0dd177",
+      "nativeSize": [
+        524,
+        160
+      ],
+      "allowedRegions": [
+        [
+          16,
+          5,
+          157,
+          36
+        ],
+        [
+          20,
+          45,
+          321,
+          148
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "sprite",
+          "name": "banner1",
+          "sourcePixelHash": "1defc68adb070c0d12b7f3ecc52ea3d117fdfb53171734f4183e65122773c9dc",
+          "sha256": "baec9982d204983fc14e665c30e89b2eb51fdf09465abe3b096fd4b52e0dd177",
+          "bundle": "9ced18d9c3ca28300fd6c0f290a7a964.bytes"
+        },
+        {
+          "kind": "texture",
+          "name": "banner1",
+          "sourcePixelHash": "1defc68adb070c0d12b7f3ecc52ea3d117fdfb53171734f4183e65122773c9dc",
+          "sha256": "baec9982d204983fc14e665c30e89b2eb51fdf09465abe3b096fd4b52e0dd177",
+          "bundle": "9ced18d9c3ca28300fd6c0f290a7a964.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 51,
+      "originalPngSha256": "3f11fac0c08a1f8b32a73731ad41ce876547aaf6bac87fc318ac3a771b4f042d",
+      "finalPngSha256": "7e109edf113925b0016bd5da12e449f8c308693fe5c7d3853551a56bb96b54a1",
+      "nativeSize": [
+        524,
+        160
+      ],
+      "allowedRegions": [
+        [
+          16,
+          5,
+          150,
+          36
+        ],
+        [
+          18,
+          38,
+          351,
+          153
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "sprite",
+          "name": "banner1",
+          "sourcePixelHash": "7f80c6ff6e38ea51e0f75ec988d9ddef40b8c06addb84e855d3e89011993c2b3",
+          "sha256": "7e109edf113925b0016bd5da12e449f8c308693fe5c7d3853551a56bb96b54a1",
+          "bundle": "a3c2913d2683d6cc9de3ec8a735d6298.bytes"
+        },
+        {
+          "kind": "texture",
+          "name": "banner1",
+          "sourcePixelHash": "7f80c6ff6e38ea51e0f75ec988d9ddef40b8c06addb84e855d3e89011993c2b3",
+          "sha256": "7e109edf113925b0016bd5da12e449f8c308693fe5c7d3853551a56bb96b54a1",
+          "bundle": "a3c2913d2683d6cc9de3ec8a735d6298.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 98,
+      "originalPngSha256": "e88bfefe23f454e9b303e7eb9e36da4c178391a8115ad67c565b9758d347da0e",
+      "finalPngSha256": "8f472dd21a4525283d758dfcff5d768e202e38fab1081dc20843e05df1652676",
+      "nativeSize": [
+        524,
+        160
+      ],
+      "allowedRegions": [
+        [
+          16,
+          5,
+          157,
+          36
+        ],
+        [
+          20,
+          45,
+          321,
+          148
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "sprite",
+          "name": "banner1",
+          "sourcePixelHash": "35bdd9614c518aa479eb6b87a07ae54ff59439678126eb57704587cf4c31de79",
+          "sha256": "8f472dd21a4525283d758dfcff5d768e202e38fab1081dc20843e05df1652676",
+          "bundle": "fefca45ce83ba95a0d8ea5a75a635da8.bytes"
+        },
+        {
+          "kind": "texture",
+          "name": "banner1",
+          "sourcePixelHash": "35bdd9614c518aa479eb6b87a07ae54ff59439678126eb57704587cf4c31de79",
+          "sha256": "8f472dd21a4525283d758dfcff5d768e202e38fab1081dc20843e05df1652676",
+          "bundle": "fefca45ce83ba95a0d8ea5a75a635da8.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 56,
+      "originalPngSha256": "b935d84147e5264369ad558c3d217ca408eec6bbcc870507fb24b7385d71ff97",
+      "finalPngSha256": "474c015f9b09f89d7e8638564fb12d184d88a5e27a7d7ba8101a7f956d158f34",
+      "nativeSize": [
+        2048,
+        920
+      ],
+      "allowedRegions": [
+        [
+          280,
+          111,
+          383,
+          592
+        ],
+        [
+          916,
+          44,
+          1027,
+          721
+        ],
+        [
+          255,
+          587,
+          706,
+          774
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "event_back",
+          "sourcePixelHash": "579e1bc45ed6d6eb48f6c186ea10a4d9000008287d5b52e8e8df02bd701bcc70",
+          "sha256": "474c015f9b09f89d7e8638564fb12d184d88a5e27a7d7ba8101a7f956d158f34",
+          "bundle": "c4c6ac2e8f96cd819158fa298ab3051f.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "event_back",
+          "sourcePixelHash": "579e1bc45ed6d6eb48f6c186ea10a4d9000008287d5b52e8e8df02bd701bcc70",
+          "sha256": "474c015f9b09f89d7e8638564fb12d184d88a5e27a7d7ba8101a7f956d158f34",
+          "bundle": "c4c6ac2e8f96cd819158fa298ab3051f.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 144,
+      "originalPngSha256": "5bc99ce73c82f69385739c6055dca8482bbe4cafa704e27bc536f8904d4b3912",
+      "finalPngSha256": "c6f2e3ef27fd04895701fa0144ac8d15dd8844d6c80c9b2ddb49ce7acbb886ca",
+      "nativeSize": [
+        360,
+        360
+      ],
+      "allowedRegions": [
+        [
+          14,
+          96,
+          147,
+          135
+        ],
+        [
+          11,
+          154,
+          312,
+          190
+        ],
+        [
+          223,
+          235,
+          352,
+          277
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "shop_8thtdfes_login",
+          "sourcePixelHash": "7432316802981f232c13dc807fb60430cdf953cf090876d84beed65094ed5584",
+          "sha256": "c6f2e3ef27fd04895701fa0144ac8d15dd8844d6c80c9b2ddb49ce7acbb886ca",
+          "bundle": "344d87bdfe4cb637b91ee056f2c89ac3.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "shop_8thtdfes_login",
+          "sourcePixelHash": "7432316802981f232c13dc807fb60430cdf953cf090876d84beed65094ed5584",
+          "sha256": "c6f2e3ef27fd04895701fa0144ac8d15dd8844d6c80c9b2ddb49ce7acbb886ca",
+          "bundle": "344d87bdfe4cb637b91ee056f2c89ac3.bytes"
+        }
+      ]
+    },
+    {
+      "auditIndex": 159,
+      "originalPngSha256": "6447f4d04cccac4e9ba580aa0d9593896d1d9cf7bad7a490fcd55ddcb7bbc39d",
+      "finalPngSha256": "11be308f097924c2ad052183523191e42fb00004000b8c652cc04cc21ec42e8c",
+      "nativeSize": [
+        1024,
+        256
+      ],
+      "allowedRegions": [
+        [
+          180,
+          22,
+          849,
+          86
+        ],
+        [
+          375,
+          187,
+          649,
+          233
+        ],
+        [
+          60,
+          40,
+          108,
+          83
+        ],
+        [
+          150,
+          3,
+          189,
+          40
+        ],
+        [
+          818,
+          3,
+          856,
+          40
+        ],
+        [
+          915,
+          41,
+          954,
+          83
+        ]
+      ],
+      "outsideAllowedChangedPixels": 0,
+      "registrations": [
+        {
+          "kind": "texture",
+          "name": "Login_tdsp_Logo1",
+          "sourcePixelHash": "fdcdc0a420fc4da5a90750c92602e5892734906b1145fe965dcb458f1de72ef3",
+          "sha256": "11be308f097924c2ad052183523191e42fb00004000b8c652cc04cc21ec42e8c",
+          "bundle": "a8b92b04a38d2cf6e0e46a8f9e5b92ea.bytes"
+        },
+        {
+          "kind": "sprite",
+          "name": "Login_tdsp_Logo1",
+          "sourcePixelHash": "fdcdc0a420fc4da5a90750c92602e5892734906b1145fe965dcb458f1de72ef3",
+          "sha256": "11be308f097924c2ad052183523191e42fb00004000b8c652cc04cc21ec42e8c",
+          "bundle": "a8b92b04a38d2cf6e0e46a8f9e5b92ea.bytes"
+        }
+      ]
+    }
+  ]
+}
