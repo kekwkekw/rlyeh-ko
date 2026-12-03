@@ -1,13 +1,13 @@
 {
   "status": "reviewed",
-  "canonical_revision": "4d024abb53f192529775250559d443fc94e7b0c8dd980dc03bde3500722697f1",
-  "entries": 504,
-  "names": 151,
-  "userdict": 90,
-  "exact": 413,
+  "canonical_revision": "46f6324ee2bbd87666002a369abaa7f2d0d7d6767669933820a2485424789bcd",
+  "entries": 554,
+  "names": 160,
+  "userdict": 93,
+  "exact": 460,
   "files": {
-    "names.txt": "c89a18e40b7424ade1d1ea267e907c8d261e8df1f4a4174e247c20c241775f40",
-    "userdict.txt": "9172132d07f3a4b54a90fcf4452d01a04cdb3e3caceed3abb50258cf32f62ecc",
-    "exact.json": "54433eaf1dda870cea69fac69f803a2362061073b755ff2f6c086590c4bf58ad"
+    "names.txt": "a1f28aa9c860b7d9d279186af40bbe34e8219dbe3c8f22c18e0d6a62a8273a7b",
+    "userdict.txt": "21eaa70427a0a54b63679afe41e956fa1755e35efa4e7e77c166e8d6966acbaa",
+    "exact.json": "406e605379a2df3872d3a9b6bdd77347e50682c10354f67fb2288fc050bbc9ae"
   }
 }

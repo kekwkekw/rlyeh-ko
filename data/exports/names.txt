@@ -41,6 +41,7 @@
 グラン・ヴェルノ	그란 베르노	given
 グリモイータ	그리모이터	given
 ケイオス	카오스	org
+ゲシュペンス島	게슈펜스 섬	place
 サイオン	사이온	given
 シェメラーヌ	셰메라누	given
 シェルン	셰른	given
@@ -61,6 +62,7 @@
 タトゥメ	타투메	given
 ダゴン	다곤	given
 チェイシィ	체이시	given
+チュピナ	츄피나	given
 ティンダロス	틴달로스	org
 テトラ	테트라	given
 ディオネ	디오네	given
@@ -84,10 +86,12 @@
 ヒュプノス	히프노스	given
 ビーネリンデ	비네린데	given
 ピオニー	피오니	given
+フィネス	피네스	given
 フィロス	필로스	given
 フラーナ	프라나	given
 フラーナ＝フリーニ	프라나=프리니	given
 フーシャ	푸샤	given
+ブラックサンタ	암흑 산타	given
 ブラヴァ	브라바	given
 プシュキア	프슈키아	given
 プリゾナ	프리조나	given
@@ -100,6 +104,8 @@
 マリア	마리아	given
 マリア・シュピール	마리아 슈필	given
 ミカエル	미카엘	given
+ミスカトニック大学	미스캐토닉 대학	place
+ミスルルイエ	미스 루루이에	given
 ミャウラ	먀우라	given
 ミューゼ	뮤제	given
 ミーティリー	미티리	given
@@ -137,6 +143,7 @@
 ルーチェ	루체	given
 ルーチェルト	루체르토	given
 レヴナント	레버넌트	given
+ロッティ	로티	given
 ロフィ	로피	given
 ローレン	로렌	given
 ヴァリナ	바리나	given
@@ -144,6 +151,8 @@
 嘆きの谷	탄식의 골짜기	place
 夢見の館	꿈의 저택	place
 幻夢境	환몽경	place
+幻影都市カルコサ	환영도시 카르코사	place
+暗黒サンタ	암흑 산타	given
 猫将軍	고양이 장군	given
 石造都市ルルイエ	석조 도시 루루이에	given
 鉄の墓場	철의 묘지	place

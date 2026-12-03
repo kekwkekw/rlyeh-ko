@@ -3233,15 +3233,6 @@
       "kind": "exact"
     },
     {
-      "id": "bb2bd6337e865a9c308d080e",
-      "scope": "master:OverSkillMasterData:43:text",
-      "source": "[duration]秒間、攻撃力+[0,0,0]%と物理防御力+[0,1,0]%、攻撃対象数とブロック数+5、攻撃毎に<color=yellow><link=\"スタン\">スタン</link></color>値を60蓄積させる",
-      "target": "[duration]초 동안 공격력 +[0,0,0]%, 물리 방어 +[0,1,0]%, 공격 대상 수와 저지 수 +5, 공격마다 <color=yellow><link=\"スタン\">스턴</link></color> 수치를 60 축적한다",
-      "sourceHash": "08ff0e883fc24f04d3e46ad99b82e71527f8145b06af5d1324f02de7bb47782b",
-      "reviewer": "Codex contextual review text-catalog-03 (not user-approved)",
-      "kind": "exact"
-    },
-    {
       "id": "bd3eb76cb53efcbc5715ae1b",
       "scope": "master:AbilityMasterData:2:text",
       "source": "[skilllevel,1,3,攻撃時、<color=yellow><link=\"スタン\">スタン</link></color>値を5蓄積させる]",
@@ -3319,15 +3310,6 @@
       "source": "[skilllevel,1,3,<color=yellow><link=\"大金の地竜トークン\">大金の地竜トークン</link></color>を使役する]\r\n[skilllevel,1,3,攻撃時、現在攻撃力の[0,0,0]%分の追加物理ダメージを与える（追加ダメージは重複しない）]",
       "target": "[skilllevel,1,3,<color=yellow><link=\"大金の地竜トークン\">대금의 지룡 토큰</link></color>을 부린다]\r\n[skilllevel,1,3,공격 시 현재 공격력의 [0,0,0]%만큼 추가 물리 피해를 준다 (추가 피해는 중첩되지 않는다)]",
       "sourceHash": "bb658d789e4890f9122a4464355423ee85d4de5076ded6b20684a2421c327f6c",
-      "reviewer": "Codex contextual review text-catalog-02",
-      "kind": "exact"
-    },
-    {
-      "id": "c07e991cb9128398d9f16bfa",
-      "scope": "master:AbilityMasterData:43:text",
-      "source": "[skilllevel,1,3,通常攻撃とオーバースキル攻撃が範囲攻撃となり、攻撃時に<color=yellow><link=\"スタン\">スタン</link></color>値を15蓄積させる]\r\n[skilllevel,1,3,オーバースキル発動毎に永続で耐久+30%（最大3回まで）]",
-      "target": "[skilllevel,1,3,일반 공격과 오버 스킬 공격이 범위 공격으로 바뀌며, 공격 시 <color=yellow><link=\"スタン\">스턴</link></color> 수치를 15 축적한다]\r\n[skilllevel,1,3,오버 스킬 발동마다 내구도 +30% 영구 증가 (최대 3회)]",
-      "sourceHash": "4135fcb26dd1adb05e39d2465f2b5b8bbbacafa53631cc0cee5a35542ef14195",
       "reviewer": "Codex contextual review text-catalog-02",
       "kind": "exact"
     },
@@ -36792,6 +36774,1887 @@
       "target": "<size=90%>오토 스킬 2</size>\n구심 가속도의 차원 파쇄 강화",
       "sourceHash": "73ee6d9b9d53c83a5234fc1c3df7f6ed219358d7edde6127a39904e452fcd27f",
       "reviewer": "Derived from reviewed entries: text03-d5e808134fdcf9ee0c5b0d9b, text03-05183e6c4bf667e046cefb0d",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-8c92031c6c9c9ac801d359ea",
+      "scope": "master:OverSkillMasterData:43:text",
+      "source": "[duration]秒間、攻撃力+[0,0,0]%と物理防御力+[0,1,0]%、攻撃対象数とブロック数+5、攻撃命中時に<color=yellow><link=\"スタン\">スタン</link></color>値を60蓄積させる近接範囲物理攻撃を行う。非ブロック時は攻撃間隔+30となるが、遠距離範囲魔法攻撃となる",
+      "target": "[duration]초 동안 공격력 +[0,0,0]%, 물리 방어 +[0,1,0]%, 공격 대상 수와 저지 수 +5. 공격 명중 시 <color=yellow><link=\"スタン\">스턴</link></color> 수치를 60 축적하는 근접 범위 물리 공격을 한다. 저지 중이 아닐 때는 공격 간격이 +30이 되지만 원거리 범위 마법 공격으로 바뀐다",
+      "sourceHash": "9b44d1e96bba1809877a186b697c0c44eae8299853282c3f50a021bfa761429e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-afbd435c9334693476a40fdd",
+      "scope": "master:AbilityMasterData:43:text",
+      "source": "[skilllevel,1,3,非スキル発動時、範囲攻撃となり、攻撃時に<color=yellow><link=\"スタン\">スタン</link></color>値を15蓄積させる]\r\n[skilllevel,1,3,オーバースキル発動毎に永続で耐久+50%（最大3回まで）]",
+      "target": "[skilllevel,1,3,스킬 비발동 시 범위 공격을 하며, 공격 시 <color=yellow><link=\"スタン\">스턴</link></color> 수치를 15 축적한다]\r\n[skilllevel,1,3,오버 스킬 발동마다 내구도 +50% 영구 증가 (최대 3회)]",
+      "sourceHash": "7ef8f83182d6d37b8c6b6ae3dfb9104ec256b4c6307d4267f3c51e83c0bdb2f3",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-fdb6072fb5089e50713a35ea",
+      "scope": "master:OverSkillMasterData:101:text",
+      "source": "発動時、指定した範囲内の敵に現在攻撃力の[0,0,0]%分の物理ダメージを与え、\r\n高確率で<color=yellow><link=\"凍結\">凍結</link></color>または<color=yellow><link=\"停止\">停止</link></color>もしくは両状態にし<color=#ffa500>範囲内に前衛がいる場合は最大耐久+[0,1,0]%、攻撃力+[0,2,0]%の効果を15秒間付与する</color=#ffa500>",
+      "target": "발동 시 지정 범위 내 적에게 현재 공격력의 [0,0,0]%만큼 물리 피해를 주고,\r\n높은 확률로 <color=yellow><link=\"凍結\">빙결</link></color> 또는 <color=yellow><link=\"停止\">정지</link></color>, 혹은 두 상태를 함께 부여한다. <color=#ffa500>범위 내에 전위가 있으면 최대 내구도 +[0,1,0]%, 공격력 +[0,2,0]% 효과를 15초 동안 부여한다</color=#ffa500>",
+      "sourceHash": "c0d8aed4e0985eaf222668a5c3810aec71c671627b2032c4d346d6b005908391",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2b95ebe3760fe7d4e2fa73cc",
+      "scope": "master:OverSkillMasterData:102:text",
+      "source": "[duration]秒間、攻撃力+[0,0,0]%、攻撃命中時、高確率で<color=yellow><link=\"凍結\">凍結</link></color>状態にする\r\n凍結状態の敵への与ダメージ+[0,3,0]%",
+      "target": "[duration]초 동안 공격력 +[0,0,0]%, 공격 명중 시 높은 확률로 <color=yellow><link=\"凍結\">빙결</link></color> 상태를 부여한다\r\n빙결 상태인 적에게 주는 피해 +[0,3,0]%",
+      "sourceHash": "051c3b8a54d8e0eab5e6f350b082c4efd12b50bb42069e32c8d2c94aae135751",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b41b37a4232f959b47bbe687",
+      "scope": "master:OverSkillMasterData:103:text",
+      "source": "発動時、指定した範囲内の敵に現在攻撃力の[0,0,0]%分の魔法ダメージを与え、\r\n5秒間高確率で<color=yellow><link=\"恐怖\">恐怖</link></color>状態にする\r\nその後、指定地点に10秒間竜巻を作り出す\r\n（竜巻は0.5秒毎に毎秒攻撃力の[0,1,0]%の魔法ダメージを与え、中央に引き寄せる）",
+      "target": "발동 시 지정 범위 내 적에게 현재 공격력의 [0,0,0]%만큼 마법 피해를 주고,\r\n5초 동안 높은 확률로 <color=yellow><link=\"恐怖\">공포</link></color> 상태를 부여한다\r\n이후 지정 지점에 10초 동안 회오리바람을 생성한다\r\n(회오리바람은 0.5초마다 초당 공격력의 [0,1,0]%만큼 마법 피해를 주고 중앙으로 끌어당긴다)",
+      "sourceHash": "c8341070e223aa12b87b78ba1e8c19dc749723eebbf1f0eda57334cb3bcd3c91",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-63a683cdc13d42a580f5057f",
+      "scope": "master:OverSkillMasterData:104:text",
+      "source": "次回攻撃時のみ攻撃力+[0,0,0]%、中確率で<color=yellow><link=\"暗闇\">暗闇</link></color>状態にし、\r\n自身を大きく後退させる遠距離範囲貫通攻撃を行う\r\n（自身の後退効果は無効化されず、城壁周辺では発動しない）",
+      "target": "다음 공격에 한해 공격력 +[0,0,0]%, 중간 확률로 <color=yellow><link=\"暗闇\">암흑</link></color> 상태를 부여하고,\r\n자신을 크게 후퇴시키는 원거리 범위 관통 공격을 한다\r\n(자신의 후퇴 효과는 무효화되지 않으며 성벽 주변에서는 발동하지 않는다)",
+      "sourceHash": "2305b582ded1cb7f478af1199cb37c868f4062f62da8213f4dbc8eb0d1ae15a1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d6684ae9b6e5562bfc77ff92",
+      "scope": "master:OverSkillMasterData:105:text",
+      "source": "[duration]秒間、攻撃力+[0,0,0]%、攻撃対象数+[0,1,0]、\r\n攻撃命中時、5秒間移動速度-[0,2,0]%の効果を付与する",
+      "target": "[duration]초 동안 공격력 +[0,0,0]%, 공격 대상 수 +[0,1,0],\r\n공격 명중 시 5초 동안 이동 속도 -[0,2,0]% 효과를 부여한다",
+      "sourceHash": "96d86d4a790362c1e2bae4975179d4fa0130f2278b9fa704e4d2a9c67aefbfea",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-65065b850d29451fc6627cf1",
+      "scope": "master:AutoSkillMasterData:101:text",
+      "source": "次回攻撃時のみ攻撃力+[0,0,0]%、攻撃対象数+[0,1,0]、中確率で<color=yellow><link=\"凍結\">凍結</link></color>または<color=yellow><link=\"停止\">停止</link></color>もしくは両状態にする\r\n対象が既に凍結状態の場合は、現在攻撃力の[0,4,0]%分の追加魔法ダメージを与える\r\n（追加ダメージは重複しない）",
+      "target": "다음 공격에 한해 공격력 +[0,0,0]%, 공격 대상 수 +[0,1,0], 중간 확률로 <color=yellow><link=\"凍結\">빙결</link></color> 또는 <color=yellow><link=\"停止\">정지</link></color>, 혹은 두 상태를 함께 부여한다\r\n대상이 이미 빙결 상태라면 현재 공격력의 [0,4,0]%만큼 추가 마법 피해를 준다\r\n(추가 피해는 중복되지 않는다)",
+      "sourceHash": "8e980071ebf7db1f70489e28e9617c7a42ad06fc69956d8a5cf63c37981ae4e5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-60a6e2b1040d8d9bd840c454",
+      "scope": "master:AutoSkillMasterData:102:text",
+      "source": "次回攻撃時のみ攻撃力+[0,0,0]%、攻撃命中時、中確率で<color=yellow><link=\"凍結\">凍結</link></color>状態にする",
+      "target": "다음 공격에 한해 공격력 +[0,0,0]%, 공격 명중 시 중간 확률로 <color=yellow><link=\"凍結\">빙결</link></color> 상태를 부여한다",
+      "sourceHash": "a1ef1f83a69da9651cbcf1d38fdf5db1e0635f1da5e683812f16b0634a731ecf",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a999ea38632dba895c87643c",
+      "scope": "master:AutoSkillMasterData:103:text",
+      "source": "発動時、攻撃力+[0,0,0]%、<color=#ffa500>前衛全ての耐久を攻撃力の[0,1,0]%分回復し、被弾時、物理/魔法防御力が[0,2,0]%増加する効果を10秒間付与する</color=#ffa500>",
+      "target": "발동 시 공격력 +[0,0,0]%, <color=#ffa500>모든 전위의 내구도를 공격력의 [0,1,0]%만큼 회복하고, 피격 시 물리/마법 방어가 [0,2,0]% 증가하는 효과를 10초 동안 부여한다</color=#ffa500>",
+      "sourceHash": "09270626f00fab743216a987a14972f920f60e8039419e9b60a8db1e8ae41b93",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ecc426e61111d6bfd155e134",
+      "scope": "master:AutoSkillMasterData:104:text",
+      "source": "発動時、オーバースキルクールタイムを[0,0,0]%短縮、攻撃力+[0,1,0]%、攻撃速度+[0,2,0]、スキル未発動中低確率で<color=yellow><link=\"死毒\">死毒</link></color>状態にし、\r\n攻撃が3連続攻撃となる効果を10秒間付与する",
+      "target": "발동 시 오버 스킬 쿨타임을 [0,0,0]% 단축하고, 공격력 +[0,1,0]%, 공격 속도 +[0,2,0]. 스킬 비발동 중 낮은 확률로 <color=yellow><link=\"死毒\">사독</link></color> 상태를 부여하며,\r\n공격이 3연속 공격으로 바뀌는 효과를 10초 동안 부여한다",
+      "sourceHash": "cc7794df50f11ad5491df515181c3a170210360a8a64f4d5aa68a7befb99eec5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-18ec131c3e5cd1484d8e353f",
+      "scope": "master:AutoSkillMasterData:105:text",
+      "source": "<color=#ffa500>発動時、風属性の味方ヴァイスのオーバースキルクールタイム-[0,0,0]%\r\n効果時間無制限、味方ヴァイスの最大耐久+[0,2,0]%、攻撃力+[0,3,0]%、物理/魔法被ダメージ-[0,4,0]%、耐久を3秒毎に対象の最大耐久の[0,6,0]%分回復する</color=#ffa500>",
+      "target": "<color=#ffa500>발동 시 바람 속성 아군 바이스의 오버 스킬 쿨타임 -[0,0,0]%\r\n효과 시간 무제한. 아군 바이스의 최대 내구도 +[0,2,0]%, 공격력 +[0,3,0]%, 받는 물리/마법 피해 -[0,4,0]%, 내구도를 3초마다 대상의 최대 내구도의 [0,6,0]%만큼 회복한다</color=#ffa500>",
+      "sourceHash": "295356da351af5d30d3b8d0b2b5c7390f460d2dbfe558c7044f33a30a36de4f8",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-44c0bdeefffb38c3647d73ef",
+      "scope": "master:AbilityMasterData:20101:text",
+      "source": "最大耐久+[0,0,0]%、攻撃力+[0,1,0]%\r\n<color=#ffa500>前衛全ての耐久を3秒毎に現在攻撃力の[0,2,0]%分回復する</color=#ffa500>",
+      "target": "최대 내구도 +[0,0,0]%, 공격력 +[0,1,0]%\r\n<color=#ffa500>모든 전위의 내구도를 3초마다 현재 공격력의 [0,2,0]%만큼 회복한다</color=#ffa500>",
+      "sourceHash": "2d72d097a7f93a3544c920d04811bba26720e5ab11588dd8517f279937c99034",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-11500bac98702933d998f818",
+      "scope": "master:AbilityMasterData:20102:text",
+      "source": "<color=#ffa500>前衛全てに、耐久を3秒毎に対象の現在攻撃力の[0,0,0]%分回復する効果を付与する</color=#ffa500>",
+      "target": "<color=#ffa500>모든 전위에게 내구도를 3초마다 대상의 현재 공격력의 [0,0,0]%만큼 회복하는 효과를 부여한다</color=#ffa500>",
+      "sourceHash": "4d213188079d3ead035b683d5fe01fc88cf1f5406db8af62d45b3d1d1e95fc75",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-258952b6004b666b5b428945",
+      "scope": "master:AbilityMasterData:20103:text",
+      "source": "<color=#ffa500>編成時、カルコサ勢力のオーバースキルクールタイム-[0,0,0]%</color=#ffa500>",
+      "target": "<color=#ffa500>편성 시 카르코사 세력의 오버 스킬 쿨타임 -[0,0,0]%</color=#ffa500>",
+      "sourceHash": "34b915c8179262baa20fff2a7bc0910932162fb91fe4613b536f775d252a0ab2",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e166312f0bec99f19bcb148f",
+      "scope": "master:AbilityMasterData:20104:text",
+      "source": "オーバースキル攻撃命中時、現在攻撃力の[0,0,0]%分の追加貫通ダメージを与える",
+      "target": "오버 스킬 공격 명중 시 현재 공격력의 [0,0,0]%만큼 추가 관통 피해를 준다",
+      "sourceHash": "4f0af820a6b797b7628e9294b0cb931d25bfb83f57a097edc925cc0a3fc37811",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7e77e00c334927b5d2f907cb",
+      "scope": "master:AbilityMasterData:20105:text",
+      "source": "オーバースキル発動後、一度だけ次回オーバースキルクールタイムが[0,0,0]%短縮",
+      "target": "오버 스킬 발동 후 한 번에 한해 다음 오버 스킬 쿨타임을 [0,0,0]% 단축한다",
+      "sourceHash": "68b53c42c65593680a1d04d5bf550366e765295c2ea0d041a87076f6e68834b5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a391e52050f5dc722170ec37",
+      "scope": "master:AbilityMasterData:101:text",
+      "source": "[skilllevel,1,3,常に攻撃対象数+2、範囲攻撃を行う]\r\n[skilllevel,1,3,オート/オーバースキル攻撃命中時、攻撃力が永続で5%増加する（最大50回）]",
+      "target": "[skilllevel,1,3,항상 공격 대상 수 +2, 범위 공격을 한다]\r\n[skilllevel,1,3,오토/오버 스킬 공격 명중 시 공격력이 영구적으로 5% 증가한다 (최대 50회)]",
+      "sourceHash": "06ed65f2eddc86247c6868ed9f6730475e270358cd3a481291589c936a3f9bc2",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-05f07c68fc7c3bf94102d7a4",
+      "scope": "master:AbilityMasterData:102:text",
+      "source": "[skilllevel,1,3,スキル未発動中、攻撃命中時に低確率で5秒間<color=yellow><link=\"凍結\">凍結</link></color>状態にする]",
+      "target": "[skilllevel,1,3,스킬 비발동 중 공격 명중 시 낮은 확률로 5초 동안 <color=yellow><link=\"凍結\">빙결</link></color> 상태를 부여한다]",
+      "sourceHash": "980684f5cd95b113fdd90966c7ad34818cb7c369e896135926f5c2b11db7e292",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b81b84fcae9511448bc676a5",
+      "scope": "master:AbilityMasterData:103:text",
+      "source": "[skilllevel,1,3,<color=#ffa500>戦闘開始時、前衛全てに魔法被ダメージを20回まで90%軽減する効果を付与する</color=#ffa500>]\r\n[skilllevel,1,3,オーバースキル発動毎に永続で耐久+50%（最大3回まで）]",
+      "target": "[skilllevel,1,3,<color=#ffa500>전투 시작 시 모든 전위에게 받는 마법 피해를 20회까지 90% 경감하는 효과를 부여한다</color=#ffa500>]\r\n[skilllevel,1,3,오버 스킬 발동마다 내구도 +50% 영구 증가 (최대 3회)]",
+      "sourceHash": "1af7d25fcfa4aa1d947bac299dd06f1d5685f3e20402ca769ee380bfd4189702",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-47c9bf739691e709e6c4e913",
+      "scope": "master:AbilityMasterData:104:text",
+      "source": "[skilllevel,1,3,ブロックせずに攻撃を行える]\r\n[skilllevel,1,3,初撃後3回攻撃毎に耐久を最大耐久の10%分回復]\r\n[skilllevel,1,3,敵撃破時、5秒間攻撃力+50%]",
+      "target": "[skilllevel,1,3,저지하지 않고도 공격할 수 있다]\r\n[skilllevel,1,3,첫 공격 이후 3회 공격마다 내구도를 최대 내구도의 10%만큼 회복한다]\r\n[skilllevel,1,3,적 처치 시 5초 동안 공격력 +50%]",
+      "sourceHash": "03a463bcf6c4d7278f9d65b64d3d842da07f724ac1d917fc11ead2e9413af103",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4871ade683d8b2065e964f49",
+      "scope": "master:AbilityMasterData:105:text",
+      "source": "[skilllevel,1,3,<color=#ffa500>戦闘開始時、味方ヴァイスの初回オートスキルクールタイム-50%</color=#ffa500>]\r\n[skilllevel,1,3,<color=#ffa500>所持時、味方ヴァイス全ての攻撃力+2%</color=#ffa500>]",
+      "target": "[skilllevel,1,3,<color=#ffa500>전투 시작 시 아군 바이스의 첫 오토 스킬 쿨타임 -50%</color=#ffa500>]\r\n[skilllevel,1,3,<color=#ffa500>보유 시 모든 아군 바이스의 공격력 +2%</color=#ffa500>]",
+      "sourceHash": "c275c3e7473cadc213b99a9a2e4df8ceb5964257c74adcd7859da36bc6746f5b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-36943f1c274ade61825792bf",
+      "scope": "ui",
+      "source": "聖夜の氷華",
+      "target": "성야의 빙화",
+      "sourceHash": "8c77c7f3ddff23d09547eed93e17fcd204d84925863158bee0f0e601729a05f5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d614be8ff2218b241a26a845",
+      "scope": "ui",
+      "source": "凍てつく驚箱",
+      "target": "얼어붙는 깜짝 상자",
+      "sourceHash": "667e7b189897f66605025ca79e1e3a6f24772232ea056409842d3b9f5db6f1ba",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9ba0ca903f98e5ad7d081d8b",
+      "scope": "ui",
+      "source": "黄衣の王権",
+      "target": "황의의 왕권",
+      "sourceHash": "9efce3889c1164b5bb843a905b86d156bc35c0ecbf2de1b6f6fb4b14034a6398",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-61c9ea2fd2df23a05d67e63b",
+      "scope": "ui",
+      "source": "ブラッドハーベスト",
+      "target": "블러드 하베스트",
+      "sourceHash": "b63655cb18cfbcb2dbd6909a9913a65d21f4ea6425e2ba6f98a136e6b8e24f9c",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4134433dbcc9242ee95067a5",
+      "scope": "ui",
+      "source": "戦場の千里眼",
+      "target": "전장의 천리안",
+      "sourceHash": "613775dfebb6e0737c03d8797fd3e49ab7949e99dee69bb35ce4cec9ef2ca4bc",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e2904584b9af7a7f632fdc5e",
+      "scope": "ui",
+      "source": "極光の尖木",
+      "target": "극광의 첨목",
+      "sourceHash": "bc95785ebef9ea2b79ae4d51a0f5bd58ea116b5ce901ca2416ced0015765647f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3c04ab7304ff14434b87f7d2",
+      "scope": "ui",
+      "source": "驚箱群の射出",
+      "target": "깜짝 상자 무리 발사",
+      "sourceHash": "8a6fd569a88c4fbc18b4d8b6ea664e32cbfbdc87079f752fa9582cb9c303367b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-54886c747ee6bd4c1d5fca0d",
+      "scope": "ui",
+      "source": "狂気戯曲の認識阻害膜",
+      "target": "광기 희곡의 인식 저해막",
+      "sourceHash": "d3387f836ae50eb6dff84bf992f6aca0d61f3f3098b1e9a3e1c909d942719ab1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d6adfdf84d166567c7be4efb",
+      "scope": "ui",
+      "source": "ゴートサッカー",
+      "target": "고트 서커",
+      "sourceHash": "b71c55a8a0898505b25107527923d37bbb6a0f4145d09e1ccd4f864dfb81df5a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-776ab30714bc0a375e742a86",
+      "scope": "ui",
+      "source": "フィアナ式飽和攻撃",
+      "target": "피아나식 포화 공격",
+      "sourceHash": "ff417bb8fe0013c7411f9ed79e784a7f8d447dbd30836c7c3ee2e5b7a34670ea",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2bb0166292a21416504d4906",
+      "scope": "ui",
+      "source": "白蝋の灰炎",
+      "target": "백랍의 잿불",
+      "sourceHash": "b95bc0d23ada29538bf5857282c9484cf767ade5165b780c8697c72d7e02b121",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2e9d3632c34ca1b766d5dc89",
+      "scope": "ui",
+      "source": "白き吐息",
+      "target": "하얀 입김",
+      "sourceHash": "e9e1684ca81cb92264c42310d13814a31f2026023f9fb670a3f14d9486a0779a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-43d29d7d69348e68be64a49c",
+      "scope": "ui",
+      "source": "黄衣の絶対位相障壁",
+      "target": "황의의 절대 위상 장벽",
+      "sourceHash": "3824b0281dad54752ae94f55333317a9a9e42e46506ae503f9e3118c3599d25e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d9e488ea6a4e0713c6a23897",
+      "scope": "ui",
+      "source": "ブラッド・サッキング",
+      "target": "블러드 서킹",
+      "sourceHash": "01dd28d27065d83e8e56e21f6e8fb6ac9cfd1caf01c1f8a27cbc710a0632a17f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-fcf58db7390c5025ec5d010b",
+      "scope": "ui",
+      "source": "防衛陣形！",
+      "target": "방어 진형!",
+      "sourceHash": "55fa2403bdf8b7108ce2f9d9df93eb8ba5ce453b697b11dccbea294597fe234a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-f8111f86e433a8092715f681",
+      "scope": "ui",
+      "source": "・状態異常無効\r\n・近接はノックバック攻撃\r\n・攻撃した敵の即死耐性を10秒間20減少\r\n・敵を撃破するたびに、自身のHPを5%回復し、攻撃力が10%上昇（「悪い子」を自分の籠や地獄へと連れ去ったりする要素）\r\n\r\n特殊行動\r\n・全ての敵に魔法ダメージを与え、低確率で即死させる\r\n　現在耐久が20%以下の敵に攻撃した場合、高確率で即死させる",
+      "target": "・상태 이상 무효\r\n・근접 공격은 넉백 공격\r\n・공격한 적의 즉사 내성을 10초 동안 20 감소\r\n・적을 처치할 때마다 자신의 HP를 5% 회복하고 공격력이 10% 상승 (「나쁜 아이」를 자신의 바구니나 지옥으로 데려가는 요소)\r\n\r\n특수 행동\r\n・모든 적에게 마법 피해를 주고 낮은 확률로 즉사시킨다\r\n　현재 내구도가 20% 이하인 적을 공격하면 높은 확률로 즉사시킨다",
+      "sourceHash": "df57fee9c3fa49fbae5b9bfaf1fc67503551b04c422c158f221605b351b79b0b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ab674c78fc3e59dc38ca1821",
+      "scope": "ui",
+      "source": "物理攻撃を受ける度、物理防御力が減少（攻撃される度弱体化していく）",
+      "target": "물리 공격을 받을 때마다 물리 방어가 감소한다 (공격받을 때마다 약해진다)",
+      "sourceHash": "a1c91f22a4ab6baec6d973ae3503d3bfdebc03880296564da5b03b918447cf7c",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e221db79128d8fec3fd6f6c4",
+      "scope": "ui",
+      "source": "攻撃をした敵の物理防御を５秒間10%減少",
+      "target": "공격한 적의 물리 방어를 ５초 동안 10% 감소시킨다",
+      "sourceHash": "9a115035b9c81e2cfb014bfe3ac9138f75d95850f908c3e5ea0cf40e48296b40",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-10aa2227272fe77af7f1f159",
+      "scope": "ui",
+      "source": "攻撃した周囲にもダメージを与える(範囲攻撃)\r\n低確率で火傷を付与する",
+      "target": "공격한 대상 주변에도 피해를 준다(범위 공격)\r\n낮은 확률로 화상을 부여한다",
+      "sourceHash": "5142f0843ade0f52f6ae8728281138d4f00cfd3d893ff665339a09eab09a1db1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-dc69bf931592f6229870cc4b",
+      "scope": "ui",
+      "source": "攻撃時にランダムな状態異常を付与（猛毒/凍結/火傷/石化）\r\n自身とブラックサンタ（第一形態、第二形態）が猛毒/凍結/火傷/石化状態の敵への与ダメージ10%上昇",
+      "target": "공격 시 무작위 상태 이상을 부여한다 (맹독/빙결/화상/석화)\r\n자신과 암흑 산타(첫 형태, 두 번째 형태)가 맹독/빙결/화상/석화 상태인 적에게 주는 피해가 10% 상승한다",
+      "sourceHash": "317492b667fa5174725e0777c0793c3142396e613c72165e9f3d1c278eb1c906",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-55027dd0e31fc24d24399bec",
+      "scope": "ui",
+      "source": "常に攻撃力+200%\r\n攻撃時、自身と相手にスタン値20蓄積(攻撃手段が頭突きなので自身も反動で喰らう)",
+      "target": "항상 공격력 +200%\r\n공격 시 자신과 상대에게 스턴 수치를 20 축적한다(박치기로 공격하므로 자신도 반동을 받는다)",
+      "sourceHash": "343fb93976854c71cdd43964314318ef38f3e3cdd5a029fb7b68d3e301552ec7",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c534da74b213b2c043fbe6cf",
+      "scope": "ui",
+      "source": "攻撃時に対象の攻撃力と物理防御を5％減少させ、自身の攻撃力を5%上昇(永続)",
+      "target": "공격 시 대상의 공격력과 물리 방어를 5％ 감소시키고 자신의 공격력을 5% 증가시킨다(영구)",
+      "sourceHash": "cab3e23ac83d7fc2c2acbf3450064682968c94be5e819ee12bc683e1a1d29358",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-1c84fbadb7b015cf8b8e5236",
+      "scope": "ui",
+      "source": "攻撃時、高確率で凍結付与\r\n凍結状態の敵への与ダメージが30%上昇",
+      "target": "공격 시 높은 확률로 빙결 부여\r\n빙결 상태인 적에게 주는 피해가 30% 상승한다",
+      "sourceHash": "2bd30fa7136354f0d51e60f5c7ba26317acb9662e5190fac48d7749238d74af0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-27a1252e20272885ecc2a9a0",
+      "scope": "ui",
+      "source": "攻撃時、高確率で恐怖状態付与\r\n戦闘開始時、味方全体に魔法被ダメージを5回まで90%軽減する効果を付与する",
+      "target": "공격 시 높은 확률로 공포 상태 부여\r\n전투 시작 시 아군 전체에게 받는 마법 피해를 5회까지 90% 경감하는 효과를 부여한다",
+      "sourceHash": "c24d3b951e18443c3f9c69dceefafbaeae5931a2d21095c53035b869f069a27e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-38519bd1986a28170ddf7f1a",
+      "scope": "ui",
+      "source": "5回攻撃毎に攻撃力+100%、\r\n中確率で暗闇状態にし、自身を大きく後退させる遠距離範囲貫通攻撃を行う",
+      "target": "5회 공격마다 공격력 +100%,\r\n중간 확률로 암흑 상태를 부여하고 자신을 크게 후퇴시키는 원거리 범위 관통 공격을 한다",
+      "sourceHash": "c4e7320916faa49c73a0372dc078e1a249e51e043914d52989c3062d5ebc95d4",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c0e6fa706101c6461e7387f1",
+      "scope": "ui",
+      "source": "味方の最大耐久、攻撃力、物理/魔法防御力を20%上昇させる\r\n一定時間毎に味方全体を5%回復を付与させる",
+      "target": "아군의 최대 내구도, 공격력, 물리/마법 방어를 20% 증가시킨다\r\n일정 시간마다 아군 전체를 5% 회복하는 효과를 부여한다",
+      "sourceHash": "73bb6832db16fbbf004c1f3d355653450f4d4bfd51b3ca537de1df40284407ab",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-19c4c26b8d7d9248568334a0",
+      "scope": "ui",
+      "source": "エトランジェ・コードα",
+      "target": "에트랑제 코드 α",
+      "sourceHash": "6c5b152028f5a4aa6d6f06d5315e1db1877601130775a9bcad4f949e6810c3c1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-af87137529f6c1423319a6ac",
+      "scope": "ui",
+      "source": "無所属の初回オーバースキルクールタイムを20%短縮、攻撃力+200%(トークンを除く)",
+      "target": "무소속의 첫 오버 스킬 쿨타임을 20% 단축하고 공격력 +200%(토큰 제외)",
+      "sourceHash": "71557aff28c69e4a64a4918e75e6b5936c57163cc24949ff3d83210e795bbc81",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-37490e1ed971e40ffb977439",
+      "scope": "ui",
+      "source": "水属性強化α",
+      "target": "물 속성 강화 α",
+      "sourceHash": "3d19e8b2ec98ffed95acc12d4d10084315356f3dc2ac2b417471ea85a9a7d4b3",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-29ec630de349880c5b4721c6",
+      "scope": "ui",
+      "source": "水属性の攻撃速度+100%、凍結状態の敵への与ダメージ+100%(トークンを除く)",
+      "target": "물 속성의 공격 속도 +100%, 빙결 상태인 적에게 주는 피해 +100%(토큰 제외)",
+      "sourceHash": "875664e84e11556dfab45eae1f99203c48843913c1956fbf6a43b8dbeb2deafa",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7b14b4144464a17835a5b050",
+      "scope": "ui",
+      "source": "[護霜]フィロス",
+      "target": "[호상] 필로스",
+      "sourceHash": "c7a6698e5face4ea0bd46821880bb9621c702cb5e2048b673e4e4d721348b90f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d9fb472c75c650b636dfa6da",
+      "scope": "ui",
+      "source": "[白想]イリム",
+      "target": "[백상] 이리무",
+      "sourceHash": "1d525dba7ab83ae5f74bb3f21b65e77611d508d74cb00689ae3911f529d6551f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d3729c951dec5f19eebd713f",
+      "scope": "ui",
+      "source": "幻影都市カルコサ",
+      "target": "환영도시 카르코사",
+      "sourceHash": "dea03aa1d29c8c5c1c465a51d431bddfc95f6038bcc8eec7f6d92a884b19203d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3b8e425211d7eb2390eec08f",
+      "scope": "ui",
+      "source": "【チュパカブラ娘】チュピナ",
+      "target": "【추파카브라 소녀】 츄피나",
+      "sourceHash": "b5c09679f1e38e49d59ee6b7d09a9a347ae2298dda552fb7f855ed7bfbf95ff8",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ab1d5f83e1e39f4d0034e791",
+      "scope": "ui",
+      "source": "チュピナ",
+      "target": "츄피나",
+      "sourceHash": "f0826bfeaf1aabea21571f9c6fd1d23e82faba92f71094064426da99d70b3a92",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-fb8efda47c9d39434e8584d6",
+      "scope": "ui",
+      "source": "フィネス",
+      "target": "피네스",
+      "sourceHash": "3d8e51cd5af9bb315538d4cd85aed4250e80c6e49399d20873d0ccc8f3830edd",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-14dd8f89c549b4b58683d956",
+      "scope": "ui",
+      "source": "戦場を編む者フィネス",
+      "target": "전장을 엮는 자 피네스",
+      "sourceHash": "b5343890aba6cb53783040bf05c520e9be9ad034af48a8139bf7037e37722317",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d46d7eab6acae4bc90a83635",
+      "scope": "ui",
+      "source": "戦場を編む者フィネス【黒英傑】",
+      "target": "전장을 엮는 자 피네스【흑영걸】",
+      "sourceHash": "19b592a174be73d785d95c5f88a2f90a7010e86c490271032682a29a31d30f66",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-68b0a34b2e3d56acc7f2aff2",
+      "scope": "ui",
+      "source": "ミスカトニック大学",
+      "target": "미스캐토닉 대학",
+      "sourceHash": "5fa8b5287ecbeae8bf34ff45aa7e6846d4dbcffd1e3e5b0139ed3f1bcff556da",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-25cd759ee8838fe3ce7e766e",
+      "scope": "ui",
+      "source": "暗黒サンタ",
+      "target": "암흑 산타",
+      "sourceHash": "da2fa825bb10f46fb69111be390af2fbc3811cf601b4827069caa0f6e092fb0a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d52140f6f3ad6a2f4a99c7ee",
+      "scope": "ui",
+      "source": "ブラックサンタ",
+      "target": "암흑 산타",
+      "sourceHash": "229663b2e7304526bc3670fd5a5e2e08c5b4fd09db09fcc722f498855f631a29",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-d44ea7d3dbd0f8e61e8c2618",
+      "scope": "ui",
+      "source": "ブリキの兵士（剣）",
+      "target": "양철 병사(검)",
+      "sourceHash": "47f5c693b3eab5ec61c59a0ac7598f21f8b2e513892a3493e600328fcdc95156",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-06db1ea320670ea20728135e",
+      "scope": "ui",
+      "source": "ブリキの兵士（銃）",
+      "target": "양철 병사(총)",
+      "sourceHash": "a553a4b3a97f3bfd1aef118ad3eb485fd6525e2875801ca431d76278a0b87661",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-55ab693bbbbb8dab2c94341f",
+      "scope": "ui",
+      "source": "車のおもちゃ",
+      "target": "장난감 자동차",
+      "sourceHash": "5e7ac5a2a7c3c97e0a3eda33836f63e619a51a756bda875b6a5d753bb9173b22",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-0cffc6436f358d3c58030f65",
+      "scope": "ui",
+      "source": "巨大くまのぬいぐるみ",
+      "target": "거대한 곰 인형",
+      "sourceHash": "bc58fa5d2d0119e2b5f032e6b3452eb3729cb638ca0cdbf0f9b45d1898dfadd1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2284d7bc0469aa9854a22070",
+      "scope": "ui",
+      "source": "ヘリのおもちゃ",
+      "target": "장난감 헬리콥터",
+      "sourceHash": "5fedee9d6425ff5489526c4ee2e65cd4c9be80726f9c89f35f9d483bd5be8b6b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a45b5481fe3fb599c946460d",
+      "scope": "ui",
+      "source": "爆祝Bros.",
+      "target": "폭축 Bros.",
+      "sourceHash": "7310ec2d018d18eeac1e8e21bcb741926572e1877970b58648aa78d2978386b1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a204743d79a38378231b8f0e",
+      "scope": "ui",
+      "source": "黒蹄カリブー",
+      "target": "검은굽 순록",
+      "sourceHash": "64dfef8a6e4661818af0c15605604690ab5b9391c666c9f784f0af685b544d7f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-bce31c5a9e00a3a2f241a0ac",
+      "scope": "ui",
+      "source": "ナイトメア・トゥルー・クリスマス",
+      "target": "나이트메어 트루 크리스마스",
+      "sourceHash": "2dfca30871758ec3b079ea70f4fd3e2fbeba751829d62aa8cbe26ad634b85558",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-edbfdec9479457a6f6125509",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜",
+      "target": "검은 달과 형언할 수 없는 성야",
+      "sourceHash": "019e32274210f52b185d2b40e595b0a51e523b498e93e4ea7ea3caf0f87a95d0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-8f6d5dcf4cfa11fa008def8e",
+      "scope": "ui",
+      "source": "第八回TD祭り",
+      "target": "여덟 번째 TD 축제",
+      "sourceHash": "62cba1243d76ae1d5688b49125cccff37f855ee1fd4dd1886671ef5d36cd635e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4e825fa94991ae0d74bb02ad",
+      "scope": "ui",
+      "source": "第八回超TD祭り",
+      "target": "여덟 번째 초 TD 축제",
+      "sourceHash": "60586d03e59b1e002305c0765477e9d6dc41aee206f8a97bfee0ee3c06f9a50b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-707d5a7ca204871442419975",
+      "scope": "ui",
+      "source": "召喚券(第八回TD祭り)",
+      "target": "소환권(여덟 번째 TD 축제)",
+      "sourceHash": "36c53b2bd9679357fdaccc85d7515952b8d4642d5abba181c794f6845f92bf8d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a5f63c437d20bfe5a96e47d0",
+      "scope": "ui",
+      "source": "召喚券（第八回TD祭り）",
+      "target": "소환권(여덟 번째 TD 축제)",
+      "sourceHash": "2e6e266425c4bcc59dcb8071291f9df358855b44cb70cbc093f958b6e9eb4d06",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-cac285dca0115de3e4281a77",
+      "scope": "ui",
+      "source": "召喚券(第八回超TD祭り)",
+      "target": "소환권(여덟 번째 초 TD 축제)",
+      "sourceHash": "49ef7abc92e48a82daf3e4ff505a0905558d00fdd22d9bfa0225ec27c5b73a6f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c358fb66fb345e1351d1f305",
+      "scope": "ui",
+      "source": "召喚券（第八回超TD祭り）",
+      "target": "소환권(여덟 번째 초 TD 축제)",
+      "sourceHash": "b64f7e334d8028794d5db06be904325e37f03b007dac56a81f7b27eb456f2079",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2bfa66844221e16b14a2c79c",
+      "scope": "ui",
+      "source": "10連召喚券(第八回TD祭り)",
+      "target": "10연속 소환권(여덟 번째 TD 축제)",
+      "sourceHash": "379a42be790f9b04206ef141955dc75861d69bb7672b39b37462e31bcedc9f5d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-fc4c06bcb825ae48ba03ca9d",
+      "scope": "ui",
+      "source": "10連召喚券（第八回TD祭り）",
+      "target": "10연속 소환권(여덟 번째 TD 축제)",
+      "sourceHash": "c2ec0e9b86ca70864e5e3f4919153bf8506f495f3f84286d70f88c2265ed2832",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4d9d72684127c26037318e1e",
+      "scope": "ui",
+      "source": "10連召喚券(第八回超TD祭り)",
+      "target": "10연속 소환권(여덟 번째 초 TD 축제)",
+      "sourceHash": "277573157f34e866c94701faf7f7aa98201bed17e79bbfb412ea45c52df5098c",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e9841213e5fb77f2c24a5796",
+      "scope": "ui",
+      "source": "10連召喚券（第八回超TD祭り）",
+      "target": "10연속 소환권(여덟 번째 초 TD 축제)",
+      "sourceHash": "0e07ebeb03e502f7f77418a8a4e78c8e6ff495e2b45fe7efba2e340af04034e9",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7a85ff1508abf8c3198acd5b",
+      "scope": "ui",
+      "source": "☆3選択券（第八回超TD祭り）",
+      "target": "☆3 선택권(여덟 번째 초 TD 축제)",
+      "sourceHash": "113701e2b761df27559e2c6782a7b657022361f97995862d4bd85fd46ca41ecd",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-330c94102974a74c9e4d9001",
+      "scope": "ui",
+      "source": "以下の☆3キャラクターの中から一体を選択して入手可能\r\n\r\n<対象キャラクター>\r\n・幻影都市カルコサ\r\n・【チュパカブラ娘】チュピナ\r\n・フィネス",
+      "target": "아래 ☆3 캐릭터 중 한 명을 선택해 획득 가능\r\n\r\n<대상 캐릭터>\r\n・환영도시 카르코사\r\n・【추파카브라 소녀】 츄피나\r\n・피네스",
+      "sourceHash": "8eff09b950ba1df51d68417325068840c627144199d2ec0cf46926ab1de18b34",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-901c220b3939e3967d7f7580",
+      "scope": "ui",
+      "source": "幻影都市カルコサTD祭りコラボ召喚",
+      "target": "환영도시 카르코사 TD 축제 콜라보 소환",
+      "sourceHash": "85993ca5b27f2f6a22f0cbc3ff90dd526e63811a76b2ef6e871c9b253a7d1445",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-8fc05173e7a00e21e3476060",
+      "scope": "ui",
+      "source": "【チュパカブラ娘】チュピナTD祭りコラボ召喚",
+      "target": "【추파카브라 소녀】 츄피나 TD 축제 콜라보 소환",
+      "sourceHash": "83bc84e887d2be1362977ab4a020b34d8ee5fc7474a5a2647f1d973d5a850050",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e13eef4bb6e761e7ffd4c5be",
+      "scope": "ui",
+      "source": "フィネスTD祭りコラボ召喚",
+      "target": "피네스 TD 축제 콜라보 소환",
+      "sourceHash": "ae2486f2817801c212970660f3c894179aa0e43142e9b1e81a87b9a6263bfac5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2203e1f91ff4fd066c77e908",
+      "scope": "ui",
+      "source": "第八回TD祭りCPログボ",
+      "target": "여덟 번째 TD 축제 캠페인 로그인 보너스",
+      "sourceHash": "5a6a77591da9197aa8c3901f48cb35f5593f3c10767e8a9efa502c8a1bacb09f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c06904693b9d0be9c1fc6b91",
+      "scope": "ui",
+      "source": "第八回超TD祭り特別ログインボーナス",
+      "target": "여덟 번째 초 TD 축제 특별 로그인 보너스",
+      "sourceHash": "d760a7f4c9e3c98fb0dfee4d2ec3ae454502b68bbf798eaed83bfbae5e2d9039",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-56d094ab091945d74c699397",
+      "scope": "ui",
+      "source": "<color=#ffd700><size=20>獲得した継承メダルに応じて継承者ランクが上昇します！\r\nランクが上がることで、さまざまな特典を受ける事ができます</color></size>\r\n\r\n<size=18>詳細説明\r\n①継承者ランクは、ショップでの商品購入等で入手できる継承メダルを蓄積することで上昇します\r\n②一度上昇した継承者ランクは下がりませんので、到達すれば常に特典を受けることができます\r\n③20DMMポイント消費＝継承メダル1つ獲得となります\r\n\r\n【特典内容】\r\n・高速バトルの無料実行回数増加\r\n・高速バトルでの獲得コイン増加\r\n・高速バトルでの獲得EXPエナジー増加\r\n・高速バトルでの獲得エナジー・コア増加\r\n・メインストーリーの魔晶ドロップ率増加\r\n・試練の祭壇での挑戦回数増加\r\n・闘技場の無料挑戦回数増加\r\n・プリズンタワーの毎日報酬獲得量増加\r\n・派遣の無料更新回数増加\r\n・アポカリプスモードでのAFドロップ率増加\r\n・残響シアターのプレイ回数増加\r\n\r\n【到達報酬】\r\n①到達した継承者ランク毎に到達報酬を獲得することができます\r\n②各到達報酬は、1回のみ受取る事ができます\r\n\r\n【ループ報酬】\r\n①継承者ランクの上限は16となっており、\r\n　ランク16へ到達した後は継承メダルを一定枚数獲得する毎に、\r\n　特別報酬をメールで受け取ることができます</size>",
+      "target": "<color=#ffd700><size=20>획득한 계승 메달에 따라 계승자 랭크가 상승합니다!\r\n랭크가 오르면 다양한 혜택을 받을 수 있습니다</color></size>\r\n\r\n<size=18>상세 설명\r\n① 계승자 랭크는 상점에서 상품 구매 등으로 얻는 계승 메달을 누적하여 올릴 수 있습니다\r\n② 한 번 오른 계승자 랭크는 내려가지 않으므로 도달한 랭크의 혜택을 계속 받을 수 있습니다\r\n③ 20DMM 포인트 소비＝계승 메달 1개 획득\r\n\r\n【혜택 내용】\r\n・고속 전투 무료 실행 횟수 증가\r\n・고속 전투 코인 획득량 증가\r\n・고속 전투 EXP 에너지 획득량 증가\r\n・고속 전투 에너지 코어 획득량 증가\r\n・메인 스토리 마정 드롭률 증가\r\n・시련의 제단 도전 횟수 증가\r\n・투기장 무료 도전 횟수 증가\r\n・프리즌 타워 일일 보상 획득량 증가\r\n・파견 무료 갱신 횟수 증가\r\n・아포칼립스 모드 AF 드롭률 증가\r\n・잔향 시어터 플레이 횟수 증가\r\n\r\n【도달 보상】\r\n① 계승자 랭크에 도달할 때마다 도달 보상을 획득할 수 있습니다\r\n② 각 도달 보상은 1회만 받을 수 있습니다\r\n\r\n【반복 보상】\r\n① 계승자 랭크 상한은 16이며,\r\n　랭크 16에 도달한 뒤에는 계승 메달을 일정 개수 획득할 때마다\r\n　특별 보상을 우편으로 받을 수 있습니다</size>",
+      "sourceHash": "446952bdef8549dd7e939926985d9f49383c810af64d3dfb427184a6eaf9d51f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-15612db5f0b1877b253f37ac",
+      "scope": "ui",
+      "source": "<color=#ffd700><size=20>異形の都市ルルイエの住人を派遣し、働いてもらう機能です！</size>\r\n派遣先ごとに決められた労働力を消費、時間が経過すれば報酬を獲得できます\r\n労働力は放置報酬などで入手できます</color>\r\n\r\n<size=16.5>詳細説明\r\n①報酬獲得までに必要な時間と報酬は、派遣先のランクによって上昇します\r\n②原石を消費することで、実行中の派遣を即時完了させる事ができます\r\n③派遣先候補は、更新を行うことで再抽選することができます\r\n　再抽選は、1日2回まで無償で実行することができ、\r\n　3回目からも原石を消費することで実行可能です\r\n④派遣ランクは、派遣先のランクに紐づく★を一定数獲得することで上昇します\r\n　派遣ランクが高いほど派遣先候補のランクが上昇し、よりよい報酬を獲得できるようになります</size>",
+      "target": "<color=#ffd700><size=20>이형의 도시 루루이에 주민을 파견하여 일을 맡기는 기능입니다!</size>\r\n파견지마다 정해진 노동력을 소비하며, 시간이 지나면 보상을 받을 수 있습니다\r\n노동력은 방치 보상 등으로 획득할 수 있습니다</color>\r\n\r\n<size=16.5>상세 설명\r\n① 보상을 받을 때까지 필요한 시간과 보상은 파견지 랭크에 따라 증가합니다\r\n② 원석을 소비하여 진행 중인 파견을 즉시 완료할 수 있습니다\r\n③ 파견지 후보는 갱신하여 다시 추첨할 수 있습니다\r\n　재추첨은 1일 2회까지 무료이며,\r\n　3회째부터는 원석을 소비하여 실행할 수 있습니다\r\n④ 파견 랭크는 파견지 랭크에 해당하는 ★을 일정 수 획득하면 상승합니다\r\n　파견 랭크가 높을수록 파견지 후보의 랭크가 올라 더 좋은 보상을 얻을 수 있습니다</size>",
+      "sourceHash": "a72203420847f12b47786f78101f6718c7c1e41d43f3bfd7de9f4d59177db2ed",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-75370fb3a75b0c2bd2e6357f",
+      "scope": "ui",
+      "source": "第8回TD祭",
+      "target": "제8회 TD 축제",
+      "sourceHash": "4a1a69d0b7c7a895fceb99c254d699352f3b1afdb667b0c36c12bafa78b14c9e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a395bede607596f3c401f442",
+      "scope": "ui",
+      "source": "ミミクリーギフト",
+      "target": "미미크리 기프트",
+      "sourceHash": "ed5bd5b71868575df4631123bea1af1e45ed5b4ed1ff11cbbcaf4ac3e0701d06",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-15a7209df59f303afe3fe5d6",
+      "scope": "ui",
+      "source": "6章 第1話",
+      "target": "6장 1화",
+      "sourceHash": "a072a0d7ac8e39adcfe20a21f207422a046c7c7d12dddc64ac82b4d120c006ae",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-af4401a3720e92aec035bed9",
+      "scope": "ui",
+      "source": "6章 第2話",
+      "target": "6장 2화",
+      "sourceHash": "a77ba6645de4b1a9e457259e8861160b415cfc5e1f23844fb710f1a7a3560f05",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-003c3f7d0e5e677ceec08e1b",
+      "scope": "ui",
+      "source": "6章 第3話",
+      "target": "6장 3화",
+      "sourceHash": "7f108f04eda28a176a8b2f38ae924582c484af97643ba03774c762c296450076",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-677cd6920e8bfa53bd0c9ad4",
+      "scope": "ui",
+      "source": "6章 第4話(前半)",
+      "target": "6장 4화(전반)",
+      "sourceHash": "d789706202719f0b5fac9c3a79964d5c38d5b47ccab9083641bb5e662746fa0e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2c37b900ad60c872e7ad1789",
+      "scope": "ui",
+      "source": "6章 第4話(後半)",
+      "target": "6장 4화(후반)",
+      "sourceHash": "255351fd08523ba6033f84ea75a25c8ddb80d88aee917892c0042044b5f57f26",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-0cce79c471496cbbf8c720a9",
+      "scope": "ui",
+      "source": "6章 第5話",
+      "target": "6장 5화",
+      "sourceHash": "b6015e6b2e9170b2d03849a0b97e41fe9961d07c31fab84d627ac81d7d773255",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-96916afc317f66313f450e51",
+      "scope": "ui",
+      "source": "6章 第6話",
+      "target": "6장 6화",
+      "sourceHash": "cbec0603d335a5ce5a0b4a87dac661ec57ccfe053d22b77f58bc6bd3535a7a5a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-0d3e092b8d1bfb08ed4c7f0c",
+      "scope": "ui",
+      "source": "6章 第7話",
+      "target": "6장 7화",
+      "sourceHash": "df588ccb916b7b812beee643ca98b84d021352e1ace4d0981f5bc7ae55e7f64c",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-dbfd8381feb50ba121fd39a3",
+      "scope": "ui",
+      "source": "6章 第8話",
+      "target": "6장 8화",
+      "sourceHash": "e74b5eab5df344fdff203d8e4ea7afcd4d35ea02b587aba7666206818f93c02f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c364476fab0ce60267962a49",
+      "scope": "ui",
+      "source": "6章 第9話",
+      "target": "6장 9화",
+      "sourceHash": "f0529fddcd1a3f0e8c42a93346695071a6368ca79b31378790d2c4662b8d4b84",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9696c0bb0aa03cf5cf1bfa37",
+      "scope": "ui",
+      "source": "6章 第10話",
+      "target": "6장 10화",
+      "sourceHash": "50870d2870a526a2f3c615a759ef85ae86b11c81a59cfd40611593aabf33b7b6",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-59b49e4924f6e2f9b1fa561e",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第1話　前",
+      "target": "검은 달과 형언할 수 없는 성야 1화 전반",
+      "sourceHash": "8dea347de8e623694939c883141648a986819f62285b89468c0448d25f8bb534",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-44ff8c3d1d7da95c714dd2d6",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第1話　後",
+      "target": "검은 달과 형언할 수 없는 성야 1화 후반",
+      "sourceHash": "393ee9e683b0c262b84b8dac5551bb61d7f14ba1387d1003df03cd7464f8eb66",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ed957ceaeff1522ebd20b386",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第2話　前",
+      "target": "검은 달과 형언할 수 없는 성야 2화 전반",
+      "sourceHash": "0ede2904f4ec81d422dcb29cde0d462fd8aee598e1542292449e0b0553f87159",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-1c21ad847782e158e892b587",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第2話　後",
+      "target": "검은 달과 형언할 수 없는 성야 2화 후반",
+      "sourceHash": "76bd0a84f0bedc670f4c6edcb5dd5a1d14de3d4412bd6b1274e1569640e79966",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-33d1f61f2cd31216ce723107",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第3話　前",
+      "target": "검은 달과 형언할 수 없는 성야 3화 전반",
+      "sourceHash": "0f9d55968d652f87b3e25815b10a0b2d2c655e475b10f9eed8bd408f94c7aee3",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2dc73dbe1c8a77c83c8d20aa",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第3話　後",
+      "target": "검은 달과 형언할 수 없는 성야 3화 후반",
+      "sourceHash": "25c38289c97ea4fead16ecb7ccb4baa42f9b313eec269f5cf612d9eace0f4d18",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-649aa37de240f741fdcb829a",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第4話　前",
+      "target": "검은 달과 형언할 수 없는 성야 4화 전반",
+      "sourceHash": "d2afde61f61a1023f598cf7b708ed8f32ffab6d14d4d01033b48252d4a0b319d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-95709a471c6f8802704ffa20",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第4話　後",
+      "target": "검은 달과 형언할 수 없는 성야 4화 후반",
+      "sourceHash": "59472bb8109fdd2feca5223cc6161899fb4a33b0a865b62e109b7c9be98fb255",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9f9897346442fd0b2bab665d",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第5話　前",
+      "target": "검은 달과 형언할 수 없는 성야 5화 전반",
+      "sourceHash": "956a708054d0af98d5f5fb7fe8730fe196c00d2d774747840991eaecf62c5469",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-1b28a87e6d39ae49be7e0d45",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第5話　後",
+      "target": "검은 달과 형언할 수 없는 성야 5화 후반",
+      "sourceHash": "95fa40861838620146bb157584c7172362a9ba67f4e10bc3092fbb91b19aff1f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-41aad91f6d0fb48945ffc18f",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第6話　前",
+      "target": "검은 달과 형언할 수 없는 성야 6화 전반",
+      "sourceHash": "7c69a72367ea18eee751a81ee24c8828ebac85b6460437a036106234c087da15",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ae90878d21a939f03d846611",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第6話　後",
+      "target": "검은 달과 형언할 수 없는 성야 6화 후반",
+      "sourceHash": "63cb51e7a7abaa9c494d702f2cebee738e67e332f2d50f65d5914eee5d93f100",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-f5239f05499f2d18c691a9a7",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第7話　前",
+      "target": "검은 달과 형언할 수 없는 성야 7화 전반",
+      "sourceHash": "fa93240bf029f5c9b78f0836ac977d691cb86374fd804a257687f90d36e5d93d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-72a9b75df09119d2d3278e59",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜　第7話　後",
+      "target": "검은 달과 형언할 수 없는 성야 7화 후반",
+      "sourceHash": "2da2c053b847d02f646357e1d9200102649c0bc32dfed5a574429394f27f36bd",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-57b2eee1df020fde75d676cc",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 E-1",
+      "target": "검은 달과 형언할 수 없는 성야 E-1",
+      "sourceHash": "a719f10d55933cac09194a5d6422fafceef0fcf55518fa91e245899bbfc1d7ea",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4395cd31e36d57fe3640cb9e",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 E-2",
+      "target": "검은 달과 형언할 수 없는 성야 E-2",
+      "sourceHash": "5da13adfe9b705b380f772ee0d2a9b54b63735982eb1484523f1a77491c0e817",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-6e81528ee35eb516c73b6258",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 E-3",
+      "target": "검은 달과 형언할 수 없는 성야 E-3",
+      "sourceHash": "69aa53ea788f116622d3536357b83808a66ceab932f345debe8afc7a4f9f5fde",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-f528b3915a8edc3f8185252d",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 E-4",
+      "target": "검은 달과 형언할 수 없는 성야 E-4",
+      "sourceHash": "59b48cb2cf27923ba90359407ab9286da97ae421c2566bcf9e4c8adaec2585f5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-5449ef5af4df4741e5e41529",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 EX1",
+      "target": "검은 달과 형언할 수 없는 성야 EX1",
+      "sourceHash": "6ae4afb7dfe24d6bf5f5938f86e7f1cca638720e0c6300fa6dfa39a305f88b2e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-cf243962c7e352b8c84fc43c",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 EX2",
+      "target": "검은 달과 형언할 수 없는 성야 EX2",
+      "sourceHash": "bfb916aa0532f6b3c8a7f4ca7ce1246b34e0f5b44e8ab87150f7dfd44b530695",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c1831e49dc2003e9b95d8236",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 EX3",
+      "target": "검은 달과 형언할 수 없는 성야 EX3",
+      "sourceHash": "10147a8b308c15637d502490a16500776ca1f000c827c67e8aa6e002aa5b990b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ec3dc14fdac3a9db39f93947",
+      "scope": "ui",
+      "source": "黒い月と名状しがたき聖夜 EX4",
+      "target": "검은 달과 형언할 수 없는 성야 EX4",
+      "sourceHash": "929e4dd5a4b99b3123eb4669470007507e379d2d350e375f5327b37e03139c95",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-f1fd9eacdce226686984b4cf",
+      "scope": "ui",
+      "source": "2026クリスマス記念パック",
+      "target": "2026크리스마스 기념 팩",
+      "sourceHash": "4967f6f5d5c623f19bbd762354d69e01e8284ad0af8930621faaf06ed90138eb",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-50a41434dfbc43f24f65621e",
+      "scope": "ui",
+      "source": "継承メダル×250\r\n▼特典内容\r\n原石×9000【おまけ】\r\n[護霜]フィロス×1【おまけ】\r\nコイン×11500000【おまけ】\r\nEXPエナジー×10000000【おまけ】\r\nエナジー・コア×1500000【おまけ】",
+      "target": "계승 메달×250\r\r\n▼특전 내용\r\r\n원석×9000【보너스】\r\r\n[호상] 필로스×1【보너스】\r\r\n코인×11500000【보너스】\r\r\nEXP 에너지×10000000【보너스】\r\r\n에너지 코어×1500000【보너스】",
+      "sourceHash": "e528b26db3a00e810d55997f04116223c7e0fa79af56c4af3454a16d343bf22f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-def2e1249a721cb68a09b581",
+      "scope": "ui",
+      "source": "第八回超TD祭り選択パック",
+      "target": "여덟 번째 초 TD 축제선택 팩",
+      "sourceHash": "bdc344fe03489d09ff3237009a7ac0de94dd7f038c528898dd8ecad9570104fe",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-f46903fb61150112d55a7def",
+      "scope": "ui",
+      "source": "継承メダル×500\r\n▼特典内容\r\n原石×11800【おまけ】\r\n☆3選択券（第八回超TD祭り）×1【おまけ】\r\n選択☆3潜在結晶BOX×1【おまけ】\r\nコイン×2500000【おまけ】",
+      "target": "계승 메달×500\r\r\n▼특전 내용\r\r\n원석×11800【보너스】\r\r\n☆3 선택권(여덟 번째 초 TD 축제)×1【보너스】\r\r\n선택 ☆3 잠재 결정 상자×1【보너스】\r\r\n코인×2500000【보너스】",
+      "sourceHash": "ad762d1c45e73028ce9b78f9167d7b26a7cb1c01e5997927a4f7769eb781a50b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-32bbf429179177037872595f",
+      "scope": "ui",
+      "source": "第八回TD祭り召喚パック1",
+      "target": "여덟 번째 TD 축제소환 팩1",
+      "sourceHash": "dc375832781f423fcb2b3be33cbdc0d06346d8c15ac579d4974a049e547478e1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-38fb271d735db35468138c9b",
+      "scope": "ui",
+      "source": "継承メダル×600\r\n▼特典内容\r\n原石×14200【おまけ】\r\n10連召喚券(第八回TD祭り)×3【おまけ】",
+      "target": "계승 메달×600\r\r\n▼특전 내용\r\r\n원석×14200【보너스】\r\r\n10연속 소환권(여덟 번째 TD 축제)×3【보너스】",
+      "sourceHash": "d269fb7a4d6d1cfdea39c3df902ac6cebd96b877581249ca12ecfbc7c5c126b4",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-57f9ab060d16d7d21079bef9",
+      "scope": "ui",
+      "source": "第八回TD祭り召喚パック2",
+      "target": "여덟 번째 TD 축제소환 팩2",
+      "sourceHash": "87852f9df6ad8acc9f4691a226606f7971adeb2c1eee4f7a14f818f3c4d6840a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4dbaeb5ed01a04c636d47178",
+      "scope": "ui",
+      "source": "継承メダル×450\r\n▼特典内容\r\n原石×10600【おまけ】\r\n10連召喚券(第八回TD祭り)×2【おまけ】",
+      "target": "계승 메달×450\r\r\n▼특전 내용\r\r\n원석×10600【보너스】\r\r\n10연속 소환권(여덟 번째 TD 축제)×2【보너스】",
+      "sourceHash": "e47a6c77d98ca243bff201d7ce6f93b4e1b0c55c31967ef532be302d07dbb5e0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-fae160e775b465a6bb4450c6",
+      "scope": "ui",
+      "source": "第八回TD祭り召喚パック3",
+      "target": "여덟 번째 TD 축제소환 팩3",
+      "sourceHash": "f85e32e7aa3782a9427b54aff5addfaed29e8ce2c26e13862c40fd8246c9aec6",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2db25acff95c55385a382faa",
+      "scope": "ui",
+      "source": "継承メダル×250\r\n▼特典内容\r\n原石×5600【おまけ】\r\n10連召喚券(第八回TD祭り)×1【おまけ】",
+      "target": "계승 메달×250\r\r\n▼특전 내용\r\r\n원석×5600【보너스】\r\r\n10연속 소환권(여덟 번째 TD 축제)×1【보너스】",
+      "sourceHash": "3371f66893b028c1a08878f12c6af7f7e8db7e38661228e16c0f8702f489558f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9dafd6605dc2716909a9656e",
+      "scope": "ui",
+      "source": "第八回TD祭り召喚パック4",
+      "target": "여덟 번째 TD 축제소환 팩4",
+      "sourceHash": "aa26e71a3a87e463ebafe2255dc1e54007ad08e04eb835bf843d9a594ad92a1a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-6cd85d2a73da3265f2daa030",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n召喚券(第八回TD祭り)×5【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n소환권(여덟 번째 TD 축제)×5【보너스】",
+      "sourceHash": "da21003ba4ae26055315a74c0c9b458f422a4bd3dff7e01a7902abcaa1a7cdd1",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-09ee2f80e942be0b61ffbae0",
+      "scope": "ui",
+      "source": "第八回TD祭り強化素材パック",
+      "target": "여덟 번째 TD 축제강화 재료 팩",
+      "sourceHash": "3bdc43e8701a5bc54dc616d1cce600f6b442226ee15845762810cb685c9884af",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-778ec9f69ca06c499546980c",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\nEXPエナジー袋(16h)×5【おまけ】\r\nコイン袋(16h)×5【おまけ】\r\nエナジー・コア袋(16h)×5【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\nEXP 에너지 주머니(16시간)×5【보너스】\r\r\n코인 주머니(16시간)×5【보너스】\r\r\n에너지 코어 주머니(16시간)×5【보너스】",
+      "sourceHash": "0e6495709a5add54f544cda07db201caf7f5a4ffe759275727fc584c689322e2",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b7b36caf7726ac12927313ff",
+      "scope": "ui",
+      "source": "幻影都市カルコサ獲得記念パック",
+      "target": "환영도시 카르코사획득 기념 팩",
+      "sourceHash": "83b237a7ddfef623044401b1ac7890c080256abd20955f9c76d58e001341514f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-11eff7ca45992d9eff7c43a3",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n幻影都市カルコサ×1【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n환영도시 카르코사×1【보너스】",
+      "sourceHash": "146ad669e68492268ad5546069826ee573e397629872f522b1fdd0872a38efdf",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-498715be9650433464f43347",
+      "scope": "ui",
+      "source": "【チュパカブラ娘】チュピナ獲得記念パック",
+      "target": "【추파카브라 소녀】 츄피나획득 기념 팩",
+      "sourceHash": "153459ec883c92a58749821ca0308a4bff7d972052fab82557e0c8642d38d747",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-369b6e9cd9cc5153e1a6663c",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n【チュパカブラ娘】チュピナ×1【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n【추파카브라 소녀】 츄피나×1【보너스】",
+      "sourceHash": "901fae9e547928e893188fadcadbe2a2b9ee370bc21636a15e8a3baa07d120e8",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ddad1ce601139e743e28af7f",
+      "scope": "ui",
+      "source": "フィネス獲得記念パック",
+      "target": "피네스획득 기념 팩",
+      "sourceHash": "2f518a0b0ae8ccd2f1a17f516afe65a592cbf3f37553b43da944e5130f0f1d89",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ffe49ff6e9bdfcc7c57c276b",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\nフィネス×1【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n피네스×1【보너스】",
+      "sourceHash": "add8974113a9d525b57c3785fd80b3c12ce35784d09273d3378954547ce06a77",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-081dfb1c97a15929bd5bcba3",
+      "scope": "ui",
+      "source": "[護霜]フィロス獲得記念パック",
+      "target": "[호상] 필로스획득 기념 팩",
+      "sourceHash": "c1667a0f35fc3503d20c76db131ae85b6d36f73fe267f8982e28e9332f6707b0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b6a9b9791c143488d579d55c",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n[護霜]フィロス【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n[호상] 필로스【보너스】",
+      "sourceHash": "636d6e66c6bbeb38ddd5de4112c7466c9327d564cf51f2adfe46781640106e37",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-cd0e53df2c4d6efc7243cfc2",
+      "scope": "ui",
+      "source": "継承メダル×240\r\n▼特典内容\r\n原石×5300【おまけ】\r\n☆3潜在結晶（赤）×1【おまけ】\r\n変異の印章×10【おまけ】\r\nロックコーティング×1【おまけ】",
+      "target": "계승 메달×240\r\r\n▼특전 내용\r\r\n원석×5300【보너스】\r\r\n☆3 잠재 결정(빨강)×1【보너스】\r\r\n변이의 인장×10【보너스】\r\r\n잠금 코팅×1【보너스】",
+      "sourceHash": "c98557f2df953dfebf0db8082e2a21c3ec9d6298fa3f1e368f2f005f24a11ad5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9b8605e8adef3105eecb2d5e",
+      "scope": "ui",
+      "source": "闘技場応援【守護】潜在結晶パック",
+      "target": "투기장 응원【수호】잠재 결정 팩",
+      "sourceHash": "b84fad934b4ecd2c15c496b296e42be8e2d67eb4b2a8a0883bf6713cc77fcb09",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ee4bfee6235645e7ccc60162",
+      "scope": "ui",
+      "source": "継承メダル×240\r\n▼特典内容\r\n原石×5300【おまけ】\r\n☆3潜在結晶（橙）×1【おまけ】\r\n変異の印章×10【おまけ】\r\nロックコーティング×1【おまけ】",
+      "target": "계승 메달×240\r\r\n▼특전 내용\r\r\n원석×5300【보너스】\r\r\n☆3 잠재 결정(주황)×1【보너스】\r\r\n변이의 인장×10【보너스】\r\r\n잠금 코팅×1【보너스】",
+      "sourceHash": "b774fc204f8828b44c447a66e33720d241efb61cf2d32041053cc448635380f5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-dd68343054f8837922fefa99",
+      "scope": "ui",
+      "source": "闘技場応援【猟兵】潜在結晶パック",
+      "target": "투기장 응원【엽병】잠재 결정 팩",
+      "sourceHash": "0b88657448e8efed1e49397d255d87855ff02acc2f695642ec1761e795c99d68",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c2f001ecbbc529fa7fca0c53",
+      "scope": "ui",
+      "source": "継承メダル×240\r\n▼特典内容\r\n原石×5300【おまけ】\r\n☆3潜在結晶（黄）×1【おまけ】\r\n変異の印章×10【おまけ】\r\nロックコーティング×1【おまけ】",
+      "target": "계승 메달×240\r\r\n▼특전 내용\r\r\n원석×5300【보너스】\r\r\n☆3 잠재 결정(노랑)×1【보너스】\r\r\n변이의 인장×10【보너스】\r\r\n잠금 코팅×1【보너스】",
+      "sourceHash": "6afcbfc4efbac124c3b33240891327d9c406d5dbd0e393002ca7ddff4e959a35",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3029098911feb0f3a251691c",
+      "scope": "ui",
+      "source": "刻印強化お得2倍パック",
+      "target": "각인 강화 실속2배 팩",
+      "sourceHash": "2b15de9953a7a480eeb61074ac5d245ba69b92e72c8f39bd1da08dec377a8f1c",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b2b597c5caf4dbfb3d2d4875",
+      "scope": "ui",
+      "source": "継承メダル×250\r\n▼特典内容\r\n原石×5600【おまけ】\r\n印章Ⅰ×400【おまけ】\r\n印章Ⅱ×160【おまけ】\r\n印章Ⅲ×80【おまけ】\r\n変異の印章×60【おまけ】\r\nロックコーティング×2【おまけ】\r\n刻印の霊譜選択BOX×2【おまけ】",
+      "target": "계승 메달×250\r\r\n▼특전 내용\r\r\n원석×5600【보너스】\r\r\n인장Ⅰ×400【보너스】\r\r\n인장Ⅱ×160【보너스】\r\r\n인장Ⅲ×80【보너스】\r\r\n변이의 인장×60【보너스】\r\r\n잠금 코팅×2【보너스】\r\r\n각인의 영보 선택 상자×2【보너스】",
+      "sourceHash": "b1426daad02ed5946a814a8df9423ed9f4c457ee4f952f06410a65f8f6c4bb62",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2bebe26d085da984a97f5fa5",
+      "scope": "ui",
+      "source": "刻印強化お得パック",
+      "target": "각인 강화 실속팩",
+      "sourceHash": "979bc0897329d0d757f21aa3d504b3675db821829571ec76f50a38be872753d4",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-70565595a00d1f1805feccdd",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n印章Ⅰ×200【おまけ】\r\n印章Ⅱ×80【おまけ】\r\n印章Ⅲ×40【おまけ】\r\n変異の印章×30【おまけ】\r\nロックコーティング×1【おまけ】\r\n刻印の霊譜選択BOX×1【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n인장Ⅰ×200【보너스】\r\r\n인장Ⅱ×80【보너스】\r\r\n인장Ⅲ×40【보너스】\r\r\n변이의 인장×30【보너스】\r\r\n잠금 코팅×1【보너스】\r\r\n각인의 영보 선택 상자×1【보너스】",
+      "sourceHash": "4ff93f9d2347111fe15430c83343fe6ea6e27c1e9ea7b90439b185a916036235",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-05e483056780ab7819bb7fc0",
+      "scope": "ui",
+      "source": "刻印強化パック",
+      "target": "각인 강화팩",
+      "sourceHash": "cb2c49a027eaca341fc1c47b83da573f4671f4342675866a456adfdae3f47c75",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-38d663671a2579d31fd8a25f",
+      "scope": "ui",
+      "source": "継承メダル×75\r\n▼特典内容\r\n原石×1580【おまけ】\r\n印章Ⅰ×50【おまけ】\r\n印章Ⅱ×25【おまけ】\r\n印章Ⅲ×15【おまけ】\r\n変異の印章×15【おまけ】\r\nロックコーティング×2【おまけ】\r\n刻印の霊譜選択BOX×1【おまけ】",
+      "target": "계승 메달×75\r\r\n▼특전 내용\r\r\n원석×1580【보너스】\r\r\n인장Ⅰ×50【보너스】\r\r\n인장Ⅱ×25【보너스】\r\r\n인장Ⅲ×15【보너스】\r\r\n변이의 인장×15【보너스】\r\r\n잠금 코팅×2【보너스】\r\r\n각인의 영보 선택 상자×1【보너스】",
+      "sourceHash": "e544699d9ea1d5755a3d35f87775e54b722bfd0046cfc5c110259f610e16909f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-1b561c95df43d0ea9f006441",
+      "scope": "ui",
+      "source": "霊譜選択＆変異の印章応援パック",
+      "target": "영보 선택 & 변이의 인장 응원 팩",
+      "sourceHash": "0997bc11db24747b1a26e024deae41c0b702d06cee458b156ccd0dba5710d2f2",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-02c1d75c334b4d4a77db2356",
+      "scope": "ui",
+      "source": "継承メダル×50\r\n▼特典内容\r\n原石×1030【おまけ】\r\n変異の印章×75【おまけ】\r\nロックコーティング×1【おまけ】\r\n刻印の霊譜選択BOX×1【おまけ】",
+      "target": "계승 메달×50\r\r\n▼특전 내용\r\r\n원석×1030【보너스】\r\r\n변이의 인장×75【보너스】\r\r\n잠금 코팅×1【보너스】\r\r\n각인의 영보 선택 상자×1【보너스】",
+      "sourceHash": "e91bb29f4902104356b12d162a07aa18da9bb3f245b13c35cb0450e3cf6ddb1d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-747357c39d9af8d7c6be6914",
+      "scope": "ui",
+      "source": "変異の印章お得パック",
+      "target": "변이의 인장 실속 팩",
+      "sourceHash": "aab7837790b4eb3bfcbf157a94697aacffb289bae8beea893c45422be927018a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-020dc7a6d793787665e34bc6",
+      "scope": "ui",
+      "source": "継承メダル×25\r\n▼特典内容\r\n原石×500【おまけ】\r\n変異の印章×50【おまけ】",
+      "target": "계승 메달×25\r\r\n▼특전 내용\r\r\n원석×500【보너스】\r\r\n변이의 인장×50【보너스】",
+      "sourceHash": "a482b583c857a336feef3b67d71a99c1e51ed88458c76aec698635dbc5c08e07",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-5c224b59db18e01ae631be8c",
+      "scope": "ui",
+      "source": "イベントE-4クリア記念パック",
+      "target": "이벤트E-4클리어 기념 팩",
+      "sourceHash": "420659d36e5f9deeaef65304534d90c4823360d87113820cf4fc8a6524dffda0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-565789db6bb1a1201344980a",
+      "scope": "ui",
+      "source": "継承メダル×150\r\n▼特典内容\r\n原石×3240【おまけ】\r\n10連召喚券(第八回TD祭り)×1【おまけ】",
+      "target": "계승 메달×150\r\r\n▼특전 내용\r\r\n원석×3240【보너스】\r\r\n10연속 소환권(여덟 번째 TD 축제)×1【보너스】",
+      "sourceHash": "15450718ea2381e7281e217720977f27c2f18b8e925d47a5e33efc2d3e271bd7",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-e98ffef47f38f4b5b647a9d3",
+      "scope": "ui",
+      "source": "イベントEX4クリア記念パック",
+      "target": "이벤트EX4클리어 기념 팩",
+      "sourceHash": "a7867a6f6094991f34efef400e9ca508943f9588ffd6d66e0e30a1a0ff50535f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7f4ea6c2c8ee3c3fc08a5426",
+      "scope": "ui",
+      "source": "[白想]イリムが仲間になる",
+      "target": "[백상] 이리무가 동료가 된다",
+      "sourceHash": "729e8c6964d96b24587f170306e86a592ec189eb260da05bc2ef4935ac8e903b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2476c56ab70970ff363ad2f3",
+      "scope": "ui",
+      "source": "☆3全能因子×60",
+      "target": "☆3 전능 인자×60",
+      "sourceHash": "a0479658bce6fc7643fc575683f8a12509514cf41c7f43496151483544ce5cd5",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-0e392bf08646041a06753dae",
+      "scope": "ui",
+      "source": "時の砂時計×1",
+      "target": "시간의 모래시계×1",
+      "sourceHash": "440481928bef5c7695be02c04cf4d6a93d114f20aed02349e2d69da7c673c950",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-628e48d00f33f5992156f09d",
+      "scope": "ui",
+      "source": "魔法の笛×1",
+      "target": "마법의 피리×1",
+      "sourceHash": "a4142787ab5e7b9e0a35cdc05d44a25fe859b51926ac70a8234a9c4a1aa1cea9",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-da98bfe5c4d4865387faaccd",
+      "scope": "ui",
+      "source": "☆3全能因子×1",
+      "target": "☆3 전능 인자×1",
+      "sourceHash": "b0b1d9f8466f23ade681fce056f6942299ad0eb4d344806da6a2aa7cbe7597d0",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-b664a5e0745497cec5a2ecc8",
+      "scope": "ui",
+      "source": "☆2全能因子×10",
+      "target": "☆2 전능 인자×10",
+      "sourceHash": "0944fd7bf403ab6a094d0bd90f629172ee5f4d7f165cbf51e4f035a406ef68a4",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4ee4fadcbdba65d695e550d5",
+      "scope": "ui",
+      "source": "☆1全能因子×10",
+      "target": "☆1 전능 인자×10",
+      "sourceHash": "bbcf309c8ca5d90b394e14b5fc85b846e260fe43d21ade79d53188b646dece03",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3982bae33df2469e46696f83",
+      "scope": "ui",
+      "source": "刻印の霊譜【瓦解】×1",
+      "target": "각인의 영보【와해】×1",
+      "sourceHash": "3e414b6ace55a94788aeaaeaaa72f43ebb92da6424da2159ed76b0faab4bcdb9",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-495f05818611bc7e4ce73571",
+      "scope": "ui",
+      "source": "刻印の霊譜【撃速】×1",
+      "target": "각인의 영보【격속】×1",
+      "sourceHash": "93a3ae27ee5e74da827da8edf649d7199918083b503ac6cf2ec421fb1b622f2a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2ea49ccfcd0853e268cc3881",
+      "scope": "ui",
+      "source": "刻印の霊譜【魔封】×1",
+      "target": "각인의 영보【마봉】×1",
+      "sourceHash": "d89ca5965b1099bb53e24ccff882ca22f68c0b660443b4c409c90fa8f33d9fda",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-080297c4ba31b2fc287fd698",
+      "scope": "ui",
+      "source": "刻印の霊譜【鉄壁】×1",
+      "target": "각인의 영보【철벽】×1",
+      "sourceHash": "55c42e055a0324a1d82af6e93d3c85ee80e5c809b3da1f0d6a09bc6da20d2d33",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-06cbd9bdf63bf7c130d84575",
+      "scope": "ui",
+      "source": "変異の印章×1",
+      "target": "변이의 인장×1",
+      "sourceHash": "4908dd743a688b9728613fed90cff98c7e4ac8b5f0bc6a123e0b77a34a0f8a6e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-38b87bc19b67b3c29af96788",
+      "scope": "ui",
+      "source": "印章Ⅲ×2",
+      "target": "인장Ⅲ×2",
+      "sourceHash": "72748245f634396714aab3678b59799f9a19fad42a4749734353a85187c20546",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-ac7ce72e97243c80bfba9954",
+      "scope": "ui",
+      "source": "印章Ⅱ×4",
+      "target": "인장Ⅱ×4",
+      "sourceHash": "948ecd84b67d1b43a5302961cbbd2fa9c3bdae5cefdb28f959c7514d0cfc49ec",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4c665499e9fff164a529d9dc",
+      "scope": "ui",
+      "source": "印章Ⅰ×10",
+      "target": "인장Ⅰ×10",
+      "sourceHash": "456ca9876d976f9be9adc84aa924068a7da71ae3d70effe245b8f8d3ed6ad04a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-1da1ee0130b4c2e613410963",
+      "scope": "ui",
+      "source": "魔晶Ⅱ選択BOX×1",
+      "target": "마정Ⅱ 선택 상자×1",
+      "sourceHash": "0d3a20f85fa2218909b45941ae98fd27da1adfc4b625f370d2bd48472232ee5e",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-59719adef0a23b99839adb8e",
+      "scope": "ui",
+      "source": "魔晶Ⅰ選択BOX×1",
+      "target": "마정Ⅰ 선택 상자×1",
+      "sourceHash": "438c22fbc1565312432f976cb813429acabe6ca6e75d9f8d3ac122427ff2c08b",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c774696fa6ede706c143683a",
+      "scope": "ui",
+      "source": "活力の魔晶Ⅱ（青）",
+      "target": "활력의 마정Ⅱ(파랑)",
+      "sourceHash": "4035e2ba033839f069727b515bc54bb2f3bd772e8cb8bc7dfe3718384aa0764f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-bdb18116d72c4a18a7065628",
+      "scope": "ui",
+      "source": "活力の魔晶Ⅱ（青）×1",
+      "target": "활력의 마정Ⅱ(파랑)×1",
+      "sourceHash": "7c72e8eb1df396dd56ddf6117bfd5dd6a5bcb45f47c3710d5c7d11bade8b97ad",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3cd36c30b94694537fb4cbd7",
+      "scope": "ui",
+      "source": "戦威の魔晶Ⅱ（青）",
+      "target": "전위의 마정Ⅱ(파랑)",
+      "sourceHash": "2b6b3675b0f230493ef86a65ca389621a80cb165c15c601e539432f5dab342dd",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-dbe86e9a9915af04a04fb463",
+      "scope": "ui",
+      "source": "戦威の魔晶Ⅱ（青）×1",
+      "target": "전위의 마정Ⅱ(파랑)×1",
+      "sourceHash": "f96b7ddf1a5747fe027f977edcb07f24ba15be52f0db8a80b7359dcefd4518a2",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a474e3fe7b95d81ac2ad2905",
+      "scope": "ui",
+      "source": "堅守の魔晶Ⅱ（青）",
+      "target": "견수의 마정Ⅱ(파랑)",
+      "sourceHash": "977aab414d5f3723d57550fa42281d680529260373b890f89232943df038cd78",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-5cc12e4e7f869e68e62360df",
+      "scope": "ui",
+      "source": "堅守の魔晶Ⅱ（青）×1",
+      "target": "견수의 마정Ⅱ(파랑)×1",
+      "sourceHash": "b3e335b455bc1f2d5ef39f50d75e0b6bc622e94db73ffed42953f7334cdf7592",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-9f29db206c41415038491a01",
+      "scope": "ui",
+      "source": "耐魔の魔晶Ⅱ（青）",
+      "target": "내마의 마정Ⅱ(파랑)",
+      "sourceHash": "93e97bc55916cbcceec255d9409e76b15af9922411b61d46e76aff2903676916",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-11e745c72e4947600b0aed34",
+      "scope": "ui",
+      "source": "耐魔の魔晶Ⅱ（青）×1",
+      "target": "내마의 마정Ⅱ(파랑)×1",
+      "sourceHash": "68c3f3a2074d0c712ce4e6b5070b88c3c32e25969267170e95365a36ef675006",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-468886b8bdbb0bc0f55efa05",
+      "scope": "ui",
+      "source": "活力の魔晶Ⅰ（青）",
+      "target": "활력의 마정Ⅰ(파랑)",
+      "sourceHash": "0486b58c285cb96a2100993b707a579b5f69c2d755dc6e370d4300d27d57c40a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-5bd1d7aff3d6f019bf836d75",
+      "scope": "ui",
+      "source": "活力の魔晶Ⅰ（青）×1",
+      "target": "활력의 마정Ⅰ(파랑)×1",
+      "sourceHash": "88ac3ade454b8d4854e46e0311ecccde4d583b7d04aa54ad1f36d4b8d195b582",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7783d4ba60a79e4d77865237",
+      "scope": "ui",
+      "source": "戦威の魔晶Ⅰ（青）",
+      "target": "전위의 마정Ⅰ(파랑)",
+      "sourceHash": "b19cec7315c0ad0c9d726f56bb463530215fe29a78a538e61734be41ec3427de",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-81eff035e8b3817ac247dbe0",
+      "scope": "ui",
+      "source": "戦威の魔晶Ⅰ（青）×1",
+      "target": "전위의 마정Ⅰ(파랑)×1",
+      "sourceHash": "3f6be3cd3f9ea5e68315a57bee3334978d1bd18e194ef70c8b3cd71775606993",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-5d1beb166db665fbf939eed9",
+      "scope": "ui",
+      "source": "堅守の魔晶Ⅰ（青）",
+      "target": "견수의 마정Ⅰ(파랑)",
+      "sourceHash": "7c46b71841396e94806d958ded5996446231fa1bf6b1bd48982d62f21b7bfa41",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-354acda603e49bb8386ea8e0",
+      "scope": "ui",
+      "source": "堅守の魔晶Ⅰ（青）×1",
+      "target": "견수의 마정Ⅰ(파랑)×1",
+      "sourceHash": "05b9c2ed4fa9d26a938e87480bd195d5214f2149d17f76fc9a24c6ad081ce18f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-3941c65109f86b14963e877f",
+      "scope": "ui",
+      "source": "耐魔の魔晶Ⅰ（青）",
+      "target": "내마의 마정Ⅰ(파랑)",
+      "sourceHash": "80bd43ca973445250d48b1675001d34ade774d212cc0b4d9713d9ac5bd050bc7",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-0bfc294cb7a2bc9d645798aa",
+      "scope": "ui",
+      "source": "耐魔の魔晶Ⅰ（青）×1",
+      "target": "내마의 마정Ⅰ(파랑)×1",
+      "sourceHash": "6bccbc3a5fb779bf9920874d07b0f6ef17e16ccbc6a2fe3bbf1c71e1de130f4a",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-a5cb6b41eb342965d86bf1f2",
+      "scope": "ui",
+      "source": "深淵の香水×1",
+      "target": "심연의 향수×1",
+      "sourceHash": "cc538056ec62fddd3e0672da3590f6cd02abf023b460c1a3b4095b2b5633b4de",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-10fa28053ddd05ba7eeefdb9",
+      "scope": "ui",
+      "source": "旧支配者パフェ×1",
+      "target": "옛 지배자 파르페×1",
+      "sourceHash": "d736f64d057d1de00cb16afcf6513dc24ffa7a2d3f3cdb43fc00ee7fdf134df4",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-63e47f90d9006e5b172305c8",
+      "scope": "ui",
+      "source": "名状しがたいキャンディ×1",
+      "target": "형언할 수 없는 사탕×1",
+      "sourceHash": "747adc90ca86bef33710291623cc5d8e9e6a0c6b0497cdff0a873caa4153b9ec",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-da654000b2548b4aa4dae4a8",
+      "scope": "ui",
+      "source": "スキップチケット×1",
+      "target": "스킵 티켓×1",
+      "sourceHash": "7c2cc002f0e6b6701fc180ff2f5fc1c0ea188b345f28605b3fcf9153936452ae",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-4321604d3e7a77bdb07e3b48",
+      "scope": "ui",
+      "source": "エナジー・コア袋(8h)×1",
+      "target": "에너지 코어 주머니(8시간)×1",
+      "sourceHash": "a624bd9a65741c478c9239259f3f614412c59020fcd8bdd9266f92f492cbcc01",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-18e15a9cf372920189a887a4",
+      "scope": "ui",
+      "source": "EXPエナジー袋(8h)×1",
+      "target": "EXP 에너지 주머니(8시간)×1",
+      "sourceHash": "d4486a843b125e7770c83fadfdbd8121dcbf7c20eefc825496e44e05d56de68f",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-22d694857536a7bcaf7839e6",
+      "scope": "ui",
+      "source": "コイン袋(8h)×1",
+      "target": "코인 주머니(8시간)×1",
+      "sourceHash": "f5ac5a0cd5a820f3fe58ddc68e9cf21136581da9464cf2bb85159d7b567b565d",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-7f4a3a3e7c5d469b4f9d7fda",
+      "scope": "ui",
+      "source": "労働力×1000",
+      "target": "노동력×1000",
+      "sourceHash": "b73814ea5f6adc0064e3f74463ac05a852ff0ffebd1b4a688fb2ebe4414ab982",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-2446ba78bad0471eaeff0a09",
+      "scope": "ui",
+      "source": "コイン×1",
+      "target": "코인×1",
+      "sourceHash": "81464c320a912bf6a84839ff18443eb8054703898d82f3c5a10d776d02206dbd",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
+      "kind": "exact"
+    },
+    {
+      "id": "update1203-c2718e27d8232e1a136ab0e0",
+      "scope": "ui",
+      "source": "第八回超TD祭り特別ログボパック",
+      "target": "여덟 번째 초 TD 축제특별 로그인 보너스 팩",
+      "sourceHash": "7a5fd49f621f0499c93eb66726a814a6aee45d24dde79f40790dd0714e201388",
+      "reviewer": "Codex update 2026-12-03: native Master/UTAGE source review",
       "kind": "exact"
     }
   ]
