@@ -90,8 +90,11 @@ foreach ($file in $currentFiles) {
     }
 }
 $secondReceipt = Receipt (Run $CurrentPackage Install $game)
-$image = $currentFiles | Where-Object { $_.path -match '/images/files/.+\.png$' } | Select-Object -First 1
-if (!$image) { throw 'Package must exercise installed image recovery' }
+# Recovery owns only files changed by this installation. An unchanged image is
+# intentionally absent from the receipt and must not make recovery fail.
+$receiptPaths = @((Get-Content -Raw -Encoding UTF8 -LiteralPath $secondReceipt | ConvertFrom-Json).files | ForEach-Object { $_.path })
+$image = $currentFiles | Where-Object { $_.path -match '/images/files/.+\.png$' -and $_.path.Substring(8) -in $receiptPaths } | Select-Object -First 1
+if (!$image) { throw 'Upgrade fixture needs an added or changed image to exercise recovery refusal' }
 $imagePath = Join-Path $game $image.path.Substring(8)
 [IO.File]::AppendAllText($imagePath,'User modification')
 $refusal = Run $CurrentPackage Restore $game $secondReceipt -Fails
