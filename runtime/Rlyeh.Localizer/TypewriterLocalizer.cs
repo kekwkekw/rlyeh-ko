@@ -25,7 +25,7 @@ internal sealed class TypewriterLocalizer
     internal TypewriterLocalizer(Plugin plugin) => this.plugin = plugin;
     internal static bool Owns(TMP_Text text)
     {
-        var owner = text.GetComponentInParent<TMP_Typewriter>();
+        var owner = text.GetComponentInParent<TMP_Typewriter>(true);
         return owner && (!owner.m_text || owner.m_text == text);
     }
     private void Native(Action action)

@@ -106,11 +106,12 @@ internal static class TypewriterProbe
         var panel = new GameObject("Panel"); panel.transform.SetParent(root.transform, false);
         var backdrop = panel.AddComponent<UnityEngine.UI.Image>(); backdrop.color = new Color(0.03f, 0.03f, 0.08f, .96f);
         backdrop.rectTransform.sizeDelta = new Vector2(920, 300);
-        var child = new GameObject("NativeTypewriter"); child.transform.SetParent(root.transform, false);
+        var owner = new GameObject("NativeTypewriter"); owner.transform.SetParent(root.transform, false);
+        var child = new GameObject("Text"); child.transform.SetParent(owner.transform, false);
         text = child.AddComponent<TextMeshProUGUI>();
         text.font = template.font; text.fontSize = 32; text.alignment = TextAlignmentOptions.Center;
         text.rectTransform.sizeDelta = new Vector2(880, 240); text.raycastTarget = false;
-        view = child.AddComponent<TMP_Typewriter>(); view.m_text = text;
+        view = owner.AddComponent<TMP_Typewriter>(); view.m_text = text;
         view.m_charDuration = .045f; view.m_fadeDuration = .14f;
         view.m_fadeCurve = AnimationCurve.Linear(0, 0, 1, 1);
         view.Initialize();
@@ -130,6 +131,7 @@ internal static class TypewriterProbe
         if (stage == 0 || stage == 3 || stage == 6 || stage == 7) Check(!ready, "uncached input");
         if (stage == 1) Check(ready, "warm cache available");
         if (stage >= 9) view.gameObject.SetActive(false);
+        if (stage >= 9) Check(TypewriterLocalizer.Owns(text), "inactive parent keeps exclusive TMP ownership");
         view.SetText(original);
         if (stage == 10) { Plugin.Instance.SetEnabled(false); Plugin.Instance.SetEnabled(true); }
         if (stage >= 9) view.gameObject.SetActive(true);
