@@ -4,6 +4,8 @@
     <InteropDir Condition="'$(InteropDir)'==''">$(GameDir)\BepInEx\interop</InteropDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NativeCatalogProbe)'=='true'"><DefineConstants>$(DefineConstants);NATIVE_CATALOG_PROBE</DefineConstants></PropertyGroup>
+  <PropertyGroup Condition="'$(TypewriterProbe)'=='true'"><DefineConstants>$(DefineConstants);TYPEWRITER_PROBE</DefineConstants></PropertyGroup>
+  <ItemGroup Condition="'$(TypewriterProbe)'=='true'"><Compile Include="..\..\tests\TypewriterProbe.cs" /></ItemGroup>
   <ItemGroup Condition="'$(NativeCatalogProbe)'=='true'"><Compile Include="..\..\tests\NativeCatalogProbe.cs" /></ItemGroup>
   <PropertyGroup Condition="'$(UiLayoutProbe)'=='true'"><DefineConstants>$(DefineConstants);UI_LAYOUT_PROBE</DefineConstants></PropertyGroup>
   <ItemGroup Condition="'$(UiLayoutProbe)'=='true'"><Compile Include="..\..\tests\UiLayoutProbe.cs" /></ItemGroup>
