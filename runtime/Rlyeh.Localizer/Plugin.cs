@@ -9,7 +9,7 @@ using Utage;
 
 namespace Rlyeh.Localizer;
 
-[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.3.3-dev.1")]
+[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.3.3-dev.2")]
 public sealed class Plugin : BasePlugin
 {
     internal static Plugin Instance = null!;
@@ -29,6 +29,7 @@ public sealed class Plugin : BasePlugin
     internal bool TraceCatalog;
     internal UiLocalizer? Ui;
     internal AcquisitionTextLocalizer Acquisition = null!;
+    internal ApocalypseEventLocalizer ApocalypseEvents = null!;
     internal ImageLocalizer Images = null!;
     internal ScenarioLocalizer Scenarios = null!;
     internal readonly HashSet<int> StoryNameIds = new();
@@ -60,6 +61,7 @@ public sealed class Plugin : BasePlugin
         if (Config.Bind("Local", "TranslateUi", true, "Translate ordinary UI locally. Story windows always use the separate UTAGE adapter.").Value) Ui = new UiLocalizer(this);
         ClassInjector.RegisterTypeInIl2Cpp<MainThreadPump>();
         Acquisition = new AcquisitionTextLocalizer(this);
+        ApocalypseEvents = new ApocalypseEventLocalizer(this);
         AddComponent<MainThreadPump>();
         new Harmony("local.rlyeh.korean").PatchAll();
         Log.LogInfo("UTAGE renderer + TMP processing-buffer localization; hdTrans only; no TMP polling/setter hooks");
@@ -76,6 +78,7 @@ public sealed class Plugin : BasePlugin
         { state.Slot.Invalidate(); state.Translation = null; state.Alignment = null; }
         Ui?.ResetForMode();
         Acquisition.ResetForMode();
+        ApocalypseEvents.ResetForMode();
         Images.SetEnabled(enabled && imagesRequested);
         if (!enabled)
             foreach (var saved in savedFonts.Values.ToArray())
@@ -277,13 +280,20 @@ public sealed class MainThreadPump : MonoBehaviour
 {
     private float nextProbe;
     public MainThreadPump(IntPtr pointer) : base(pointer) { }
-    public void LateUpdate() => Plugin.Instance.Ui?.Tmp.ApplyLayouts();
+    public void LateUpdate()
+    {
+        Plugin.Instance.Ui?.Tmp.ApplyLayouts();
+#if APOCALYPSE_PROBE
+        ApocalypseTypingProbe.Tick();
+#endif
+    }
     public void OnGUI() => Plugin.Instance.DrawModeNotice();
     public void Update()
     {
         Plugin.Instance.UpdateMode();
         Plugin.Instance.Service.Drain();
         Plugin.Instance.Acquisition.Tick();
+        Plugin.Instance.ApocalypseEvents.Tick();
         Plugin.Instance.Images.Tick();
         Plugin.Instance.Ui?.Tick();
 #if IMAGE_PROBE
