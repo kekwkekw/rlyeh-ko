@@ -4,8 +4,6 @@
     <InteropDir Condition="'$(InteropDir)'==''">$(GameDir)\BepInEx\interop</InteropDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NativeCatalogProbe)'=='true'"><DefineConstants>$(DefineConstants);NATIVE_CATALOG_PROBE</DefineConstants></PropertyGroup>
-  <PropertyGroup Condition="'$(TypewriterProbe)'=='true'"><DefineConstants>$(DefineConstants);TYPEWRITER_PROBE</DefineConstants></PropertyGroup>
-  <ItemGroup Condition="'$(TypewriterProbe)'=='true'"><Compile Include="..\..\tests\TypewriterProbe.cs" /></ItemGroup>
   <ItemGroup Condition="'$(NativeCatalogProbe)'=='true'"><Compile Include="..\..\tests\NativeCatalogProbe.cs" /></ItemGroup>
   <PropertyGroup Condition="'$(UiLayoutProbe)'=='true'"><DefineConstants>$(DefineConstants);UI_LAYOUT_PROBE</DefineConstants></PropertyGroup>
   <ItemGroup Condition="'$(UiLayoutProbe)'=='true'"><Compile Include="..\..\tests\UiLayoutProbe.cs" /></ItemGroup>
@@ -15,6 +13,8 @@
   <ItemGroup Condition="'$(ImageProbe)'=='true'"><Compile Include="..\..\tests\ImageProbe.cs" /></ItemGroup>
   <PropertyGroup Condition="'$(ScenarioProbe)'=='true'"><DefineConstants>$(DefineConstants);SCENARIO_PROBE</DefineConstants></PropertyGroup>
   <ItemGroup Condition="'$(ScenarioProbe)'=='true'"><Compile Include="..\..\tests\ScenarioProbe.cs" /></ItemGroup>
+  <PropertyGroup Condition="'$(ApocalypseProbe)'=='true'"><DefineConstants>$(DefineConstants);APOCALYPSE_PROBE</DefineConstants></PropertyGroup>
+  <ItemGroup Condition="'$(ApocalypseProbe)'=='true'"><Compile Include="..\..\tests\ApocalypseTypingProbe.cs" /></ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Rlyeh.Localizer.Core\Rlyeh.Localizer.Core.csproj" />
     <Reference Include="$(LoaderDir)\*.dll" Exclude="$(LoaderDir)\dobby.dll"><Private>false</Private></Reference>

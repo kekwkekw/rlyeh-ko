@@ -56,7 +56,9 @@ internal sealed class TmpBufferLocalizer
     }
     private static bool Protected(TMP_Text text, string source)
     {
-        if (TypewriterLocalizer.Owns(text) || GachaConfirmText.Owns(text) || UiLocalizer.IsRankingNickname(text, source)) return true;
+        if (AcquisitionTextLocalizer.Owns(text)) return true;
+        if (ApocalypseEventLocalizer.Owns(text)) return true;
+        if (GachaConfirmText.Owns(text) || UiLocalizer.IsRankingNickname(text, source)) return true;
         var input = text.GetComponentInParent<TMP_InputField>();
         return input && input.textComponent == text;
     }
