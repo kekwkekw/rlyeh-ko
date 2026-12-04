@@ -90,18 +90,18 @@ foreach ($file in $currentFiles) {
     }
 }
 $secondReceipt = Receipt (Run $CurrentPackage Install $game)
-# Recovery owns only files changed by this installation. An unchanged image is
+# Recovery owns only files changed by this installation. An unchanged asset is
 # intentionally absent from the receipt and must not make recovery fail.
 $receiptPaths = @((Get-Content -Raw -Encoding UTF8 -LiteralPath $secondReceipt | ConvertFrom-Json).files | ForEach-Object { $_.path })
-$image = $currentFiles | Where-Object { $_.path -match '/images/files/.+\.png$' -and $_.path.Substring(8) -in $receiptPaths } | Select-Object -First 1
-if (!$image) { throw 'Upgrade fixture needs an added or changed image to exercise recovery refusal' }
-$imagePath = Join-Path $game $image.path.Substring(8)
-[IO.File]::AppendAllText($imagePath,'User modification')
+$changedFile = $currentFiles | Where-Object { $_.path.Substring(8) -in $receiptPaths } | Select-Object -First 1
+if (!$changedFile) { throw 'Upgrade fixture needs an added or changed managed file to exercise recovery refusal' }
+$changedPath = Join-Path $game $changedFile.path.Substring(8)
+[IO.File]::AppendAllText($changedPath,'User modification')
+$beforeRefusal = @($currentFiles | ForEach-Object { @{ path = (Join-Path $game $_.path.Substring(8)); sha = (Hash (Join-Path $game $_.path.Substring(8))) } })
 $refusal = Run $CurrentPackage Restore $game $secondReceipt -Fails
 if ($refusal -notmatch 'File changed since installation') { throw 'Recovery did not explain its refusal' }
-$plugin = $currentFiles | Where-Object { $_.path -eq 'payload/BepInEx/plugins/Rlyeh.Localizer/Rlyeh.Localizer.dll' }
-if ((Hash (Join-Path $game $plugin.path.Substring(8))) -ne $plugin.sha256) { throw 'Refused recovery partially restored the plugin' }
-Copy-Item -LiteralPath (Join-Path $CurrentPackage $image.path) -Destination $imagePath
+foreach ($file in $beforeRefusal) { if ((Hash $file.path) -ne $file.sha) { throw 'Refused recovery partially restored managed files' } }
+Copy-Item -LiteralPath (Join-Path $CurrentPackage $changedFile.path) -Destination $changedPath
 Run $CurrentPackage Restore $game $secondReceipt | Out-Null
 Check-Files $game $previousFiles
 Run $CurrentPackage Restore $game $oldReceipt | Out-Null
@@ -120,4 +120,4 @@ Check-User $freshUser
 Run $CurrentPackage Install $fresh | Out-Null
 Check-Files $fresh $currentFiles
 Check-User $freshUser
-Write-Host "PASS: $($previous.version) -> $($current.version), fresh install, no-op reinstall, recovery, edited-image refusal and preserved user bytes ($($currentFiles.Count) files)"
+Write-Host "PASS: $($previous.version) -> $($current.version), fresh install, no-op reinstall, recovery, edited-file refusal and preserved user bytes ($($currentFiles.Count) files)"

@@ -4,8 +4,8 @@ import argparse, hashlib, json, shutil, zipfile
 from image_data import image_files
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.3.1'
-DATE = (2026, 12, 3, 0, 0, 0)
+VERSION = '0.3.2'
+DATE = (2026, 12, 5, 0, 0, 0)
 SOURCE_ZIPS = ['hdTrans-0.9.5-source.zip', 'BepInEx-be.785-source.zip',
                'Il2CppInterop-1.5.3-rlyeh-source.zip', 'UnityDoorstop-4.5.0-source.zip',
                'Dobby-1.0.5-source.zip', 'NotoSerifCJKkr-font-source.zip']
@@ -100,7 +100,7 @@ def main():
     copy(out/source_name,'sources/'+source_name)
     contents=[{'path':p.relative_to(package).as_posix(),'size':p.stat().st_size,'sha256':sha(p)}
               for p in sorted(package.rglob('*')) if p.is_file()]
-    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-03','hdTrans':'0.9.5',
+    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-05','hdTrans':'0.9.5',
               'status':'stable','files':contents}
     (package/'package.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     archive(out/(package.name+'.zip'),[(package.name+'/'+p.relative_to(package).as_posix(),p) for p in package.rglob('*') if p.is_file()])
