@@ -4,7 +4,7 @@ import argparse, hashlib, json, shutil, zipfile
 from image_data import image_files
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.3.2'
+VERSION = '0.3.3'
 DATE = (2026, 12, 5, 0, 0, 0)
 SOURCE_ZIPS = ['hdTrans-0.9.5-source.zip', 'BepInEx-be.785-source.zip',
                'Il2CppInterop-1.5.3-rlyeh-source.zip', 'UnityDoorstop-4.5.0-source.zip',
