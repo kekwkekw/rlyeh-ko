@@ -9,7 +9,7 @@ using Utage;
 
 namespace Rlyeh.Localizer;
 
-[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.3.3")]
+[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.3.4")]
 public sealed class Plugin : BasePlugin
 {
     internal static Plugin Instance = null!;

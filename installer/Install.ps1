@@ -16,13 +16,14 @@ function Safe-Path([string]$Root, [string]$Relative) {
         throw "Unsafe relative path: $Relative"
     }
     $rootPath = [IO.Path]::GetFullPath($Root).TrimEnd('\')
-    $full = [IO.Path]::GetFullPath((Join-Path $rootPath $Relative))
+    $full = [IO.Path]::GetFullPath([IO.Path]::Combine($rootPath + '\', $Relative))
     if (!$full.StartsWith($rootPath + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Path escapes root' }
-    for ($part = $full; $part; $part = Split-Path $part -Parent) {
+    for ($part = $full; $part; $part = [IO.Path]::GetDirectoryName($part)) {
         $item = Get-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
-        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Linked paths are not supported: $part" }
-        $parent = Split-Path $part -Parent
-        if ($parent -eq $part) { break }
+        if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
+            $item.PSObject.Properties['LinkType'] -and $item.LinkType -in @('SymbolicLink','Junction')) {
+            throw "Linked paths are not supported: $part"
+        }
     }
     return $full
 }
@@ -37,7 +38,7 @@ function Allowed([string]$Path) {
 function Atomic-Copy([string]$Source, [string]$Target, [string]$Expected) {
     if ((Hash $Source) -ne $Expected) { throw "Source changed: $Source" }
     [IO.Directory]::CreateDirectory((Split-Path $Target -Parent)) | Out-Null
-    $temp = $Target + '.rlyeh-' + [guid]::NewGuid().ToString('N') + '.tmp'
+    $temp = $Target + '.r-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.tmp'
     try {
         [IO.File]::Copy($Source, $temp)
         if ((Hash $temp) -ne $Expected) { throw "Copy verification failed: $Target" }
@@ -61,31 +62,43 @@ function Find-GameRoots {
             if (!(Test-Path -LiteralPath $Dir -PathType Container)) { return }
             $full = (Resolve-Path -LiteralPath $Dir).Path.TrimEnd('\')
             if ($seen.ContainsKey($full.ToLowerInvariant())) { return }
-            if (Test-Path -LiteralPath (Join-Path $full 'rlyehshoujotaix_cl.exe') -PathType Leaf) {
+            if (Test-Path -LiteralPath ([IO.Path]::Combine($full, 'rlyehshoujotaix_cl.exe')) -PathType Leaf) {
                 $seen[$full.ToLowerInvariant()] = $true
                 $candidates.Add($full) | Out-Null
             }
         } catch {}
     }
-    if ($env:APPDATA) {
-        $dmmCfg = Join-Path $env:APPDATA 'dmmgameplayer5\dmmgame.cnf'
-        if (Test-Path -LiteralPath $dmmCfg -PathType Leaf) {
-            try {
+    try {
+        if ($env:APPDATA) {
+            $dmmCfg = [IO.Path]::Combine($env:APPDATA, 'dmmgameplayer5\dmmgame.cnf')
+            if (Test-Path -LiteralPath $dmmCfg -PathType Leaf) {
                 $cfg = Get-Content -LiteralPath $dmmCfg -Raw -Encoding UTF8 | ConvertFrom-Json
                 foreach ($item in @($cfg.contents)) {
                     if ($item -and $item.PSObject.Properties['detail'] -and $item.detail -and $item.detail.PSObject.Properties['path']) {
                         & $add ([string]$item.detail.path)
                     }
                 }
+                if ($cfg -and $cfg.PSObject.Properties['defaultInstallDir'] -and $cfg.defaultInstallDir) {
+                    & $add ([IO.Path]::Combine([string]$cfg.defaultInstallDir, 'rlyehshoujotaix_cl'))
+                }
+            }
+        }
+    } catch {}
+    if ($env:USERPROFILE) { & $add ([IO.Path]::Combine($env:USERPROFILE, 'rlyehshoujotaix_cl')) }
+    try {
+        foreach ($drive in @([IO.DriveInfo]::GetDrives())) {
+            try {
+                if ($drive.DriveType -ne [IO.DriveType]::Fixed -or !$drive.IsReady) { continue }
+                $driveRoot = $drive.RootDirectory.FullName
+                foreach ($sub in @('Games','DMMGamePlayer','')) {
+                    $base = if ($sub) { [IO.Path]::Combine($driveRoot, $sub) } else { $driveRoot }
+                    & $add ([IO.Path]::Combine($base, 'rlyehshoujotaix_cl'))
+                }
             } catch {}
         }
-    }
-    if ($env:USERPROFILE) { & $add (Join-Path $env:USERPROFILE 'rlyehshoujotaix_cl') }
-    foreach ($root in @('C:\Games','D:\Games','E:\Games','C:\DMMGamePlayer','D:\DMMGamePlayer','C:\','D:\','E:\')) {
-        & $add (Join-Path $root 'rlyehshoujotaix_cl')
-    }
-    if ($env:ProgramFiles) { & $add (Join-Path $env:ProgramFiles 'DMMGamePlayer\Games\rlyehshoujotaix_cl') }
-    if (${env:ProgramFiles(x86)}) { & $add (Join-Path ${env:ProgramFiles(x86)} 'DMMGamePlayer\Games\rlyehshoujotaix_cl') }
+    } catch {}
+    if ($env:ProgramFiles) { & $add ([IO.Path]::Combine($env:ProgramFiles, 'DMMGamePlayer\Games\rlyehshoujotaix_cl')) }
+    if (${env:ProgramFiles(x86)}) { & $add ([IO.Path]::Combine(${env:ProgramFiles(x86)}, 'DMMGamePlayer\Games\rlyehshoujotaix_cl')) }
     return @($candidates.ToArray())
 }
 function Open-FolderDialog([string]$InitialPath) {
@@ -126,7 +139,7 @@ function Select-GameRoot {
     if ($found.Count -gt 0) {
         Write-Host 'Detected game folder(s):'
         for ($i = 0; $i -lt $found.Count; $i++) { Write-Host ("  [{0}] {1}" -f ($i + 1), $found[$i]) }
-        $answer = (Read-Host 'Press Enter for [1], enter a number, type B to open folder picker, or paste a folder path').Trim().Trim('"')
+        $answer = ([string](Read-Host 'Press Enter for [1], enter a number, type B to open folder picker, or paste a folder path')).Trim().Trim('"')
         if ([string]::IsNullOrWhiteSpace($answer)) { return $found[0] }
         if ($answer -match '^\d+$') {
             $idx = [int]$answer - 1
@@ -140,11 +153,11 @@ function Select-GameRoot {
         }
         return $answer
     }
-    $answer = (Read-Host 'Game folder containing rlyehshoujotaix_cl.exe (press Enter or B to open folder picker, or paste path)').Trim().Trim('"')
+    $answer = ([string](Read-Host 'Game folder containing rlyehshoujotaix_cl.exe (press Enter or B to open folder picker, or paste path)')).Trim().Trim('"')
     if ([string]::IsNullOrWhiteSpace($answer) -or $answer -ieq 'B') {
         $picked = Open-FolderDialog ''
         if (!$picked) {
-            $answer = (Read-Host 'Paste the game folder path containing rlyehshoujotaix_cl.exe').Trim().Trim('"')
+            $answer = ([string](Read-Host 'Paste the game folder path containing rlyehshoujotaix_cl.exe')).Trim().Trim('"')
             if ([string]::IsNullOrWhiteSpace($answer)) { throw 'No game folder provided' }
             return $answer
         }
@@ -157,7 +170,7 @@ function Select-RestoreReceipt([string]$Game) {
     $all = @()
     if (Test-Path -LiteralPath $backupRoot -PathType Container) {
         foreach ($dir in @(Get-ChildItem -LiteralPath $backupRoot -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending)) {
-            $mp = Join-Path $dir.FullName 'manifest.json'
+            $mp = [IO.Path]::Combine($dir.FullName, 'manifest.json')
             if (!(Test-Path -LiteralPath $mp -PathType Leaf)) { continue }
             try {
                 $rec = Get-Content -LiteralPath $mp -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -175,7 +188,7 @@ function Select-RestoreReceipt([string]$Game) {
             $r = $list[$i]
             Write-Host ("  [{0}] {1}  (package {2}, {3} files, status: {4})" -f ($i + 1), $r.id, $r.package, $r.count, $r.status)
         }
-        $answer = (Read-Host 'Press Enter for [1], enter a number, type B to browse for manifest.json, or paste a path').Trim().Trim('"')
+        $answer = ([string](Read-Host 'Press Enter for [1], enter a number, type B to browse for manifest.json, or paste a path')).Trim().Trim('"')
         $chosen = $null
         if ([string]::IsNullOrWhiteSpace($answer)) { $chosen = $list[0].path }
         elseif ($answer -match '^\d+$') {
@@ -186,12 +199,12 @@ function Select-RestoreReceipt([string]$Game) {
             $chosen = Open-ReceiptDialog $backupRoot
             if (!$chosen) { throw 'Receipt selection cancelled' }
         } else { $chosen = $answer }
-        $confirm = (Read-Host ("Restore using {0}? Type Y to continue" -f $chosen)).Trim()
+        $confirm = ([string](Read-Host ("Restore using {0}? Type Y to continue" -f $chosen))).Trim()
         if ($confirm -ine 'Y') { throw 'Restore cancelled by user' }
         return $chosen
     }
     Write-Host "No backup receipts found under: $backupRoot"
-    $answer = (Read-Host 'Press Enter or B to browse for manifest.json, or paste its path').Trim().Trim('"')
+    $answer = ([string](Read-Host 'Press Enter or B to browse for manifest.json, or paste its path')).Trim().Trim('"')
     if ([string]::IsNullOrWhiteSpace($answer) -or $answer -ieq 'B') {
         $picked = Open-ReceiptDialog $backupRoot
         if (!$picked) { throw 'Restore requires -Receipt <manifest.json>' }
@@ -200,7 +213,7 @@ function Select-RestoreReceipt([string]$Game) {
     return $answer
 }
 function Verify-Package {
-    $manifest = Get-Content -LiteralPath (Join-Path $PackageRoot 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $manifest = Get-Content -LiteralPath ([IO.Path]::Combine($PackageRoot, 'package.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($manifest.schema -ne 1) { throw 'Unsupported package schema' }
     $seen = @{}
     foreach ($file in $manifest.files) {
@@ -211,7 +224,7 @@ function Verify-Package {
         if ((Get-Item -LiteralPath $path).Length -ne $file.size) { throw "Package size mismatch: $($file.path)" }
         if ($file.path.StartsWith('payload/') -and !(Allowed $file.path.Substring(8))) { throw "Unexpected payload path: $($file.path)" }
     }
-    foreach ($file in Get-ChildItem -LiteralPath (Join-Path $PackageRoot 'payload') -File -Recurse -Force) {
+    foreach ($file in Get-ChildItem -LiteralPath ([IO.Path]::Combine($PackageRoot, 'payload')) -File -Recurse -Force) {
         $relative = $file.FullName.Substring($PackageRoot.Length + 1).Replace('\','/')
         if (!$seen.ContainsKey($relative)) { throw "Unlisted payload file: $relative" }
     }
@@ -235,6 +248,10 @@ if ($Mode -eq 'VerifyPackage') { return }
 if (!$GameRoot) { $GameRoot = Select-GameRoot }
 $GameRoot = (Resolve-Path -LiteralPath $GameRoot).Path.TrimEnd('\')
 if (!(Test-Path -LiteralPath (Safe-Path $GameRoot 'rlyehshoujotaix_cl.exe') -PathType Leaf)) { throw 'Wrong game folder' }
+$pkgFull = [IO.Path]::GetFullPath($PackageRoot).TrimEnd('\')
+if ($Mode -ne 'Restore' -and ($pkgFull.Equals($GameRoot, [StringComparison]::OrdinalIgnoreCase) -or $pkgFull.StartsWith($GameRoot + '\', [StringComparison]::OrdinalIgnoreCase))) {
+    throw "Installer package is inside the game folder ($GameRoot). Extract the ZIP into a new folder outside the game folder (for example C:\rlyeh-ko) and run INSTALL.cmd from there."
+}
 if ($Mode -ne 'Plan' -and (Get-Process -Name 'rlyehshoujotaix_cl' -ErrorAction SilentlyContinue)) { throw 'Close the game first' }
 
 if ($Mode -eq 'Restore') {
