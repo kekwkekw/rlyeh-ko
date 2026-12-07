@@ -1,0 +1,166 @@
+# Standalone PowerShell 5.1/7 regression checks for installer/Install.ps1.
+# Exercises Find-GameRoots, Safe-Path (junction vs OneDrive), package-in-game-root refusal,
+# and minimal VerifyPackage/Plan/Install/Restore in special-character paths.
+param(
+    [string]$InstallScript = (Join-Path (Split-Path $PSScriptRoot -Parent) 'installer\Install.ps1')
+)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2
+
+$InstallScript = (Resolve-Path -LiteralPath $InstallScript).Path
+$scriptText = Get-Content -LiteralPath $InstallScript -Raw -Encoding UTF8
+$shell = (Get-Process -Id $PID).Path
+$passed = 0
+
+function Assert([bool]$Condition, [string]$Message) {
+    if (!$Condition) { throw "FAIL: $Message" }
+    $script:passed++
+    Write-Host "PASS: $Message"
+}
+
+function Sha256([string]$Path) {
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+
+# 1. Static regression guards on Install.ps1
+Assert ($scriptText -notmatch '\bJoin-Path\b') 'Install.ps1 avoids PS 5.1 Join-Path drive-lookup pitfalls'
+Assert ($scriptText -match '\.r-.*Substring\(0,\s*8\)') 'Atomic-Copy uses short temp suffix for MAX_PATH headroom'
+
+# Extract Safe-Path and Find-GameRoots definitions via AST for direct unit testing.
+$tokens = $null; $parseErrors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseInput($scriptText, [ref]$tokens, [ref]$parseErrors)
+Assert ($parseErrors.Count -eq 0) 'Install.ps1 parses with zero syntax errors'
+foreach ($fnName in @('Safe-Path', 'Find-GameRoots')) {
+    $fnAst = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $fnName }, $false)
+    Assert ($null -ne $fnAst) "Loaded function $fnName from Install.ps1"
+    Invoke-Expression $fnAst.Extent.Text
+}
+
+$work = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'rlyeh-inst-unit-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+[IO.Directory]::CreateDirectory($work) | Out-Null
+try {
+    # 2. Find-GameRoots with missing drive Z:\ in dmmgame.cnf + real game fixture
+    $fakeAppData = [IO.Path]::Combine($work, 'appdata')
+    $dmmDir = [IO.Path]::Combine($fakeAppData, 'dmmgameplayer5')
+    $fakeGame = [IO.Path]::Combine($work, 'discovered_game')
+    [IO.Directory]::CreateDirectory($dmmDir) | Out-Null
+    [IO.Directory]::CreateDirectory($fakeGame) | Out-Null
+    [IO.File]::WriteAllText([IO.Path]::Combine($fakeGame, 'rlyehshoujotaix_cl.exe'), 'fixture')
+    $dmmJson = @{
+        defaultInstallDir = 'Z:\MissingDriveDefault'
+        contents = @(
+            @{ productId = 'missing'; detail = @{ path = 'Z:\MissingDrive\rlyehshoujotaix_cl' } },
+            @{ productId = 'rlyehshoujotaix_cl'; detail = @{ path = $fakeGame } }
+        )
+    } | ConvertTo-Json -Depth 5
+    [IO.File]::WriteAllText([IO.Path]::Combine($dmmDir, 'dmmgame.cnf'), $dmmJson, (New-Object Text.UTF8Encoding($false)))
+
+    $oldAppData = $env:APPDATA
+    $oldUserProfile = $env:USERPROFILE
+    try {
+        $env:APPDATA = $fakeAppData
+        $env:USERPROFILE = 'Z:\MissingProfileDrive'
+        $found = @(Find-GameRoots)
+    } finally {
+        $env:APPDATA = $oldAppData
+        $env:USERPROFILE = $oldUserProfile
+    }
+    Assert ($found -contains $fakeGame) 'Find-GameRoots ignores missing drives (Z:) and finds valid DMM game folder'
+
+    # 3. Safe-Path blocks real Junctions, allows normal paths and OneDrive cloud-filter ancestor
+    $realDir = [IO.Path]::Combine($work, 'real_target')
+    $juncDir = [IO.Path]::Combine($work, 'junc_root')
+    [IO.Directory]::CreateDirectory($realDir) | Out-Null
+    New-Item -ItemType Junction -Path $juncDir -Target $realDir | Out-Null
+    try {
+        $threw = $false
+        try {
+            $null = Safe-Path $work 'junc_root/file.txt'
+        } catch {
+            $threw = $_.Exception.Message -match 'Linked paths are not supported'
+        }
+        Assert $threw 'Safe-Path rejects real directory junction inside root'
+    } finally {
+        [IO.Directory]::Delete($juncDir)
+    }
+
+    $oneDrive = if ($env:USERPROFILE) { [IO.Path]::Combine($env:USERPROFILE, 'OneDrive') } else { $null }
+    if ($oneDrive -and (Test-Path -LiteralPath $oneDrive -PathType Container)) {
+        $odItem = Get-Item -LiteralPath $oneDrive -Force
+        if (($odItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -and !$odItem.LinkType) {
+            $resolved = Safe-Path $oneDrive 'rlyeh-test/package.json'
+            Assert ($resolved.EndsWith('\rlyeh-test\package.json')) 'Safe-Path allows OneDrive cloud-filter ReparsePoint ancestor'
+        }
+    }
+
+    # Helper: build minimal valid package at $PkgDir
+    function Build-MinimalPackage([string]$PkgDir) {
+        $pay = [IO.Path]::Combine($PkgDir, 'payload')
+        [IO.Directory]::CreateDirectory($pay) | Out-Null
+        Copy-Item -LiteralPath $InstallScript -Destination ([IO.Path]::Combine($PkgDir, 'Install.ps1')) -Force
+        $cfg = [IO.Path]::Combine($pay, 'doorstop_config.ini')
+        [IO.File]::WriteAllText($cfg, "[General]`r`nenabled = true`r`n", (New-Object Text.UTF8Encoding($false)))
+        $manifest = @{
+            schema = 1
+            version = '0.3.4-test'
+            files = @(
+                @{ path = 'payload/doorstop_config.ini'; size = (Get-Item -LiteralPath $cfg).Length; sha256 = (Sha256 $cfg) }
+            )
+        } | ConvertTo-Json -Depth 5
+        [IO.File]::WriteAllText([IO.Path]::Combine($PkgDir, 'package.json'), $manifest, (New-Object Text.UTF8Encoding($false)))
+    }
+
+    function Run-Installer([string]$PkgDir, [string[]]$ArgsList) {
+        $fullArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ([IO.Path]::Combine($PkgDir, 'Install.ps1'))) + $ArgsList
+        $oldPref = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            $out = & $shell @fullArgs 2>&1
+            $code = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $oldPref
+        }
+        return [pscustomobject]@{ Code = $code; Output = ($out | Out-String) }
+    }
+
+    # 4. Refuse package extracted directly inside or under game folder
+    $inGame = [IO.Path]::Combine($work, 'in_game_root')
+    Build-MinimalPackage $inGame
+    [IO.File]::WriteAllText([IO.Path]::Combine($inGame, 'rlyehshoujotaix_cl.exe'), 'fixture')
+    $resDirect = Run-Installer $inGame @('-Mode', 'Install', '-GameRoot', $inGame)
+    Assert ($resDirect.Code -ne 0 -and $resDirect.Output -match 'Installer package is inside the game folder') 'Install refuses package extracted directly inside game folder'
+
+    $subGame = [IO.Path]::Combine($work, 'sub_game_root')
+    $subPkg = [IO.Path]::Combine($subGame, 'Rlyeh-Korean-sub')
+    [IO.Directory]::CreateDirectory($subGame) | Out-Null
+    [IO.File]::WriteAllText([IO.Path]::Combine($subGame, 'rlyehshoujotaix_cl.exe'), 'fixture')
+    Build-MinimalPackage $subPkg
+    $resSub = Run-Installer $subPkg @('-Mode', 'Plan', '-GameRoot', $subGame)
+    Assert ($resSub.Code -ne 0 -and $resSub.Output -match 'Installer package is inside the game folder') 'Plan refuses package extracted in a subfolder of game folder'
+
+    # 5. End-to-end minimal VerifyPackage -> Install -> No-op Reinstall -> Restore with Korean, spaces, brackets, and &
+    $korean = -join ([char[]](0xD14C, 0xC2A4, 0xD2B8))
+    $pkgSpecial = [IO.Path]::Combine($work, "$korean [1] & pkg")
+    $gameSpecial = [IO.Path]::Combine($work, "$korean [2] & game")
+    Build-MinimalPackage $pkgSpecial
+    [IO.Directory]::CreateDirectory($gameSpecial) | Out-Null
+    [IO.File]::WriteAllText([IO.Path]::Combine($gameSpecial, 'rlyehshoujotaix_cl.exe'), 'fixture')
+
+    $rVerify = Run-Installer $pkgSpecial @('-Mode', 'VerifyPackage')
+    Assert ($rVerify.Code -eq 0 -and $rVerify.Output -match 'Package verified: 0\.3\.4-test, 1 files') 'VerifyPackage succeeds in Korean/space/bracket/& path'
+
+    $rInstall = Run-Installer $pkgSpecial @('-Mode', 'Install', '-GameRoot', $gameSpecial)
+    Assert ($rInstall.Code -eq 0 -and $rInstall.Output -match 'Installed\.') 'Install succeeds in Korean/space/bracket/& path'
+    $receipt = [regex]::Match($rInstall.Output, '(?m)^Recovery receipt: ([^\r\n]+)').Groups[1].Value
+    Assert (![string]::IsNullOrWhiteSpace($receipt) -and (Test-Path -LiteralPath $receipt -PathType Leaf)) 'Install records valid recovery receipt'
+
+    $rAgain = Run-Installer $pkgSpecial @('-Mode', 'Install', '-GameRoot', $gameSpecial)
+    Assert ($rAgain.Code -eq 0 -and $rAgain.Output -match '0 will change') 'Identical reinstall is a no-op'
+
+    $rRestore = Run-Installer $pkgSpecial @('-Mode', 'Restore', '-GameRoot', $gameSpecial, '-Receipt', $receipt)
+    Assert ($rRestore.Code -eq 0 -and !(Test-Path -LiteralPath ([IO.Path]::Combine($gameSpecial, 'doorstop_config.ini')))) 'Restore removes newly installed managed file cleanly'
+
+    Write-Host "ALL $passed INSTALLER UNIT CHECKS PASSED ($($PSVersionTable.PSVersion))"
+} finally {
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+}
