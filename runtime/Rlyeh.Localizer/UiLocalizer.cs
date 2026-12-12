@@ -131,6 +131,8 @@ internal sealed class UiLocalizer
     {
         // Use the actual model-bound TMP field, never the nickname string as a
         // global exclusion. Pooled inactive rows must be protected as well.
+        // The game supplies its own translatable placeholder for an unset name.
+        if (source == "未設定") return false;
         var parent = text.transform.parent?.name;
         if (parent?.Contains("Name", StringComparison.OrdinalIgnoreCase) == true || text.name.Contains("Name", StringComparison.OrdinalIgnoreCase))
         {
@@ -141,7 +143,7 @@ internal sealed class UiLocalizer
             var profile = text.GetComponentInParent<OtherProfileView>(true);
             if (profile && profile.m_nameText == text) return true;
             var ownProfile = text.GetComponentInParent<MyProfileView>(true);
-            if (ownProfile && ownProfile.m_nameSerialize?.Text == text) return source != "未設定";
+            if (ownProfile && ownProfile.m_nameSerialize?.Text == text) return true;
             var battle = text.GetComponentInParent<BattlePvPPlayerView>(true);
             if (battle && battle.m_nameText == text) return true;
             var history = text.GetComponentInParent<PvPBattleLogListContentView>(true);
@@ -162,7 +164,7 @@ internal sealed class UiLocalizer
             var result = text.GetComponentInParent<ResultPvPUserInfoView>(true);
             if (result && result.m_nameText == text) return true;
             var header = text.GetComponentInParent<Header>(true);
-            if (header && header.m_userName == text) return source != "未設定";
+            if (header && header.m_userName == text) return true;
         }
         // The three native ranking views use the Name group for the nickname value.
         // Only exclude a label owned by the view and populated from its player model.
@@ -172,8 +174,7 @@ internal sealed class UiLocalizer
         var reward = text.GetComponentInParent<ServerRankingRewardPopupView>();
         if (reward && reward.m_nameText == text) return true;
         var own = text.GetComponentInParent<ServerRankingMyContentView>();
-        // The user's unconfigured nickname arrives from the game as its standard placeholder.
-        return own && own.m_nameText == text && source != "未設定";
+        return own && own.m_nameText == text;
     }
     private bool Request(int id, string source, string context, Func<string?>? read, Action<string> apply,
         string? translationSource = null, Func<string, string>? compose = null)
