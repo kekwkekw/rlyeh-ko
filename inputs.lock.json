@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "files": {
-    "hdTrans-0.9.5-source.zip": {
-      "sha256": "5fda9f4c677bc51c6172b50224ddfb321ce89dcbeaf0ab0aed02d0afde532167",
-      "source": "https://github.com/sokcuri/hdTrans/tree/acd67a792a99ac5da3d6622d4d3dd203e957acd1"
+    "hdTrans-0.9.9-source.zip": {
+      "sha256": "84c437696d1e5a4a498ce9c99b5469a9ce328c6a0c0cf18eaea77b059d76d911",
+      "source": "https://github.com/sokcuri/hdTrans/tree/4bf1be6f801ff781b9038fd5aa2260adc4b5e350"
     },
     "BepInEx-be.785-source.zip": {
       "sha256": "ad4efb167bef5d71e3e71b6fff0ede65a4ea70ac3bb1dace597f78bec825accd",
@@ -25,17 +25,17 @@
       "sha256": "b0142100166a3638929e687d01f935dfbe5af607390d7bf698492570a1e72c38",
       "source": "https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/Korean"
     },
-    "hdTrans-0.9.5-windows.zip": {
-      "sha256": "acdd19248a362fb8b84476c70470526e3aa41f08547527bc02fa72a3f54b9472",
-      "source": "https://github.com/sokcuri/hdTrans/releases/tag/v0.9.5"
+    "hdTrans-0.9.9-windows.zip": {
+      "sha256": "c72465664a17a6ffa96ad4a980155fea2f5ec4c0806589ab9bfb1bb7b1a0ba48",
+      "source": "https://github.com/sokcuri/hdTrans/releases/tag/v0.9.9"
     },
     "hdTransEngine.dll": {
-      "sha256": "ecf800cfb6b2db04c52afe178a33e9df77140679ad3080a9c09945af05266361",
-      "source": "hdTrans-0.9.5-windows.zip/hdTransEngine.dll"
+      "sha256": "ad5f2bff5827c3569b52d62708d9dee5dfc5a8f0da9398bcf7b197ec18a73be3",
+      "source": "hdTrans-0.9.9-windows.zip/hdTransEngine.dll"
     },
     "hdtrans-data/dicts.hdsnap": {
-      "sha256": "46111a76bf352452b81543e96aca84242fec4834cd422920ccb90e9512fe749c",
-      "source": "hdTrans-0.9.5-windows.zip/hdtrans-data/dicts.hdsnap"
+      "sha256": "d22c60547eb66615a76989fa73464948ba29c37a49f178db2b0dade4bccecefa",
+      "source": "hdTrans-0.9.9-windows.zip/hdtrans-data/dicts.hdsnap"
     },
     "notoserifcjkkr-bold.bundle": {
       "sha256": "f9263caab1722126a24c951b6acf011487478c3d32e8ecc89f0a3b3bd78daad3",

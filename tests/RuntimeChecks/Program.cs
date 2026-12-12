@@ -1,0 +1,130 @@
+using Rlyeh.Localizer.Core;
+using System.Diagnostics;
+using System.Text.Json;
+
+// Windows only. The worker runs for the process lifetime. Each child gets
+// a scratch copy, never the installed cache or the user's engine settings.
+if (args.Length == 1)
+{
+    var plugin = Path.GetFullPath(args[0]);
+    long before = GC.GetTotalMemory(true);
+    var timer = Stopwatch.StartNew();
+    var catalog = ImageCatalog.Load(Path.Combine(plugin,"images"));
+    long elapsed = timer.ElapsedMilliseconds;
+    long retained = GC.GetTotalMemory(true) - before;
+    Console.WriteLine($"Image catalog {catalog.Count}, {retained} retained bytes, {elapsed} ms");
+    Check(catalog.Count > 0 && retained < 16*1024*1024, "index only");
+    using var temp = new Scratch();
+    foreach (string name in new[]{"hdTransEngine.dll","hdtrans-data/dicts.hdsnap"})
+    {
+        string dest = Path.Combine(temp.Root,"native",name);
+        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+        File.Copy(Path.Combine(plugin,"native",name),dest);
+    }
+    Directory.CreateDirectory(Path.Combine(temp.Root,"glossary"));
+    foreach (var file in Directory.EnumerateFiles(Path.Combine(plugin,"glossary")))
+        File.Copy(file,Path.Combine(temp.Root,"glossary",Path.GetFileName(file)));
+    foreach (string scenario in new[]{"cold","malformed","locked","readonly","load","failure"})
+    {
+        var start = new ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=false};
+        if (Path.GetFileNameWithoutExtension(start.FileName)=="dotnet")
+            start.ArgumentList.Add(typeof(Program).Assembly.Location);
+        start.ArgumentList.Add(temp.Root);
+        start.ArgumentList.Add(scenario);
+        using var child = Process.Start(start)!;
+        if (!child.WaitForExit(30000)) { child.Kill(); throw new TimeoutException(scenario); }
+        Check(child.ExitCode==0,scenario);
+        if (scenario=="load")
+        {
+            var rows=File.ReadLines(Path.Combine(temp.Root,"cache","ui-observations.jsonl"));
+            int count=rows.Count(l=>l.Contains("\"source\""));
+            Check(count>=16 && count<30,"observation deduplication");
+        }
+    }
+    return;
+}
+if (args.Length != 2 || !File.Exists(Path.Combine(args[0],".test-only"))) throw new ArgumentException("Pass the package plugin directory");
+string root=args[0], test=args[1], cache=Path.Combine(root,"cache");
+string observations=Path.Combine(cache,"ui-observations.jsonl");
+string? journal=test=="cold"?null:Directory.GetFiles(cache,"*.jsonl").Single(p=>p!=observations);
+if (test=="malformed")
+{
+    File.AppendAllText(observations,"{}\n{\"id\":3}\n{\"id\":\""+new string('0',64)+"\"}\n{");
+    File.AppendAllText(journal!,"[null,\"x\"]\n[\"a\",null]\n"+new string('a',600000)+"\n[");
+}
+if(test=="readonly") File.SetAttributes(journal!,FileAttributes.ReadOnly);
+if(test=="load") File.SetAttributes(journal!,FileAttributes.Normal);
+using var first=test=="locked"?File.Open(journal!,FileMode.Open,FileAccess.Read,FileShare.None):null;
+using var second=test=="locked"?File.Open(observations,FileMode.Open,FileAccess.Read,FileShare.None):null;
+List<string> logs=new();
+string snapshot=Path.Combine(root,"native","hdtrans-data",test=="failure"?"missing":"dicts.hdsnap");
+var service=new TranslationService(root,snapshot,logs.Add,test=="load"?60:0);
+void Wait(Func<bool> condition)
+{
+    var until=Stopwatch.StartNew();
+    do
+    {
+        service.Drain();
+        if(condition()) return;
+        Thread.Sleep(5);
+    } while(until.ElapsedMilliseconds<12000);
+    throw new Exception(test+" timeout "+string.Join(" ",logs));
+}
+if (test=="failure")
+{
+    bool notified=false;
+    bool accepted=service.Request("失敗","story",(_,error)=>notified=error!=null);
+    Wait(()=>service.EngineFailed && (!accepted || notified));
+    Check(!service.Request("再試行","story",(_,_)=>{}),"fatal rejects future work");
+    return;
+}
+Wait(()=>logs.Any(line=>line.Contains("hdTrans ready 0.9.9")));
+if (test=="load")
+{
+    int replies=0, old=0;
+    List<string> order=new();
+    void Request(string key, string scope, bool high=false)
+    {
+        Check(service.Request(key,scope,(v,e)=>{if(e==null && v!=null){order.Add(key);replies++;}},presentation:high),"enqueue "+key,false);
+    }
+    for (int i=0;i<400;i++) Request("同じ画面","ui");
+    for (int i=0;i<15;i++) Request("通常画面"+i,"ui");
+    Request("通常画面14","ui",true);
+    Request("待ってください","story");
+    Wait(()=>replies==417);
+    Check(order.IndexOf("待ってください")<order.IndexOf("通常画面3") && order.IndexOf("通常画面14")<order.IndexOf("通常画面3"),"priority and fan-out");
+    service.Request("前の台詞","story",(_,_)=>old++);
+    service.Mode.SetEnabled(false);
+    Check(!service.Request("無効","story",(_,_)=>old++),"disabled");
+    service.Mode.SetEnabled(true);
+    service.Request("新しい台詞","story",(_,_)=>throw new InvalidOperationException());
+    Request("新しい台詞","story");
+    Wait(()=>replies==418);
+    Check(old==0 && logs.Any(x=>x.Contains("callback skipped")),"mode and callback isolation");
+    return;
+}
+Check(service.TryGetReady("対戦可能回数","ui",out string label) && label=="남은 대전","arena UI only");
+Check(!service.TryGetReady("対戦可能回数","story",out _),"UI override does not escape scope");
+const string source="旧人類の言葉です。";
+if(test=="malformed") Check(service.TryGetReady(source,"ui",out _) && logs.Count(x=>x.Contains("ignored 4"))==2,"bad rows preserve valid cache");
+if(test=="locked" || test=="readonly") Check(logs.Count(x=>x.Contains("continuing in memory"))==(test=="locked"?2:1),"file isolation");
+string text=test=="readonly"?"これが旧人類です。":source;
+string? result=null;
+Check(service.Request(text,"ui",(v,e)=>result=v),"request",false);
+Wait(()=>result!=null);
+Check(result!.Contains("구인류") && service.TryGetReady(text,"ui",out var hit) && hit==result,"native, dictionary and warm cache");
+static void Check(bool ok,string name,bool print=true)
+{
+    if(!ok) throw new Exception(name);
+    if(print) Console.WriteLine("PASS "+name);
+}
+sealed class Scratch : IDisposable
+{
+    public string Root {get;}=Directory.CreateTempSubdirectory().FullName;
+    public Scratch()=>File.WriteAllText(Path.Combine(Root,".test-only"),"");
+    public void Dispose()
+    {
+        foreach(var path in Directory.GetFiles(Root,"*.jsonl",SearchOption.AllDirectories)) File.SetAttributes(path,FileAttributes.Normal);
+        Directory.Delete(Root,true);
+    }
+}

@@ -102,7 +102,7 @@ internal sealed class AcquisitionTextLocalizer
         {
             if (!Current(state) || !state.Pending || !state.Slot.Accepts(revision, source)) return;
             state.Ready = error == null && value != null ? Validate(state, value) : source;
-        }, context);
+        }, context, presentation: true);
         if (!accepted) { state.Pending = false; state.Ready = source; }
     }
     // This is the native caller's observed void Play boundary. SetText can be

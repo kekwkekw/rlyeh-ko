@@ -4,9 +4,9 @@ import argparse, hashlib, json, shutil, zipfile
 from image_data import image_files
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.3.4'
-DATE = (2026, 12, 7, 0, 0, 0)
-SOURCE_ZIPS = ['hdTrans-0.9.5-source.zip', 'BepInEx-be.785-source.zip',
+VERSION = '0.4.0'
+DATE = (2026, 12, 12, 0, 0, 0)
+SOURCE_ZIPS = ['hdTrans-0.9.9-source.zip', 'BepInEx-be.785-source.zip',
                'Il2CppInterop-1.5.3-rlyeh-source.zip', 'UnityDoorstop-4.5.0-source.zip',
                'Dobby-1.0.5-source.zip', 'NotoSerifCJKkr-font-source.zip']
 ROOT_FILES = ['.gitignore','.gitattributes','LICENSE','README.md','SOURCE_CODE.md','THIRD_PARTY.md','build.ps1','inputs.lock.json',
@@ -50,7 +50,7 @@ def main():
         actual=sha(path)
         if actual!=expected: raise ValueError('Input differs from lock: '+key)
         checked[key]=actual
-    verify('hdTrans-0.9.5-windows.zip',args.hdtrans_zip)
+    verify('hdTrans-0.9.9-windows.zip',args.hdtrans_zip)
     for name in SOURCE_ZIPS: verify(name,args.inputs_dir/name)
     verify('notoserifcjkkr-bold.bundle',args.font_root/'notoserifcjkkr-bold.bundle')
     for name,sub in [('Il2CppInterop.Runtime.dll','Il2CppInterop.Runtime/net6.0'),('Il2CppInterop.Common.dll','Il2CppInterop.Common/netstandard2.0')]:
@@ -64,7 +64,7 @@ def main():
     if stock_manifest!=lock['bepinex_files']: raise ValueError('Stock BepInEx inputs changed')
     files=source_files()
     out.mkdir(parents=True)
-    package=out/f'Rlyeh-Korean-{VERSION}-hdTrans-0.9.5'
+    package=out/f'Rlyeh-Korean-{VERSION}-hdTrans-0.9.9'
     payload=package/'payload'
     def copy(src,relative):
         dest=package/relative
@@ -100,7 +100,7 @@ def main():
     copy(out/source_name,'sources/'+source_name)
     contents=[{'path':p.relative_to(package).as_posix(),'size':p.stat().st_size,'sha256':sha(p)}
               for p in sorted(package.rglob('*')) if p.is_file()]
-    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-07','hdTrans':'0.9.5',
+    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-12','hdTrans':'0.9.9',
               'status':'stable','files':contents}
     (package/'package.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     archive(out/(package.name+'.zip'),[(package.name+'/'+p.relative_to(package).as_posix(),p) for p in package.rglob('*') if p.is_file()])

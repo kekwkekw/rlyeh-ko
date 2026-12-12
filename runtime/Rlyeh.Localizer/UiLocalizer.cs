@@ -50,7 +50,7 @@ internal sealed class UiLocalizer
     }
     public void Queue(UnityEngine.UI.Text text)
     {
-        if (!plugin.Mode.Enabled || applying || !text || !text.isActiveAndEnabled || text.TryCast<UguiNovelText>() != null || plugin.StoryNameIds.Contains(text.GetInstanceID())) return;
+        if (!plugin.Mode.Enabled || applying || !text || !text.isActiveAndEnabled || text.TryCast<UguiNovelText>() != null || plugin.StoryNames.GetValueOrDefault(text.GetInstanceID()) == text) return;
         var input = text.GetComponentInParent<UnityEngine.UI.InputField>();
         if (input && input.textComponent == text) return;
         string source = text.text ?? "";
@@ -127,18 +127,54 @@ internal sealed class UiLocalizer
         if (fallbacks == null) text.font.fallbackFontAssetTable = fallbacks = new Il2CppSystem.Collections.Generic.List<TMP_FontAsset>();
         if (!fallbacks.Contains(fallback)) fallbacks.Add(fallback);
     }
-    internal static bool IsRankingNickname(TMP_Text text, string source)
+    internal static bool IsPlayerName(TMP_Text text, string source)
     {
+        // Use the actual model-bound TMP field, never the nickname string as a
+        // global exclusion. Pooled inactive rows must be protected as well.
+        // The game supplies its own translatable placeholder for an unset name.
+        if (source == "未設定") return false;
+        var parent = text.transform.parent?.name;
+        if (parent?.Contains("Name", StringComparison.OrdinalIgnoreCase) == true || text.name.Contains("Name", StringComparison.OrdinalIgnoreCase))
+        {
+            var opponent = text.GetComponentInParent<PvPSelectOpponentContentView>(true);
+            if (opponent && opponent.m_nameText == text) return true;
+            var challenge = text.GetComponentInParent<PvPChallengeConfirmPopup>(true);
+            if (challenge && challenge.m_nameText == text) return true;
+            var profile = text.GetComponentInParent<OtherProfileView>(true);
+            if (profile && profile.m_nameText == text) return true;
+            var ownProfile = text.GetComponentInParent<MyProfileView>(true);
+            if (ownProfile && ownProfile.m_nameSerialize?.Text == text) return true;
+            var battle = text.GetComponentInParent<BattlePvPPlayerView>(true);
+            if (battle && battle.m_nameText == text) return true;
+            var history = text.GetComponentInParent<PvPBattleLogListContentView>(true);
+            if (history && history.m_nameText == text) return true;
+            var player = text.GetComponentInParent<PvPUserContentView>(true);
+            if (player && player.m_nameText == text) return true;
+            // Rankings can reference a presenter on a sibling transform.
+            var ranking = text.GetComponentInParent<PvPRankingContentView>(true);
+            if (ranking && ranking.m_userContent && ranking.m_userContent.m_nameText == text) return true;
+            var member = text.GetComponentInParent<GuildMemberRankingContent>(true);
+            if (member && member.m_nameText == text) return true;
+            var mini = text.GetComponentInParent<MiniGameRankingContent>(true);
+            if (mini && mini.m_nameText == text) return true;
+            var friend = text.GetComponentInParent<FriendScrollContent>(true);
+            if (friend && friend.m_name == text) return true;
+            var summary = text.GetComponentInParent<BasicUserSummaryView>(true);
+            if (summary && summary.m_nameText == text) return true;
+            var result = text.GetComponentInParent<ResultPvPUserInfoView>(true);
+            if (result && result.m_nameText == text) return true;
+            var header = text.GetComponentInParent<Header>(true);
+            if (header && header.m_userName == text) return true;
+        }
         // The three native ranking views use the Name group for the nickname value.
         // Only exclude a label owned by the view and populated from its player model.
-        if (text.transform.parent?.name != "Name") return false;
+        if (parent != "Name") return false;
         var row = text.GetComponentInParent<ServerRankingListContentView>();
         if (row && row.m_nameText == text) return true;
         var reward = text.GetComponentInParent<ServerRankingRewardPopupView>();
         if (reward && reward.m_nameText == text) return true;
         var own = text.GetComponentInParent<ServerRankingMyContentView>();
-        // The user's unconfigured nickname arrives from the game as its standard placeholder.
-        return own && own.m_nameText == text && source != "未設定";
+        return own && own.m_nameText == text;
     }
     private bool Request(int id, string source, string context, Func<string?>? read, Action<string> apply,
         string? translationSource = null, Func<string, string>? compose = null)
@@ -167,7 +203,11 @@ internal sealed class UiLocalizer
             if (read() != source) { state.Slot.Invalidate(); state.Target = null; return; }
             if (error != null || result == null) { state.Target = source; return; }
             Apply(state, source, compose == null ? result : compose(result), apply);
-        }, context)) { state.Target = null; state.Slot.Invalidate(); }
+        }, context))
+        {
+            if (plugin.Service.EngineFailed) state.Target = source;
+            else { state.Target = null; state.Slot.Invalidate(); }
+        }
         return false;
     }
     private void Apply(UiState state, string source, string result, Action<string> apply)

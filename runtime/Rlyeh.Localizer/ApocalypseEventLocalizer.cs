@@ -98,7 +98,7 @@ internal sealed class ApocalypseEventLocalizer
         {
             if (!Current(state) || !state.Pending || !state.Slot.Accepts(revision, source)) return;
             state.Ready = error == null && value != null ? Validate(state, value) : source;
-        }, context);
+        }, context, presentation: true);
         if (!accepted) { state.Pending = false; state.Ready = source; }
     }
     // ContinuePlay can leave page.m_story pointing at the initial story. Read

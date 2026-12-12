@@ -20,6 +20,11 @@ internal static class ImageCatalogChecks
             File.WriteAllBytes(Path.Combine(directory, "files", hash + ".png"), png);
             void Write(params ImageCatalog.Entry[] entries) => File.WriteAllText(Path.Combine(directory, "catalog.json"),
                 JsonSerializer.Serialize(new ImageCatalog.Document { Entries = entries.ToList() }));
+            bool PayloadRejected()
+            {
+                try { ImageCatalog.Load(directory).Find("sprite", "theme_title", 1, 1, "")?.ReadVerified(); return false; }
+                catch (InvalidDataException) { return true; }
+            }
             bool Rejected()
             {
                 try { ImageCatalog.Load(directory); return false; }
@@ -37,7 +42,10 @@ internal static class ImageCatalogChecks
             var unsafeEntry = Entry(""); unsafeEntry.File = "../outside.png"; Write(unsafeEntry);
             check(Rejected(), "image payload paths are fixed to content hashes");
             var dimensions = Entry(""); dimensions.Width = 2; Write(dimensions);
-            check(Rejected(), "cropped sprite exports cannot silently change the original canvas");
+            bool badDimensions = false;
+            try { ImageCatalog.Load(directory).Find("sprite","theme_title",2,1,"")!.ReadVerified(); }
+            catch (InvalidDataException) { badDimensions = true; }
+            check(badDimensions,"cropped sprite exports cannot silently change the original canvas");
             Write(Entry(""));
             var first = Entry(""); first.SourceSignature = new string('0', 16384);
             var second = Entry(""); second.SourceSignature = new string('f', 16384);
@@ -82,7 +90,11 @@ internal static class ImageCatalogChecks
             Write(Entry(""));
             byte[] corrupt = png.ToArray(); corrupt[^1] ^= 1;
             File.WriteAllBytes(Path.Combine(directory, "files", hash + ".png"), corrupt);
-            check(Rejected(), "modified PNG bytes are rejected before Unity decoding");
+            check(PayloadRejected(), "modified PNG bytes are rejected before Unity decoding");
+            File.Delete(Path.Combine(directory, "files", hash + ".png"));
+            var lazy = ImageCatalog.Load(directory).Find("sprite","theme_title",1,1,"")!;
+            File.WriteAllBytes(Path.Combine(directory, "files", hash + ".png"), png);
+            check(lazy.ReadVerified().SequenceEqual(png), "only the requested PNG is opened at use time");
         }
         finally { Directory.Delete(directory, true); }
     }
