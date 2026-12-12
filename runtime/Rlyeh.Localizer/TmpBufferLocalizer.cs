@@ -58,7 +58,7 @@ internal sealed class TmpBufferLocalizer
     {
         if (AcquisitionTextLocalizer.Owns(text)) return true;
         if (ApocalypseEventLocalizer.Owns(text)) return true;
-        if (GachaConfirmText.Owns(text) || UiLocalizer.IsRankingNickname(text, source)) return true;
+        if (GachaConfirmText.Owns(text) || UiLocalizer.IsPlayerName(text, source)) return true;
         var input = text.GetComponentInParent<TMP_InputField>();
         return input && input.textComponent == text;
     }
@@ -166,7 +166,12 @@ internal sealed class TmpBufferLocalizer
             state.Text.SetVerticesDirty();
             state.Text.SetLayoutDirty();
         }, state.Context);
-        if (!accepted) { state.Pending = false; retries[id] = state; }
+        if (!accepted)
+        {
+            state.Pending = false;
+            if (plugin.Service.EngineFailed) state.Failed = true;
+            else retries[id] = state;
+        }
     }
     internal void Tick()
     {

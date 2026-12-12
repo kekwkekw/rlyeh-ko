@@ -99,7 +99,8 @@ public sealed class TextCatalog
         if (!Controls.Matches(source).Select(m => m.Value).SequenceEqual(Controls.Matches(target).Select(m => m.Value)))
             throw new InvalidDataException("Display/control tokens changed");
         static IEnumerable<string> LiteralNumbers(string text) => Numbers.Matches(Controls.Replace(Slots.Replace(text, ""), ""))
-            .Select(m => m.Value);
+            // Compare the same numeric token across Japanese and Korean widths.
+            .Select(m => m.Value.Normalize(System.Text.NormalizationForm.FormKC));
         if (!LiteralNumbers(source).SequenceEqual(LiteralNumbers(target))) throw new InvalidDataException("Literal numbers changed");
     }
 

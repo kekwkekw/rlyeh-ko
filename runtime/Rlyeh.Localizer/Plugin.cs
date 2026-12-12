@@ -9,7 +9,7 @@ using Utage;
 
 namespace Rlyeh.Localizer;
 
-[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.3.4")]
+[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.4.0")]
 public sealed class Plugin : BasePlugin
 {
     internal static Plugin Instance = null!;
@@ -32,7 +32,7 @@ public sealed class Plugin : BasePlugin
     internal ApocalypseEventLocalizer ApocalypseEvents = null!;
     internal ImageLocalizer Images = null!;
     internal ScenarioLocalizer Scenarios = null!;
-    internal readonly HashSet<int> StoryNameIds = new();
+    internal readonly Dictionary<int, UnityEngine.UI.Text> StoryNames = new();
     internal readonly Dictionary<int, WindowState> Windows = new();
     public override void Load()
     {
@@ -90,6 +90,7 @@ public sealed class Plugin : BasePlugin
         if (Input.GetKeyDown(KeyCode.F2)) SetEnabled(!Mode.Enabled);
         if (Time.realtimeSinceStartup < nextFontPrune) return;
         nextFontPrune = Time.realtimeSinceStartup + 2;
+        foreach (int id in StoryNames.Where(x => !x.Value).Select(x => x.Key).ToArray()) StoryNames.Remove(id);
         foreach (int id in savedFonts.Where(x => !x.Value.View).Select(x => x.Key).ToArray()) savedFonts.Remove(id);
     }
     internal void DrawModeNotice()
@@ -123,7 +124,7 @@ public sealed class Plugin : BasePlugin
         EnsureUguiFont(window.Text);
         if (window.nameText)
         {
-            StoryNameIds.Add(window.nameText.GetInstanceID());
+            StoryNames[window.nameText.GetInstanceID()] = window.nameText;
             EnsureUguiFont(window.nameText);
         }
     }
@@ -162,7 +163,7 @@ public sealed class Plugin : BasePlugin
     }
     internal void Changed(AdvUguiMessageWindow window, AdvMessageWindow model)
     {
-        if (window.nameText) StoryNameIds.Add(window.nameText.GetInstanceID());
+        if (window.nameText) StoryNames[window.nameText.GetInstanceID()] = window.nameText;
         int id = window.GetInstanceID();
         if (!Windows.TryGetValue(id, out var state)) Windows[id] = state = new WindowState(window);
         string source = model.Text?.OriginalText ?? "";

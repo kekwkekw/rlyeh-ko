@@ -30,14 +30,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -Mode Inst
 실행 정책 옵션은 해당 프로세스에만 적용되며 시스템 정책을 변경하지 않습니다.
 새 패키지를 풀 때 이전 패키지 폴더 위에 덮어 풀지 마세요.
 
-## v0.3.3 및 이전 버전에서 업데이트
+## v0.3.4 및 이전 버전에서 업데이트
 
-게임을 종료하고 v0.3.4 ZIP을 새 폴더에 풀어 같은 게임 경로에 설치합니다.
-플러그인과 필요한 데이터를 갱신하며, 기존 설정·캐시는 보존합니다. v0.3.3에서 업데이트할 때 번역 동작·이미지·용어집·hdTrans 데이터는 동일합니다.
+게임을 종료하고 v0.4.0 ZIP을 새 폴더에 풀어 같은 게임 경로에 설치합니다.
+플러그인과 필요한 데이터를 갱신하며, 기존 설정·캐시는 보존합니다. 이번에는 엔진과 용어집이 바뀌어 새 캐시를 만듭니다. 처음 보는 문구에는 번역 시간이 걸릴 수 있습니다.
 업데이트가 기록한 새 `manifest.json`으로 복구하면 업데이트 이전 버전의 관리 파일로 돌아갑니다.
 이번 버전은 이전과 관리 파일이 같지 않으므로 새 복구 기록을 보관하세요.
 
-동일한 v0.3.4를 다시 설치하면 파일이 모두 일치할 때 변경 0건을 표시합니다.
+동일한 v0.4.0를 다시 설치하면 파일이 모두 일치할 때 변경 0건을 표시합니다.
 이 경우 새 복구 기록을 만들지 않으며, 원래 설치의 `manifest.json`을 사용합니다.
 
 ## 기존 RlyehTextFix에서 이전
@@ -100,7 +100,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -Mode Rest
 ## 문제 확인
 
 `BepInEx/LogOutput.log`에서 `Chainloader startup complete`, `Using bundled hdTrans dictionary`,
-`hdTrans ready 0.9.5`, `Dynamic font ready`, `TMP Korean font ready`를 확인합니다.
+`hdTrans ready 0.9.9`, `Dynamic font ready`, `TMP Korean font ready`를 확인합니다.
 현재 Unity 6000.3.5f2에서 기존 `Class::Init ... substitute` 경고는 알려진 대체 경로입니다.
 새 게임 빌드의 Unity/IL2CPP 구조가 달라지면 재검증이 필요합니다.
 문제 신고에는 오류 부분만 사용하고 계정·인증 정보가 섞인 전체 로그를 그대로 공개하지 마세요.

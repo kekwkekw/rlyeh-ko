@@ -16,16 +16,46 @@ public sealed class ImageCatalog
         public string File { get; set; } = "";
         public string Sha256 { get; set; } = "";
         public int Bytes { get; set; }
-        public string SourceSignature { get; set; } = "";
+        internal byte[] Fingerprint { get; private set; } = Array.Empty<byte>();
+        public string SourceSignature
+        {
+            get => Convert.ToHexString(Fingerprint).ToLowerInvariant();
+            set
+            {
+                if (value == null || (value.Length != 0 && value.Length != 16384) ||
+                    value.Any(c => !"0123456789abcdef".Contains(c)))
+                    throw new InvalidDataException("Invalid image signature");
+                Fingerprint = Convert.FromHexString(value);
+            }
+        }
         public string SourcePixelHash { get; set; } = "";
-        public string Key => MakeKey(Kind, Name, Width, Height, Scope) + "\u001f" + (SourcePixelHash.Length != 0 ? SourcePixelHash : SourceSignature);
+        public string Key => MakeKey(Kind, Name, Width, Height, Scope) + "\u001f" + (SourcePixelHash.Length != 0 ? SourcePixelHash : Fingerprint.Length == 0 ? "" : Convert.ToHexString(SHA256.HashData(Fingerprint)));
     }
     public sealed class Document
     {
         public int Version { get; set; } = 1;
         public List<Entry> Entries { get; set; } = new();
     }
-    public sealed record Asset(Entry Entry, byte[] Png);
+    public sealed record Asset(Entry Entry, string Path)
+    {
+        public byte[] ReadVerified()
+        {
+            // Check the same open handle that supplies the bytes. No payload
+            // survives in the catalog after Unity has decoded it.
+            using var input = File.OpenRead(Path);
+            if (input.Length != Entry.Bytes) throw new InvalidDataException("Image byte count mismatch");
+            byte[] result = new byte[Entry.Bytes];
+            int read = 0;
+            while (read < result.Length)
+            {
+                int n = input.Read(result,read,result.Length-read);
+                if (n == 0) throw new EndOfStreamException();
+                read += n;
+            }
+            ValidatePng(Entry,result);
+            return result;
+        }
+    }
     private readonly Dictionary<string, Asset> assets = new(StringComparer.Ordinal);
     private readonly Dictionary<string, List<Asset>> targets = new(StringComparer.Ordinal);
     public int Count => assets.Count;
@@ -37,12 +67,13 @@ public sealed class ImageCatalog
         var catalog = new ImageCatalog();
         string path = Path.Combine(directory, "catalog.json");
         if (!System.IO.File.Exists(path)) return catalog;
-        var doc = JsonSerializer.Deserialize<Document>(System.IO.File.ReadAllText(path),
+        using var stream = File.OpenRead(path);
+        var doc = JsonSerializer.Deserialize<Document>(stream,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         if (doc == null || doc.Version != 1 || doc.Entries == null || doc.Entries.Count > 4096)
             throw new InvalidDataException("Unsupported image catalog");
         long total = 0;
-        var payloads = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        var payloads = new HashSet<string>(StringComparer.Ordinal);
         foreach (var entry in doc.Entries)
         {
             if (entry == null || entry.Kind is not ("sprite" or "texture") ||
@@ -51,23 +82,17 @@ public sealed class ImageCatalog
                 entry.Width < 1 || entry.Width > 4096 || entry.Height < 1 || entry.Height > 4096 ||
                 entry.Bytes < 33 || entry.Bytes > 8 * 1024 * 1024 || entry.Sha256 == null ||
                 entry.Sha256.Length != 64 || entry.Sha256.Any(c => !"0123456789abcdef".Contains(c)) ||
-                entry.SourceSignature == null || (entry.SourceSignature.Length != 0 &&
-                    (entry.SourceSignature.Length != 16384 || entry.SourceSignature.Any(c => !"0123456789abcdef".Contains(c)))) ||
                 entry.SourcePixelHash == null || (entry.SourcePixelHash.Length != 0 &&
                     (entry.SourcePixelHash.Length != 64 || entry.SourcePixelHash.Any(c => !"0123456789abcdef".Contains(c)))) ||
                 entry.File != "files/" + entry.Sha256 + ".png" || catalog.assets.ContainsKey(entry.Key))
                 throw new InvalidDataException("Invalid or duplicate image target");
             string file = Path.Combine(directory, entry.File);
-            if (new FileInfo(file).Length != entry.Bytes) throw new InvalidDataException("Image byte count mismatch");
-            if (!payloads.TryGetValue(entry.Sha256, out byte[]? png))
+            if (payloads.Add(entry.Sha256))
             {
                 total += entry.Bytes;
                 if (total > 512L * 1024 * 1024) throw new InvalidDataException("Image catalog exceeds 512 MiB of unique payloads");
-                png = System.IO.File.ReadAllBytes(file);
-                payloads.Add(entry.Sha256, png);
             }
-            ValidatePng(entry, png);
-            var asset = new Asset(entry, png);
+            var asset = new Asset(entry, file);
             catalog.assets.Add(entry.Key, asset);
             string target = MakeKey(entry.Kind, entry.Name, entry.Width, entry.Height, entry.Scope);
             if (!catalog.targets.TryGetValue(target, out var list)) catalog.targets[target] = list = new();
@@ -86,7 +111,7 @@ public sealed class ImageCatalog
             throw new InvalidDataException("Image hash, PNG header, or dimensions mismatch");
     }
     public bool NeedsSignature(string kind, string name, int width, int height, string scope)
-        => Candidates(kind, name, width, height, scope)?.Any(x => x.Entry.SourceSignature.Length != 0) == true;
+        => Candidates(kind, name, width, height, scope)?.Any(x => x.Entry.Fingerprint.Length != 0) == true;
     private List<Asset>? Candidates(string kind, string name, int width, int height, string scope)
     {
         if (targets.TryGetValue(MakeKey(kind, name, width, height, scope), out var list)) return list;
@@ -96,13 +121,13 @@ public sealed class ImageCatalog
     {
         var list = Candidates(kind, name, width, height, scope);
         if (list == null) return null;
-        var legacy = list.FirstOrDefault(x => x.Entry.SourceSignature.Length == 0);
+        var legacy = list.FirstOrDefault(x => x.Entry.Fingerprint.Length == 0);
         if (legacy != null) return legacy;
         var exact = list.FirstOrDefault(x => x.Entry.SourcePixelHash.Length != 0 && x.Entry.SourcePixelHash == pixelHash);
         if (exact != null) return exact;
         if (signature == null || signature.Length != 8192) return null;
-        var scores = list.Where(x => WithinGpuTolerance(signature, Convert.FromHexString(x.Entry.SourceSignature)))
-            .Select(x => (asset: x, distance: SignatureDistance(signature, Convert.FromHexString(x.Entry.SourceSignature))))
+        var scores = list.Where(x => WithinGpuTolerance(signature, x.Entry.Fingerprint))
+            .Select(x => (asset: x, distance: SignatureDistance(signature, x.Entry.Fingerprint)))
             .OrderBy(x => x.distance).ToArray();
         // BCn GPU decoding differs slightly from CPU extraction. Every 64x32 RGBA cell must
         // stay within the bounded decoder tolerance and whole-grid average 0.25. No broad nearest match.

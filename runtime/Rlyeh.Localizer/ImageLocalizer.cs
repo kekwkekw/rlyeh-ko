@@ -28,6 +28,10 @@ internal sealed class ImageLocalizer
     private readonly Dictionary<int, TextureState> rawViews = new();
     private readonly Dictionary<int, string> scopes = new();
     private readonly Dictionary<string, Texture2D> textures = new();
+    private readonly Dictionary<string, long> recent = new();
+    private readonly HashSet<string> rejected = new();
+    private long access;
+    private const long TextureBudget = 96L * 1024 * 1024;
     private readonly Dictionary<(int, string), SpritePair> sprites = new();
     private readonly Dictionary<(int, string), (Sprite Source, ImageCatalog.Asset? Asset)> resolved = new();
     private readonly Dictionary<int, Sprite> originalSprites = new();
@@ -119,20 +123,72 @@ internal sealed class ImageLocalizer
     private Texture2D? Load(ImageCatalog.Asset asset)
     {
         string key = asset.Entry.Sha256;
-        if (textures.TryGetValue(key, out var cached) && cached) return cached;
-        var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-        if (!ImageConversion.LoadImage(texture, asset.Png, true) ||
-            texture.width != asset.Entry.Width || texture.height != asset.Entry.Height)
+        if (rejected.Contains(asset.Entry.Key)) return null;
+        if (textures.TryGetValue(key, out var cached) && cached)
         {
-            Object.Destroy(texture);
-            throw new InvalidDataException("Could not decode local image " + asset.Entry.Name);
+            if (cached.width != asset.Entry.Width || cached.height != asset.Entry.Height) return null;
+            recent[key] = ++access;
+            return cached;
         }
-        texture.name = "Rlyeh.Localizer:" + key;
-        texture.filterMode = FilterMode.Bilinear;
-        texture.wrapMode = TextureWrapMode.Clamp;
-        Object.DontDestroyOnLoad(texture);
-        textures[key] = texture;
-        return texture;
+        Texture2D? texture = null;
+        try
+        {
+            var bytes = asset.ReadVerified();
+            texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            if (!ImageConversion.LoadImage(texture, bytes, true) ||
+                texture.width != asset.Entry.Width || texture.height != asset.Entry.Height)
+                throw new InvalidDataException("Could not decode local image");
+            texture.name = "Rlyeh.Localizer:" + key;
+            texture.filterMode = FilterMode.Bilinear;
+            texture.wrapMode = TextureWrapMode.Clamp;
+            Object.DontDestroyOnLoad(texture);
+            textures[key] = texture;
+            recent[key] = ++access;
+            return texture;
+        }
+        catch (Exception ex)
+        {
+            if (texture) Object.Destroy(texture);
+            rejected.Add(asset.Entry.Key);
+            plugin.Log.LogWarning($"IMAGE original retained {asset.Entry.Name} ({ex.GetType().Name})");
+            return null;
+        }
+    }
+    private void TrimTextures()
+    {
+        long cost = 0;
+        foreach (var item in textures.Values) if (item) cost += (long)item.width * item.height * 4;
+        if (cost <= TextureBudget) return;
+        // Never release a sprite still assigned to a hidden, disabled or
+        // override-covered view. F2 needs the original, pinned independently.
+        var used = new HashSet<int>();
+        void Mark(Texture? t) { if (t) used.Add(t!.GetInstanceID()); }
+        foreach (var state in views.Values)
+        {
+            var main = state.View.sprite;
+            var over = state.View.m_OverrideSprite;
+            if (main) Mark(main.texture);
+            if (over) Mark(over.texture);
+        }
+        foreach (var state in rawViews.Values) Mark(state.View.texture);
+        foreach (string key in textures.Keys.OrderBy(k => recent.GetValueOrDefault(k)).ToArray())
+        {
+            if (cost <= TextureBudget) break;
+            var texture = textures[key];
+            if (texture && used.Contains(texture.GetInstanceID())) continue;
+            textures.Remove(key);
+            recent.Remove(key);
+            if (!texture) continue;
+            foreach (var pair in sprites.Where(x => x.Value.Replacement && x.Value.Replacement.texture == texture).ToArray())
+            {
+                originalSprites.Remove(pair.Value.Replacement.GetInstanceID());
+                Object.Destroy(pair.Value.Replacement);
+                sprites.Remove(pair.Key);
+            }
+            originalTextures.Remove(texture.GetInstanceID());
+            cost -= (long)texture.width * texture.height * 4;
+            Object.Destroy(texture);
+        }
     }
     private Sprite? Translate(Sprite? original, string scope)
     {
@@ -151,7 +207,10 @@ internal sealed class ImageLocalizer
         Pin(original); Pin(original.texture);
         var key = (original.GetInstanceID(), asset.Entry.Key);
         if (sprites.TryGetValue(key, out var pair) && pair.Original == original && pair.Replacement && pair.Replacement.texture)
+        {
+            recent[asset.Entry.Sha256] = ++access;
             return pair.Replacement;
+        }
         var texture = Load(asset);
         if (!texture) return original;
         var replacement = Sprite.Create(texture, new Rect(0, 0, rect.width, rect.height),
@@ -269,6 +328,7 @@ internal sealed class ImageLocalizer
             }
             sprites.Remove(key);
         }
+        TrimTextures();
     }
 }
 

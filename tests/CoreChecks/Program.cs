@@ -2,6 +2,13 @@ using Rlyeh.Localizer.Core;
 using System.Text.Json;
 
 void Check(bool result, string label) { if (!result) throw new Exception(label); Console.WriteLine("PASS " + label); }
+TextCatalog.ValidateControls("倍率１．７と２", "배율 1.7과 2");
+Check(true, "equal fullwidth and ASCII number tokens");
+foreach (var wrong in new[] { "배율 1.8과 2", "배율 17과 2", "배율 1.7", "배율 1.7과 2개와 3" })
+{
+    try { TextCatalog.ValidateControls("倍率１．７と２", wrong); throw new Exception("number changed"); }
+    catch (InvalidDataException) { Check(true, "numeric change rejected: "+wrong); }
+}
 UiDecorationChecks.Run(Check);
 ImageCatalogChecks.Run(Check);
 ScenarioChecks.Run(Check);

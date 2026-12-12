@@ -6,7 +6,7 @@
 
 | 구성요소 | 사용 버전 | 라이선스/고지 파일 |
 |---|---|---|
-| hdTrans / Sokcuri | 0.9.5 | AGPL-3.0-only, `hdTrans-LICENSE.txt`, `hdTrans-NOTICE.txt`, `hdTrans-THIRD-PARTY-NOTICES.txt` |
+| hdTrans / Sokcuri | 0.9.9 | AGPL-3.0-only, `hdTrans-LICENSE.txt`, `hdTrans-NOTICE.txt`, `hdTrans-THIRD-PARTY-NOTICES.txt` |
 | BepInEx / BepInEx Team | 6.0.0-be.785 | LGPL-2.1-only, `BepInEx-LICENSE.txt` |
 | UnityDoorstop / NeighTools | 4.5.0 | LGPL-2.1, `UnityDoorstop-LICENSE.txt` |
 | Il2CppInterop / BepInEx contributors | 1.5.3 + Rlyeh 수정 | LGPL-3.0-only, `Il2CppInterop-LGPL-3.0.txt`, `GPL-3.0.txt` |
