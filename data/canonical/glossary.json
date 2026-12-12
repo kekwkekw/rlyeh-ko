@@ -587,6 +587,22 @@
     ]
   },
   {
+    "entry_id": "0a19b9e77e688e4ea738",
+    "ja": "対戦可能回数",
+    "ko": "남은 대전",
+    "entry_type": "term",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex UI context review 2026-12-12 (not user-approved)",
+    "review_notes": "투기장 플레이어 정보의 남은 횟수. 좁은 칸에서 한 줄로 표시.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_source_ids": [
+      "d36acab383fc0cdbd15b2f8d193aac56dd3b81eb72e6f60b6cad40646c597de3"
+    ],
+    "evidence_hash": "647d1985bbb0106be1baa5478e218a73a122ef200338d744b864a25bb8e8e924"
+  },
+  {
     "entry_id": "0a68730bc9696ecf2ab8",
     "ja": "シゼル＝メ",
     "ko": "시젤=메",

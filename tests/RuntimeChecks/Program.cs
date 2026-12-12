@@ -103,6 +103,8 @@ if (test=="load")
     Check(old==0 && logs.Any(x=>x.Contains("callback skipped")),"mode and callback isolation");
     return;
 }
+Check(service.TryGetReady("対戦可能回数","ui",out string label) && label=="남은 대전","arena UI only");
+Check(!service.TryGetReady("対戦可能回数","story",out _),"UI override does not escape scope");
 const string source="旧人類の言葉です。";
 if(test=="malformed") Check(service.TryGetReady(source,"ui",out _) && logs.Count(x=>x.Contains("ignored 4"))==2,"bad rows preserve valid cache");
 if(test=="locked" || test=="readonly") Check(logs.Count(x=>x.Contains("continuing in memory"))==(test=="locked"?2:1),"file isolation");

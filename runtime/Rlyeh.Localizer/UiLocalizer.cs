@@ -132,7 +132,7 @@ internal sealed class UiLocalizer
         // Use the actual model-bound TMP field, never the nickname string as a
         // global exclusion. Pooled inactive rows must be protected as well.
         var parent = text.transform.parent?.name;
-        if (parent == "PlayerName" || parent == "Name" || text.name.Contains("Name", StringComparison.OrdinalIgnoreCase))
+        if (parent?.Contains("Name", StringComparison.OrdinalIgnoreCase) == true || text.name.Contains("Name", StringComparison.OrdinalIgnoreCase))
         {
             var opponent = text.GetComponentInParent<PvPSelectOpponentContentView>(true);
             if (opponent && opponent.m_nameText == text) return true;
@@ -148,6 +148,17 @@ internal sealed class UiLocalizer
             if (history && history.m_nameText == text) return true;
             var player = text.GetComponentInParent<PvPUserContentView>(true);
             if (player && player.m_nameText == text) return true;
+            // Rankings can reference a presenter on a sibling transform.
+            var ranking = text.GetComponentInParent<PvPRankingContentView>(true);
+            if (ranking && ranking.m_userContent && ranking.m_userContent.m_nameText == text) return true;
+            var member = text.GetComponentInParent<GuildMemberRankingContent>(true);
+            if (member && member.m_nameText == text) return true;
+            var mini = text.GetComponentInParent<MiniGameRankingContent>(true);
+            if (mini && mini.m_nameText == text) return true;
+            var friend = text.GetComponentInParent<FriendScrollContent>(true);
+            if (friend && friend.m_name == text) return true;
+            var summary = text.GetComponentInParent<BasicUserSummaryView>(true);
+            if (summary && summary.m_nameText == text) return true;
             var result = text.GetComponentInParent<ResultPvPUserInfoView>(true);
             if (result && result.m_nameText == text) return true;
             var header = text.GetComponentInParent<Header>(true);
