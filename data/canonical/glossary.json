@@ -442,6 +442,22 @@
     ]
   },
   {
+    "entry_id": "06574dcdbfdffdecf952",
+    "ja": "ザ・カラー・アウトオブ・ルルイエ",
+    "ko": "루루이에에서 온 색채",
+    "entry_type": "term",
+    "scope": "ui",
+    "review_status": "reviewed",
+    "reviewer": "Codex UI context review 2026-12-12 (not user-approved)",
+    "review_notes": "잔향 시어터 작품명. 일본어 가타카나 원문 전체와 일치할 때만 적용.",
+    "entry_revision": 1,
+    "export_policy": "exact_override",
+    "evidence_source_ids": [
+      "778caea02d9468b1608a6e9d603fdab65a58ab1b4c06f109fbec9b374c3e45cc"
+    ],
+    "evidence_hash": "d31637afff8691779833cf4a5e02b719392289c1d3d811155eb8fee73a3d1cd4"
+  },
+  {
     "entry_id": "066c317221f383441025",
     "ja": "風",
     "ko": "바람",

@@ -50634,7 +50634,7 @@
     "scope": "ui",
     "source": "挑戦可能回数",
     "sourceHash": "9a4b8c7575857a97f87c47eb494fde1aa5261474063e8a6c4e00e95c08b4054b",
-    "target": "도전 가능 횟수",
+    "target": "남은 도전",
     "kind": "exact",
     "evidence": [
       {
@@ -50646,8 +50646,8 @@
         "sourceHash": "9a4b8c7575857a97f87c47eb494fde1aa5261474063e8a6c4e00e95c08b4054b"
       }
     ],
-    "notes": "UI label/format from current extracted assets; display/control tokens retained.",
-    "reviewer": "Codex contextual review text-catalog-03 (not user-approved)"
+    "notes": "잔향 시어터 우측 상단의 남은 횟수. 단독 라벨만 줄임.",
+    "reviewer": "Codex UI context review 2026-12-12 (not user-approved)"
   },
   {
     "id": "text03-7d731bdc4e05b2a305ce1876",

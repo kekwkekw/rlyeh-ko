@@ -20283,9 +20283,9 @@
       "id": "text03-7d3e4f4453cf6d2af67e873b",
       "scope": "ui",
       "source": "挑戦可能回数",
-      "target": "도전 가능 횟수",
+      "target": "남은 도전",
       "sourceHash": "9a4b8c7575857a97f87c47eb494fde1aa5261474063e8a6c4e00e95c08b4054b",
-      "reviewer": "Codex contextual review text-catalog-03 (not user-approved)",
+      "reviewer": "Codex UI context review 2026-12-12 (not user-approved)",
       "kind": "exact"
     },
     {
