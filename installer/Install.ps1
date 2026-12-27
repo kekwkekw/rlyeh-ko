@@ -16,10 +16,17 @@ function Safe-Path([string]$Root, [string]$Relative) {
         throw "Unsafe relative path: $Relative"
     }
     $rootPath = [IO.Path]::GetFullPath($Root).TrimEnd('\')
-    $full = [IO.Path]::GetFullPath([IO.Path]::Combine($rootPath + '\', $Relative))
+    try { $full = [IO.Path]::GetFullPath([IO.Path]::Combine($rootPath + '\', $Relative)) }
+    catch [IO.PathTooLongException] { throw "Cannot prepare path. Use a shorter path: $Root / $Relative. $_" }
     if (!$full.StartsWith($rootPath + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Path escapes root' }
     for ($part = $full; $part; $part = [IO.Path]::GetDirectoryName($part)) {
-        $item = Get-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+        # Only reparse points need the provider's link details. Check every
+        # ancestor on each call rather than caching old link information.
+        try { $attr = [IO.File]::GetAttributes($part) }
+        catch [IO.FileNotFoundException] { continue }
+        catch [IO.DirectoryNotFoundException] { continue }
+        if (!($attr -band [IO.FileAttributes]::ReparsePoint)) { continue }
+        $item = Get-Item -LiteralPath $part -Force -ErrorAction Stop
         if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
             $item.PSObject.Properties['LinkType'] -and $item.LinkType -in @('SymbolicLink','Junction')) {
             throw "Linked paths are not supported: $part"

@@ -85,7 +85,7 @@ public sealed class Plugin : BasePlugin
         try { enabledSetting.Value = enabled; }
         catch (Exception ex)
         {
-            notice += "\n설정을 저장하지 못했습니다. 이번 실행에만 적용됩니다.";
+            notice = "한국어화 " + (enabled ? "ON" : "OFF") + "\n저장 실패 · 이번 실행에만 적용";
             Log.LogWarning("Mode changed; configuration save failed: " + ex.Message);
         }
         Log.LogInfo($"LOCALIZATION {(enabled ? "ON" : "OFF")} revision={Mode.Revision}; existing content refreshes on screen reload");
