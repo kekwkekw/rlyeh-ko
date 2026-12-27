@@ -8,7 +8,7 @@
 | ON | 한국어 이미지, 검수 시나리오 행, Master·UI 검수본, 번역 캐시와 로컬 hdTrans 사용 |
 | OFF | 원본 이미지와 일본어 행, native Master 반환값·UI 입력 사용. 새 번역 요청과 번역 결과 적용 중지 |
 
-설정 파일의 `[General] Enabled`에 마지막 선택을 저장한다. 기본값은 true다.
+설정 파일의 `[General] Enabled`에 마지막 선택을 저장한다. 기본값은 true다. 설정 저장에 실패해도 이번 실행의 전환은 유지하며 안내와 로그를 남긴다.
 OFF 상태로 게임을 다시 실행해도 F2로 ON할 수 있다. `[Images] Enabled`, `[Scenarios] Enabled`,
 `[Local] TranslateUi`를 별도로 꺼둔 경우에는 해당 개별 설정을 존중한다.
 

@@ -12,7 +12,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0Install.ps1" 
 goto :done
 
 :with_game
-powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0Install.ps1" -Mode Restore -GameRoot "%~1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0Install.ps1" -Mode Restore -GameRoot "%~1\."
 goto :done
 
 :with_receipt
@@ -26,5 +26,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0Install.ps1" 
 set "result=%errorlevel%"
 echo.
 if not "%result%"=="0" echo Restore stopped. Read the error above. No game was launched.
+if not "%result%"=="0" echo If Windows blocked the files, verify the ZIP and check its Properties before extracting again.
 pause
 exit /b %result%

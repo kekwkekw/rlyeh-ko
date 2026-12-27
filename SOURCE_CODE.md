@@ -2,12 +2,12 @@
 
 설치 ZIP의 `sources/` 안에 해당 배포본의 소스를 함께 제공합니다. 별도 요청이나 비밀번호가 필요하지 않습니다.
 공개 소스는 [Rlyeh Korean 저장소](https://github.com/kekwkekw/rlyeh-ko)에 있습니다.
-v0.4.0 배포용 대응 소스와 해시는 설치 ZIP의 `sources/`와 함께 제공되는 `SHA256SUMS.txt`에서 확인합니다.
+v0.4.1 배포용 대응 소스와 해시는 설치 ZIP의 `sources/`와 함께 제공되는 `SHA256SUMS.txt`에서 확인합니다.
 게시된 버전은 [GitHub Releases](https://github.com/kekwkekw/rlyeh-ko/releases)에서 확인할 수 있습니다.
 
 | 구성요소 | 동봉 소스 | 버전/기준 |
 |---|---|---|
-| Rlyeh Korean | `rlyeh-localizer-0.4.0-source.zip` | 이번 ZIP의 코드·용어집·문장집·이미지·검수 시나리오·설치/패키징 도구 |
+| Rlyeh Korean | `rlyeh-localizer-0.4.1-source.zip` | 이번 ZIP의 코드·용어집·문장집·이미지·검수 시나리오·설치/패키징 도구 |
 | hdTrans | `hdTrans-0.9.9-source.zip` | `4bf1be6f801ff781b9038fd5aa2260adc4b5e350`, 수정 없음 |
 | BepInEx | `BepInEx-be.785-source.zip` | `6abdba47eeebe08552282e7a58ef0f4a9ab60b62`, 수정 없음 |
 | Il2CppInterop | `Il2CppInterop-1.5.3-rlyeh-source.zip` | `dbda1cb353b0f4253345dc45136d170b9e50a5a0` + Unity 6000.3 resolver 수정 |
@@ -64,3 +64,12 @@ Unity Editor와 게임 자체는 이 프로젝트의 오픈소스 라이선스 �
 도구는 네트워크에 접속하거나 게임에 설치하지 않습니다. 코드 DLL을 먼저 Release로 빌드하세요.
 출력 폴더는 새 경로를 사용하며, 소스 allowlist·라이선스·payload를 묶고 manifest와 SHA-256을 생성합니다.
 파일을 바꾼 뒤에는 패키지를 다시 만들고 설치·복구 및 게임 실기를 반복해야 합니다.
+
+공식 패키지는 변경 사항을 커밋한 깨끗한 Git 작업 폴더에서 다시 빌드합니다.
+PowerShell 7으로 플러그인 속성, 빌드 커밋, 진단용 형식 포함 여부를 확인합니다.
+소스 ZIP만 풀어 시험하는 경우 package.py의 --dev 옵션을 사용할 수 있습니다.
+배포 후보는 다음 명령으로 커밋의 전체 소스, ZIP 2개, 내장 소스, 해시와 Windows 설치기 검사를 통과해야 합니다.
+
+    python -B -X utf8 tools/verify_release.py <산출물폴더> <새검증폴더>
+
+검증 폴더에 풀린 설치본으로 설치·복구와 게임 실행을 시험합니다.

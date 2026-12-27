@@ -1,11 +1,11 @@
 """Build an offline installer archive from explicit local inputs. Never installs or downloads."""
 from pathlib import Path
-import argparse, hashlib, json, shutil, zipfile
+import subprocess, sys, argparse, hashlib, json, shutil, zipfile
 from image_data import image_files
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.4.0'
-DATE = (2026, 12, 12, 0, 0, 0)
+VERSION = '0.4.1'
+DATE = (2026, 12, 27, 0, 0, 0)
 SOURCE_ZIPS = ['hdTrans-0.9.9-source.zip', 'BepInEx-be.785-source.zip',
                'Il2CppInterop-1.5.3-rlyeh-source.zip', 'UnityDoorstop-4.5.0-source.zip',
                'Dobby-1.0.5-source.zip', 'NotoSerifCJKkr-font-source.zip']
@@ -36,11 +36,21 @@ def archive(path, entries):
             info.external_attr=0o100644 << 16
             z.writestr(info,p.read_bytes())
 
+def check_plugin(plugin,commit):
+    subprocess.run(['pwsh','-NoProfile','-File',ROOT/'tools/Check-Plugin.ps1',plugin,VERSION,commit],check=True)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('bepinex-root','interop-build','hdtrans-zip','font-root','inputs-dir','output-dir'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--dev',action='store_true',help='Local test only: skip release Git/metadata checks')
     args=parser.parse_args()
+    if not args.dev:
+        subprocess.run([sys.executable,'-B','-X','utf8','.github/scripts/audit-source.py'],cwd=ROOT,check=True)
+        if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT):
+            raise ValueError('Commit the exact release tree before packaging')
+        commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        check_plugin(ROOT/'runtime/Rlyeh.Localizer/bin/Release/net6.0',commit)
     out=args.output_dir.resolve()
     if out.exists(): raise ValueError('Use a new output directory: '+str(out))
     lock=json.loads((ROOT/'inputs.lock.json').read_text(encoding='utf-8'))
@@ -63,6 +73,10 @@ def main():
     stock_manifest={p.relative_to(args.bepinex_root).as_posix():sha(p) for p in stock}
     if stock_manifest!=lock['bepinex_files']: raise ValueError('Stock BepInEx inputs changed')
     files=source_files()
+    if not args.dev:
+        tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')[:-1])
+        if tracked != {p.relative_to(ROOT).as_posix() for p in files}:
+            raise ValueError('Source inventory differs from Git')
     out.mkdir(parents=True)
     package=out/f'Rlyeh-Korean-{VERSION}-hdTrans-0.9.9'
     payload=package/'payload'
@@ -81,6 +95,10 @@ def main():
     for name in ('notoserifcjkkr-bold.bundle','OFL.txt'): copy(args.font_root/name,plugin+'fonts/'+name)
     for path in image_files(ROOT): copy(path, plugin + 'images/' + path.relative_to(ROOT/'data/images').as_posix())
     copy(ROOT/'data/scenario/reviewed.json', plugin+'scenario/reviewed.json')
+    user = plugin+'native/hdtrans-data/user/'
+    for name in ('names.txt','userdict.txt'):
+        copy(ROOT/'data/exports'/name,user+name)
+    (package/user/'hdtrans.config.yaml').write_bytes(b'ehnd: false\nstrict_dict: true\nspeech_levels: auto\n')
     with zipfile.ZipFile(args.hdtrans_zip) as z:
         for name in ('hdTransEngine.dll','hdtrans-data/dicts.hdsnap'):
             data=z.read(name)
@@ -100,7 +118,7 @@ def main():
     copy(out/source_name,'sources/'+source_name)
     contents=[{'path':p.relative_to(package).as_posix(),'size':p.stat().st_size,'sha256':sha(p)}
               for p in sorted(package.rglob('*')) if p.is_file()]
-    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-12','hdTrans':'0.9.9',
+    manifest={'schema':1,'version':VERSION,'preparedDate':'2026-12-27','hdTrans':'0.9.9',
               'status':'stable','files':contents}
     (package/'package.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     archive(out/(package.name+'.zip'),[(package.name+'/'+p.relative_to(package).as_posix(),p) for p in package.rglob('*') if p.is_file()])

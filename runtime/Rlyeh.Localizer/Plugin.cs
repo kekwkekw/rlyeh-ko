@@ -9,7 +9,7 @@ using Utage;
 
 namespace Rlyeh.Localizer;
 
-[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.4.0")]
+[BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.4.1")]
 public sealed class Plugin : BasePlugin
 {
     internal static Plugin Instance = null!;
@@ -70,7 +70,6 @@ public sealed class Plugin : BasePlugin
     internal void SetEnabled(bool enabled)
     {
         if (!Mode.SetEnabled(enabled)) return;
-        enabledSetting.Value = enabled;
         notice = "한국어화 " + (enabled ? "ON" : "OFF") + "\n화면 이동·재로딩 후 반영됩니다.";
         noticeUntil = Time.realtimeSinceStartup + 3.5f;
         Scenarios.SetEnabled(enabled && scenariosRequested);
@@ -83,6 +82,12 @@ public sealed class Plugin : BasePlugin
         if (!enabled)
             foreach (var saved in savedFonts.Values.ToArray())
                 if (saved.View && !UiLocalizer.HasKorean(saved.View.text ?? "")) RestoreUguiFont(saved.View);
+        try { enabledSetting.Value = enabled; }
+        catch (Exception ex)
+        {
+            notice += "\n설정을 저장하지 못했습니다. 이번 실행에만 적용됩니다.";
+            Log.LogWarning("Mode changed; configuration save failed: " + ex.Message);
+        }
         Log.LogInfo($"LOCALIZATION {(enabled ? "ON" : "OFF")} revision={Mode.Revision}; existing content refreshes on screen reload");
     }
     internal void UpdateMode()

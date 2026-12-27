@@ -40,7 +40,9 @@ public sealed class TranslationService
     private readonly AutoResetEvent wake = new(false);
     private readonly ConcurrentQueue<Action> completions = new();
     private readonly ConcurrentDictionary<string, string> cache = new();
-    private Dictionary<string, string>? readyExact;
+    private readonly Dictionary<string,string> exact = new();
+    private string? exactJson, catalogJson;
+    private volatile bool cacheReady, inputsChanged;
     private readonly string root;
     private readonly string snapshot;
     private readonly Action<string> log;
@@ -53,7 +55,24 @@ public sealed class TranslationService
         this.root = root; this.snapshot = snapshot; this.log = log;
         Mode = mode ?? new LocalizationSwitch();
         this.delayMs = Math.Clamp(delayMs, 0, 10000);
-        try { Catalog = TextCatalog.Load(Path.Combine(root, "glossary", "text-catalog.json")); }
+        // Both reviewed sources are independent of native startup and each other.
+        string exports = Path.Combine(root, "glossary");
+        try
+        {
+            string json = File.ReadAllText(Path.Combine(exports, "exact.json"));
+            var entries = JsonSerializer.Deserialize<Dictionary<string,string>>(json);
+            if (entries == null || entries.Any(e => string.IsNullOrWhiteSpace(e.Key) || string.IsNullOrWhiteSpace(e.Value)))
+                throw new InvalidDataException("Invalid exact translations");
+            exact = entries;
+            exactJson = json;
+        }
+        catch (Exception ex) { log("Exact glossary skipped: " + ex.Message); }
+        try
+        {
+            string json = File.ReadAllText(Path.Combine(exports, "text-catalog.json"));
+            Catalog = TextCatalog.Parse(json);
+            catalogJson = json;
+        }
         catch (Exception ex) { log("Text catalog rejected; hdTrans remains available: " + ex.Message); Catalog = new(new TextCatalog.Document()); }
         Task.Factory.StartNew(Run, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
@@ -143,11 +162,9 @@ public sealed class TranslationService
     private bool TryStored(string source, string scope, out string translation, string? context)
     {
         translation = "";
-        var exact = Volatile.Read(ref readyExact);
-        if (delayMs != 0 || exact == null) return false;
         string key = CacheKey(source, scope);
-        if (!cache.TryGetValue(key, out translation!) && !exact.TryGetValue(key, out translation!) &&
-            !exact.TryGetValue(source, out translation!))
+        if (!exact.TryGetValue(key, out translation!) && !exact.TryGetValue(source, out translation!) &&
+            (delayMs != 0 || !cacheReady || inputsChanged || !cache.TryGetValue(key, out translation!)))
         {
             translation = "";
             return false;
@@ -229,6 +246,62 @@ public sealed class TranslationService
             (high ? priorityResults : completions).Enqueue(() => callback(value,error));
     }
 
+    // hdTrans can reload user files independently. After a live edit, avoid
+    // serving or persisting engine output under the previous revision.
+    private FileSystemWatcher? WatchUserFiles(string user)
+    {
+        FileSystemWatcher? watcher = null;
+        try
+        {
+            watcher = new FileSystemWatcher(user);
+            void Invalidate(object sender, EventArgs args)
+            {
+                if (inputsChanged) return;
+                inputsChanged = true;
+                Warn("hdTrans inputs changed; translation cache suspended until restart");
+            }
+            watcher.Changed += Invalidate;
+            watcher.Created += Invalidate;
+            watcher.Deleted += Invalidate;
+            watcher.Renamed += Invalidate;
+            watcher.Error += Invalidate;
+            watcher.EnableRaisingEvents = true;
+            return watcher;
+        }
+        catch (Exception ex)
+        {
+            watcher?.Dispose();
+            Warn("Dictionary monitoring unavailable; memory only: " + ex.Message);
+            return null;
+        }
+    }
+
+    private string? CachePath(string version, string dictionary, string exports, string user)
+    {
+        try
+        {
+            if (exactJson == null || catalogJson == null)
+                throw new InvalidDataException("Reviewed input unavailable");
+            // Only stock inputs can reuse the v0.4.0 namespace.
+            if (Directory.EnumerateFileSystemEntries(user).Count() != 3 ||
+                File.ReadAllText(Path.Combine(user, "hdtrans.config.yaml")) != "ehnd: false\nstrict_dict: true\nspeech_levels: auto\n")
+                throw new InvalidDataException("Custom hdTrans inputs");
+            using var input = File.OpenRead(dictionary);
+            using var hasher = SHA256.Create();
+            string material = version + DisplayText.PolicyVersion + Convert.ToHexString(hasher.ComputeHash(input));
+            foreach (string file in new[] { "names.txt", "userdict.txt" })
+            {
+                byte[] bytes = File.ReadAllBytes(Path.Combine(user, file));
+                if (!bytes.SequenceEqual(File.ReadAllBytes(Path.Combine(exports,file))))
+                    throw new InvalidDataException("Custom hdTrans glossary");
+                material += Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');
+            }
+            material += exactJson + File.ReadAllText(Path.Combine(exports, "manifest.json")) + catalogJson;
+            return Path.Combine(root, "cache", Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(material))) + ".jsonl");
+        }
+        catch (Exception ex) { Warn("Translation cache: memory only: " + ex.Message); return null; }
+    }
+
     private void Run()
     {
         try
@@ -236,26 +309,23 @@ public sealed class TranslationService
             string exports = Path.Combine(root, "glossary");
             string native = Path.Combine(root, "native");
             string user = Path.Combine(native, "hdtrans-data", "user");
-            Directory.CreateDirectory(user);
-            // Snapshot glossary per launch so hdTrans auto-reload cannot invalidate the cache silently.
-            foreach (string name in new[] { "names.txt", "userdict.txt" })
-                File.Copy(Path.Combine(exports, name), Path.Combine(user, name), true);
-            File.WriteAllText(Path.Combine(user, "hdtrans.config.yaml"), "ehnd: false\nstrict_dict: true\nspeech_levels: auto\n");
-            var exact = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(exports, "exact.json"))) ?? new();
-            using var engine = new HdTransEngine(Path.Combine(native, "hdTransEngine.dll"), snapshot);
-            using var snapshotFile = File.OpenRead(snapshot);
-            using var hasher = SHA256.Create();
-            string revisionMaterial = engine.Version + DisplayText.PolicyVersion + Convert.ToHexString(hasher.ComputeHash(snapshotFile));
-            foreach (string file in new[] { "names.txt", "userdict.txt", "exact.json", "manifest.json" }) revisionMaterial += File.ReadAllText(Path.Combine(exports, file));
-            string textCatalog = Path.Combine(exports, "text-catalog.json");
-            if (File.Exists(textCatalog)) revisionMaterial += File.ReadAllText(textCatalog);
-            string revision = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(revisionMaterial)));
-            string cachePath = Path.Combine(root, "cache", revision + ".jsonl");
+            string dictionary = snapshot;
+            string bundled = Path.Combine(native, "hdtrans-data", "dicts.hdsnap");
+            if (!File.Exists(dictionary) && File.Exists(bundled))
+            {
+                Warn("Configured Dictionary missing; using bundled dictionary for this session");
+                dictionary = bundled;
+            }
+            using var watcher = WatchUserFiles(user);
+            using var engine = new HdTransEngine(Path.Combine(native, "hdTransEngine.dll"), dictionary);
+            string? cachePath = watcher == null ? null : CachePath(engine.Version, dictionary, exports, user);
+            exactJson = catalogJson = null;
             using var writer = new LocalJournal(cachePath,"translation cache",ReadCache,Warn);
             using var observations = new LocalJournal(Path.Combine(root,"cache","ui-observations.jsonl"),
                 "UI observations",ReadObservation,Warn);
-            Volatile.Write(ref readyExact, exact);
-            completions.Enqueue(() => log("hdTrans ready " + engine.Version + "; cache=" + cache.Count + "; glossary=" + revision[..12]));
+            cacheReady = true;
+            string revision = cachePath == null ? "memory" : Path.GetFileName(cachePath)[..12];
+            completions.Enqueue(() => log("hdTrans ready " + engine.Version + "; cache=" + cache.Count + "; glossary=" + revision));
             while (true)
             {
                 var job = Next(out bool high);
@@ -272,17 +342,18 @@ public sealed class TranslationService
                 {
                     if (delayMs > 0 && Mode.Accepts(job.Revision)) Thread.Sleep(delayMs);
                     if (!Mode.Accepts(job.Revision)) { Complete(job,high,null,null); continue; }
-                    if (!cache.TryGetValue(job.Key, out var value))
+                    if (!exact.TryGetValue(job.Key, out var value) && !exact.TryGetValue(job.Source, out value) &&
+                        (inputsChanged || !cache.TryGetValue(job.Key, out value)))
                     {
-                        if (!exact.TryGetValue(job.Key, out value) && !exact.TryGetValue(job.Source, out value))
-                        {
-                            var doc = new DisplayText(job.Source, ui: job.Scope == "ui");
-                            if (doc.HasUnsupportedTag) throw new InvalidOperationException("Unsupported display tag; source retained");
-                            value = string.IsNullOrWhiteSpace(doc.Plain) ? job.Source : doc.Restore(engine.Translate(doc.Plain));
-                        }
+                        var doc = new DisplayText(job.Source, ui: job.Scope == "ui");
+                        if (doc.HasUnsupportedTag) throw new InvalidOperationException("Unsupported display tag; source retained");
+                        value = string.IsNullOrWhiteSpace(doc.Plain) ? job.Source : doc.Restore(engine.Translate(doc.Plain));
                         if (string.IsNullOrWhiteSpace(value)) throw new InvalidDataException("Empty local translation");
-                        cache[job.Key] = value;
-                        writer.Append(JsonSerializer.Serialize(new[] { job.Key, value }));
+                        if (!inputsChanged)
+                        {
+                            cache[job.Key] = value;
+                            writer.Append(JsonSerializer.Serialize(new[] { job.Key, value }));
+                        }
                     }
                     Complete(job,high,value,null);
                 }
@@ -291,7 +362,6 @@ public sealed class TranslationService
         }
         catch (Exception ex)
         {
-            Volatile.Write(ref readyExact,null);
             string error = ex.ToString();
             Warn("LOCAL ENGINE FAILED: " + error);
             Job[] stranded;

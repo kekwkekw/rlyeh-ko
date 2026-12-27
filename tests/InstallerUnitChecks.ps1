@@ -160,6 +160,51 @@ try {
     $rRestore = Run-Installer $pkgSpecial @('-Mode', 'Restore', '-GameRoot', $gameSpecial, '-Receipt', $receipt)
     Assert ($rRestore.Code -eq 0 -and !(Test-Path -LiteralPath ([IO.Path]::Combine($gameSpecial, 'doorstop_config.ini')))) 'Restore removes newly installed managed file cleanly'
 
+    # Two installs touching different files: hashes alone cannot enforce LIFO.
+    function Fixture([string]$Mode,[string]$Record='') {
+        $params = @{ Mode=$Mode; GameRoot=$gameSpecial }
+        if ($Record) { $params.Receipt=$Record }
+        & ([IO.Path]::Combine($pkgSpecial,'Install.ps1')) @params
+    }
+    function Expect-Error([scriptblock]$Action,[string]$Pattern) {
+        $message = ''
+        try { & $Action } catch { $message = $_.Exception.Message }
+        Assert ($message -match $Pattern) "Expected refusal $Pattern ($message)"
+    }
+    $payload = "$pkgSpecial\payload"
+    [IO.File]::WriteAllText("$payload\desktop.ini",'os metadata')
+    Fixture VerifyPackage
+    $dll = "$gameSpecial\BepInEx\plugins\other.dll"
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dll)) | Out-Null
+    [IO.File]::WriteAllText($dll,'fixture')
+    [IO.File]::SetAttributes($dll,[IO.FileAttributes]::Hidden)
+    Expect-Error { Fixture Plan } 'Other plugin'
+    [IO.File]::Delete($dll)
+    $cfg = "$gameSpecial\doorstop_config.ini"
+    [IO.File]::WriteAllText($cfg,'before')
+    [IO.File]::SetAttributes($cfg,[IO.FileAttributes]::ReadOnly)
+    try { Expect-Error { Fixture Install } 'Read-only target' }
+    finally { [IO.File]::SetAttributes($cfg,[IO.FileAttributes]::Normal) }
+    Fixture Install
+    function Latest-Record {
+        return (Get-ChildItem -LiteralPath "$gameSpecial\RlyehPatchBackups" -Recurse -Filter manifest.json | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+    }
+    $first = Latest-Record
+    $json = "$pkgSpecial\package.json"
+    [IO.File]::Move("$payload\doorstop_config.ini","$payload\winhttp.dll")
+    [IO.File]::WriteAllText($json,[IO.File]::ReadAllText($json).Replace('doorstop_config.ini','winhttp.dll'))
+    Fixture Install
+    $second = Latest-Record
+    Assert ($first -ne $second) 'Separate backup per install'
+    Expect-Error { Fixture Restore $first } 'newest receipt first'
+    $saved = [IO.File]::ReadAllText($second)
+    [IO.File]::WriteAllText($second,'{"schema":2}')
+    Expect-Error { Fixture Restore $first } 'Newer installer required'
+    [IO.File]::WriteAllText($second,$saved)
+    Fixture Restore $second
+    Fixture Restore $first
+    Assert (![IO.File]::Exists("$gameSpecial\winhttp.dll") -and [IO.File]::ReadAllText($cfg) -eq 'before') 'Strict reverse recovery'
+
     Write-Host "ALL $passed INSTALLER UNIT CHECKS PASSED ($($PSVersionTable.PSVersion))"
 } finally {
     if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }

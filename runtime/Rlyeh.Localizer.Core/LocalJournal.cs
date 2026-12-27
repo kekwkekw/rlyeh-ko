@@ -10,10 +10,11 @@ internal sealed class LocalJournal : IDisposable
     private readonly string name;
     private const int Limit = 512 * 1024;
 
-    internal LocalJournal(string path, string name, Func<string,bool> accept, Action<string> warn)
+    internal LocalJournal(string? path, string name, Func<string,bool> accept, Action<string> warn)
     {
         this.warn = warn;
         this.name = name;
+        if (path == null) return;
         int rejected = 0;
         try
         {
