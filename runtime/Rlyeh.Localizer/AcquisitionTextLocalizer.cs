@@ -225,17 +225,23 @@ internal sealed class AcquisitionTextLocalizer
 [HarmonyPatch(typeof(TMP_Typewriter), nameof(TMP_Typewriter.Play))]
 internal static class AcquisitionPlayPatch
 {
-    private static bool Prefix(TMP_Typewriter __instance) => Plugin.Instance.Acquisition.Play(__instance);
+    private static bool Prefix(TMP_Typewriter __instance) => !Hooks.Acquisition.Active || Plugin.Instance.Acquisition.Play(__instance);
 }
 [HarmonyPatch(typeof(TMP_Typewriter), nameof(TMP_Typewriter.SkipToEnd))]
 internal static class AcquisitionSkipPatch
 {
-    private static void Prefix(TMP_Typewriter __instance) => Plugin.Instance.Acquisition.SkipPending(__instance);
+    private static void Prefix(TMP_Typewriter __instance)
+    {
+        if (Hooks.Acquisition.Active) Plugin.Instance.Acquisition.SkipPending(__instance);
+    }
 }
 [HarmonyPatch(typeof(UnitCatchphraseView), nameof(UnitCatchphraseView.OnNextClick))]
 internal static class AcquisitionNextPatch
 {
-    private static void Prefix(UnitCatchphraseView __instance) => Plugin.Instance.Acquisition.SkipPending(__instance.m_typewriter);
+    private static void Prefix(UnitCatchphraseView __instance)
+    {
+        if (Hooks.Acquisition.Active) Plugin.Instance.Acquisition.SkipPending(__instance.m_typewriter);
+    }
 }
 [HarmonyPatch]
 internal static class AcquisitionReleasePatch
@@ -243,5 +249,8 @@ internal static class AcquisitionReleasePatch
     private static System.Reflection.MethodBase[] TargetMethods() => new[] {
         AccessTools.Method(typeof(UnitAcquireActionController), nameof(UnitAcquireActionController.Clear)),
         AccessTools.Method(typeof(UnitAcquireActionController), nameof(UnitAcquireActionController.OnSkipClick)) };
-    private static void Prefix(UnitAcquireActionController __instance) => Plugin.Instance.Acquisition.Release(__instance);
+    private static void Prefix(UnitAcquireActionController __instance)
+    {
+        if (Hooks.Acquisition.Active) Plugin.Instance.Acquisition.Release(__instance);
+    }
 }

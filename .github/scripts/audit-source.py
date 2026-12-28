@@ -21,7 +21,7 @@ denied_parts = {'bin', 'obj', 'cache', 'evidence', 'external', 'interop', 'paylo
                 'legacy_patch', '__pycache__', '_glossary_runs'}
 private_patterns = {
     'personal filesystem path': re.compile(
-        r'(?i)[A-Z]:[\\/]+(?:Users|Documents and Settings)[\\/]|/(?:home|Users)/[^\s/]+/'
+        r'(?i)[A-Z]:[\\/]+(?:Users|Documents and Settings|rlyeh_workspace|hdTrans|Downloads)[\\/]|/(?:home|Users)/[^\s/]+/'
     ),
     'private key or GitHub token': re.compile(
         r'-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----|'
@@ -59,6 +59,8 @@ for entry in index.decode('utf-8').split('\0'):
     except UnicodeDecodeError:
         errors.append(f'{name}: expected UTF-8 source or data')
         continue
+    if name.endswith('.md') and re.search(r'\$\{[^}\n]+\}|\$expected\b|\{\{[^}\n]+\}\}',content):
+        errors.append(f'{name}: unexpanded release placeholder')
     if '\0' in content:
         errors.append(f'{name}: binary content')
     for label, pattern in private_patterns.items():

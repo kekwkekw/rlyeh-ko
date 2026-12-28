@@ -36,7 +36,9 @@ public sealed class TextCatalog
     private static readonly Regex ConditionBlocks = new(@"\[skilllevel,[^\[\]]*\]", RegexOptions.CultureInvariant);
     public static string Hash(string source) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source))).ToLowerInvariant();
     public static TextCatalog Load(string path) => !File.Exists(path) ? new(new Document()) :
-        new(JsonSerializer.Deserialize<Document>(File.ReadAllText(path), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("Empty text catalog"));
+        Parse(File.ReadAllText(path));
+    internal static TextCatalog Parse(string json) =>
+        new(JsonSerializer.Deserialize<Document>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("Empty text catalog"));
     public int Count { get; }
 
     public TextCatalog(Document document)

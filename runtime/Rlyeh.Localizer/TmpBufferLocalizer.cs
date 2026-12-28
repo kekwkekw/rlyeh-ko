@@ -54,11 +54,24 @@ internal sealed class TmpBufferLocalizer
         if (measurements.TryGetValue(id, out int depth) && depth > 1) measurements[id] = depth - 1;
         else measurements.Remove(id);
     }
+    // Keep sensitive text native even when its dedicated adapter is offline.
+    // A changed game field must not prevent unrelated TMP labels from resolving.
+    private static bool Owned(TMP_Text text, Func<TMP_Text,bool> owns, string component)
+    {
+        try { return owns(text); }
+        catch (Exception)
+        {
+            for (Transform? t = text.transform; t; t = t.parent)
+                if (t.GetComponent(component)) return true;
+            return false;
+        }
+    }
     private static bool Protected(TMP_Text text, string source)
     {
-        if (AcquisitionTextLocalizer.Owns(text)) return true;
-        if (ApocalypseEventLocalizer.Owns(text)) return true;
-        if (GachaConfirmText.Owns(text) || UiLocalizer.IsPlayerName(text, source)) return true;
+        if (Owned(text, AcquisitionTextLocalizer.Owns, "UnitCatchphraseView") ||
+            Owned(text, ApocalypseEventLocalizer.Owns, "RogueEventStoryPage") ||
+            Owned(text, GachaConfirmText.Owns, "GachaDrawConfirmPage") ||
+            UiLocalizer.IsPlayerName(text, source)) return true;
         var input = text.GetComponentInParent<TMP_InputField>();
         return input && input.textComponent == text;
     }
@@ -248,6 +261,7 @@ internal static class TmpBufferTranslationPatch
     private static void Prefix(TMP_Text __instance, out string? __state)
     {
         __state = null;
+        if (!Hooks.Ui.Active) return;
         var localizer = Plugin.Instance.Ui?.Tmp;
         if (localizer == null || !__instance) return;
         try
@@ -283,12 +297,14 @@ internal static class TmpMeasurementPatch
     private static void Prefix(TMP_Text __instance, out string? __state)
     {
         __state = null;
+        if (!Hooks.Ui.Active) return;
         if (Plugin.Instance.Ui == null) return;
         __state = TmpBufferLocalizer.ReadBuffer(__instance);
         Plugin.Instance.Ui.Tmp.BeginMeasure(__instance);
     }
     private static void Finalizer(TMP_Text __instance, string? __state)
     {
+        if (!Hooks.Ui.Active) return;
         Plugin.Instance.Ui?.Tmp.EndMeasure(__instance);
         if (__state == null || !__instance) return;
         try
