@@ -7,6 +7,17 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 
+if ($env:GITHUB_ACTIONS -eq 'true') {
+    $scripts = git ls-files '*.ps1'
+    if ($LASTEXITCODE -ne 0 -or !$scripts) { throw 'Failed to list PowerShell scripts' }
+    foreach ($path in $scripts) {
+        $tokens = $null
+        $errors = $null
+        $null = [Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $path).Path,[ref]$tokens,[ref]$errors)
+        if ($errors.Count) { throw "$path $errors" }
+    }
+}
+
 $InstallScript = (Resolve-Path -LiteralPath $InstallScript).Path
 $scriptText = Get-Content -LiteralPath $InstallScript -Raw -Encoding UTF8
 $shell = (Get-Process -Id $PID).Path

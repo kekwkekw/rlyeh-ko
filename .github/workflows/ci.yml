@@ -62,12 +62,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Parse Windows scripts and exercise installer
-        shell: ${{ matrix.shell }}
+        shell: pwsh
         run: |
-          foreach ($path in (git ls-files '*.ps1')) {
-            $tokens = $null
-            $errors = $null
-            $null = [Management.Automation.Language.Parser]::ParseFile((Resolve-Path $path).Path,[ref]$tokens,[ref]$errors)
-            if ($errors.Count) { throw "$path $errors" }
-          }
-          ./tests/InstallerUnitChecks.ps1
+          & '${{ matrix.shell }}' -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ./tests/InstallerUnitChecks.ps1
+          exit $LASTEXITCODE
