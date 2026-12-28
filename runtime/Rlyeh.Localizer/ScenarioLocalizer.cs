@@ -96,11 +96,15 @@ internal sealed class ScenarioLocalizer
 internal static class ScenarioCommandsPatch
 {
     private static void Prefix(AdvImportScenarioSheet __instance)
-    { try { Plugin.Instance.Scenarios.BeforeCommands(__instance); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Scenario rows: " + ex.Message); } }
+    {
+        if (!Hooks.Story.Active) return;
+        try { Plugin.Instance.Scenarios.BeforeCommands(__instance); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Scenario rows: " + ex.Message); } }
 }
 [HarmonyPatch(typeof(AdvCommandText), nameof(AdvCommandText.DoCommand), typeof(AdvEngine))]
 internal static class ScenarioTextCommandPatch
 {
     private static void Prefix(AdvCommandText __instance, AdvEngine __0)
-    { try { Plugin.Instance.Scenarios.BeforeText(__instance, __0); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Scenario text command: " + ex.Message); } }
+    {
+        if (!Hooks.Story.Active) return;
+        try { Plugin.Instance.Scenarios.BeforeText(__instance, __0); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Scenario text command: " + ex.Message); } }
 }

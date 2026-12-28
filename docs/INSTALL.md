@@ -88,6 +88,8 @@ native/hdtrans-data/user 아래 names.txt, userdict.txt, hdtrans.config.yaml은 
 실행 도중 사전 폴더의 변경을 감지하면 재시작까지 번역 캐시를 중지합니다. 사전 편집 후에는 재시작을 권장합니다.
 F2 설정 저장이 실패해도 이번 실행에서 선택한 언어는 유지됩니다.
 
+hdTrans가 사전 오류를 알리더라도 엔진 초기화가 성공하면 가능한 번역은 계속합니다. 기본 설정에서는 잘못된 행이 포함된 사전 파일 전체가 적용되지 않을 수 있습니다. 이때 이번 실행의 번역 결과는 메모리에만 보관합니다. 로그에서 오류 파일과 줄을 확인하고 고친 뒤 게임을 다시 시작하세요. 탐색기 메타 파일과 동봉 YAML 설정의 CRLF·LF 차이는 시작 시 기존 캐시를 재사용할 수 있습니다.
+
 ## 복구
 
 게임을 종료한 뒤 이번 설치본의 복구 도구를 사용하세요. 최신 미복구 기록부터 한 단계씩 진행합니다.
@@ -107,6 +109,23 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -Mode Rest
 실행 중 생성된 캐시·설정·interop·로그는 유지하며 게임 실행 파일과 자산을 수정하지 않습니다.
 여러 버전을 설치했다면 최신 백업부터 역순으로 복구합니다. 설치가 중간에 실패한 경우에도 이미 기록된 receipt로 복구할 수 있습니다.
 
+### 게임 폴더를 옮겼다면
+
+게임과 `RlyehPatchBackups`를 함께 이동한 경우에만 사용합니다. 게임을 종료하고 설치 ZIP을 푼 폴더에서 PowerShell을 열어 새 경로를 지정하세요.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -Mode Relink -GameRoot 'D:\Games\rlyehshoujotaix_cl'
+```
+
+기록에 있는 이전 경로와 현재 경로를 확인하세요. 본인이 이동한 같은 게임이라면 `RELINK`를 입력합니다. 설치기가 활성 기록의 백업과 최신 파일 상태를 대조한 후 경로를 다시 연결합니다. 게임 파일은 변경하지 않습니다. 도중에 종료됐다면 같은 절차를 반복하세요. 끝나면 설치 또는 복구를 다시 실행합니다.
+
+### 복구 기록에 문제가 있다면
+
+- 설치가 중단됐다면 `RESTORE.cmd`를 실행해 최신 기록부터 중단된 단계까지 복구합니다. 파일이 모두 같다는 이유로 미완료 기록이 사라지지 않습니다.
+- 번호가 붙은 백업 폴더의 `manifest.json` 누락·손상 시 해당 폴더와 기록을 원래 상태로 돌려놓으세요. 다른 기록으로 대신하거나 백업 전체를 삭제하면 복구 순서를 잃을 수 있습니다.
+- `.stage-`로 시작하는 준비 폴더는 게임 파일이 바뀌기 전의 임시 백업입니다. 복구에 사용하지 않습니다. 예전 설치기의 번호 폴더는 준비 중 실패한 것이 확실할 때만 별도로 보관한 뒤 다시 시도하세요.
+- 읽기 전용 `-Mode Plan`은 충돌 DLL을 나열합니다. 실제 설치는 충돌 DLL이 있으면 중단합니다. 파일이 누락된 경우 ZIP 전체를 새 폴더에 풀고 보안 프로그램의 격리 내역을 확인하세요.
+
 ## 문제 확인
 
 - 잠금·권한 오류 시 게임 종료와 폴더 쓰기 권한, 읽기 전용 속성을 확인합니다. 자동으로 관리자 권한을 요청하지 않습니다.
@@ -118,5 +137,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -Mode Rest
 `BepInEx/LogOutput.log`에서 `Chainloader startup complete`, `Using bundled hdTrans dictionary`,
 `hdTrans ready 0.9.9`, `Dynamic font ready`, `TMP Korean font ready`를 확인합니다.
 현재 Unity 6000.3.5f2에서 기존 `Class::Init ... substitute` 경고는 알려진 대체 경로입니다.
-새 게임 빌드의 Unity/IL2CPP 구조가 달라지면 재검증이 필요합니다.
+게임 업데이트 후 특정 기능만 작동하지 않으면 로그에서 `Hooks`와 `disabled`가 함께 나온 줄을 확인하세요. 획득 연출·아포칼립스 이벤트·소환 확인창은 전용 기능이 꺼지면 해당 문구가 원문으로 남을 수 있습니다.
 문제 신고에는 오류 부분만 사용하고 계정·인증 정보가 섞인 전체 로그를 그대로 공개하지 마세요.

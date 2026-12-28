@@ -9,6 +9,17 @@ using Utage;
 
 namespace Rlyeh.Localizer;
 
+internal static class Hooks
+{
+    internal static readonly HookGroup Acquisition = new("Acquisition");
+    internal static readonly HookGroup Events = new("Events");
+    internal static readonly HookGroup Gacha = new("Gacha");
+    internal static readonly HookGroup Images = new("Images");
+    internal static readonly HookGroup Skills = new("Skills");
+    internal static readonly HookGroup Story = new("Story");
+    internal static readonly HookGroup Ui = new("Ui");
+}
+
 [BepInPlugin("local.rlyeh.korean", "Rlyeh Korean", "0.4.1")]
 public sealed class Plugin : BasePlugin
 {
@@ -63,8 +74,26 @@ public sealed class Plugin : BasePlugin
         Acquisition = new AcquisitionTextLocalizer(this);
         ApocalypseEvents = new ApocalypseEventLocalizer(this);
         AddComponent<MainThreadPump>();
-        new Harmony("local.rlyeh.korean").PatchAll();
-        Log.LogInfo("UTAGE renderer + TMP processing-buffer localization; hdTrans only; no TMP polling/setter hooks");
+        Hooks.Acquisition.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(AcquisitionPlayPatch), typeof(AcquisitionSkipPatch), typeof(AcquisitionNextPatch),
+            typeof(AcquisitionReleasePatch));
+        Hooks.Events.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(ApocalypseEventPlayPatch), typeof(ApocalypseEventSkipPatch), typeof(ApocalypseEventInputPatch),
+            typeof(ApocalypseEventReplacePatch));
+        Hooks.Gacha.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(GachaConfirmText));
+        Hooks.Images.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(ImageSpritePatch), typeof(ImageOverridePatch), typeof(ImageEnablePatch),
+            typeof(RawImageTexturePatch), typeof(RawImageEnablePatch), typeof(ThemeTitleImagePatch),
+            typeof(ThemeBannerImagePatch), typeof(ThemeLogoImagePatch));
+        Hooks.Skills.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(SkillTextPatch), typeof(AbilityTextPatch), typeof(SkillDiffTextPatch),
+            typeof(AbilityDiffTextPatch));
+        Hooks.Story.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(TextChangedPatch), typeof(DisplayProgressPatch), typeof(ClearPatch),
+            typeof(ScenarioCommandsPatch), typeof(ScenarioTextCommandPatch));
+        Hooks.Ui.Install(s => Log.LogInfo(s), s => Log.LogWarning(s),
+            typeof(TmpBufferTranslationPatch), typeof(TmpMeasurementPatch), typeof(UiTextPatch));
         Log.LogInfo($"LOCALIZATION {(Mode.Enabled ? "ON" : "OFF")} revision={Mode.Revision}; F2 switches all paths");
     }
     internal void SetEnabled(bool enabled)
@@ -72,13 +101,13 @@ public sealed class Plugin : BasePlugin
         if (!Mode.SetEnabled(enabled)) return;
         notice = "한국어화 " + (enabled ? "ON" : "OFF") + "\n화면 이동·재로딩 후 반영됩니다.";
         noticeUntil = Time.realtimeSinceStartup + 3.5f;
-        Scenarios.SetEnabled(enabled && scenariosRequested);
+        if (Hooks.Story.Active) Scenarios.SetEnabled(enabled && scenariosRequested);
         foreach (var state in Windows.Values)
         { state.Slot.Invalidate(); state.Translation = null; state.Alignment = null; }
         Ui?.ResetForMode();
-        Acquisition.ResetForMode();
-        ApocalypseEvents.ResetForMode();
-        Images.SetEnabled(enabled && imagesRequested);
+        if (Hooks.Acquisition.Active) Acquisition.ResetForMode();
+        if (Hooks.Events.Active) ApocalypseEvents.ResetForMode();
+        if (Hooks.Images.Active) Images.SetEnabled(enabled && imagesRequested);
         if (!enabled)
             foreach (var saved in savedFonts.Values.ToArray())
                 if (saved.View && !UiLocalizer.HasKorean(saved.View.text ?? "")) RestoreUguiFont(saved.View);
@@ -288,7 +317,7 @@ public sealed class MainThreadPump : MonoBehaviour
     public MainThreadPump(IntPtr pointer) : base(pointer) { }
     public void LateUpdate()
     {
-        Plugin.Instance.Ui?.Tmp.ApplyLayouts();
+        if (Hooks.Ui.Active) Plugin.Instance.Ui?.Tmp.ApplyLayouts();
 #if APOCALYPSE_PROBE
         ApocalypseTypingProbe.Tick();
 #endif
@@ -298,10 +327,10 @@ public sealed class MainThreadPump : MonoBehaviour
     {
         Plugin.Instance.UpdateMode();
         Plugin.Instance.Service.Drain();
-        Plugin.Instance.Acquisition.Tick();
-        Plugin.Instance.ApocalypseEvents.Tick();
-        Plugin.Instance.Images.Tick();
-        Plugin.Instance.Ui?.Tick();
+        if (Hooks.Acquisition.Active) Plugin.Instance.Acquisition.Tick();
+        if (Hooks.Events.Active) Plugin.Instance.ApocalypseEvents.Tick();
+        if (Hooks.Images.Active) Plugin.Instance.Images.Tick();
+        if (Hooks.Ui.Active) Plugin.Instance.Ui?.Tick();
 #if IMAGE_PROBE
         ImageProbe.Tick();
 #endif
@@ -326,13 +355,16 @@ public sealed class MainThreadPump : MonoBehaviour
 internal static class TextChangedPatch
 {
     private static void Postfix(AdvUguiMessageWindow __instance, AdvMessageWindow __0)
-    { try { Plugin.Instance.Changed(__instance, __0); } catch (Exception ex) { Plugin.Instance.Log.LogError(ex); } }
+    {
+        if (!Hooks.Story.Active) return;
+        try { Plugin.Instance.Changed(__instance, __0); } catch (Exception ex) { Plugin.Instance.Log.LogError(ex); } }
 }
 [HarmonyPatch(typeof(AdvUguiMessageWindow), nameof(AdvUguiMessageWindow.LateUpdate))]
 internal static class DisplayProgressPatch
 {
     private static void Postfix(AdvUguiMessageWindow __instance)
     {
+        if (!Hooks.Story.Active) return;
         try
         {
             if (Plugin.Instance.Windows.TryGetValue(__instance.GetInstanceID(), out var state))
@@ -346,6 +378,7 @@ internal static class ClearPatch
 {
     private static void Prefix(AdvUguiMessageWindow __instance)
     {
+        if (!Hooks.Story.Active) return;
         if (Plugin.Instance.Windows.Remove(__instance.GetInstanceID(), out var state)) state.Slot.Invalidate();
     }
 }

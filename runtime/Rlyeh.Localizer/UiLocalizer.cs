@@ -251,6 +251,9 @@ internal sealed class UiLocalizer
 [HarmonyPatch(typeof(UnityEngine.UI.Text), "set_text")]
 internal static class UiTextPatch
 {
-    private static void Postfix(UnityEngine.UI.Text __instance) => Plugin.Instance.Ui?.Queue(__instance);
+    private static void Postfix(UnityEngine.UI.Text __instance)
+    {
+        if (Hooks.Ui.Active) Plugin.Instance.Ui?.Queue(__instance);
+    }
 }
 

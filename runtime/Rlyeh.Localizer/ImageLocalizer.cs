@@ -336,31 +336,40 @@ internal sealed class ImageLocalizer
 internal static class ImageSpritePatch
 {
     private static void Prefix(Image __instance, ref Sprite? value)
-    { try { Plugin.Instance.Images.Assign(__instance, ref value, false); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image sprite: " + ex.Message); } }
+    {
+        if (!Hooks.Images.Active) return;
+        try { Plugin.Instance.Images.Assign(__instance, ref value, false); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image sprite: " + ex.Message); } }
 }
 [HarmonyPatch(typeof(Image), "set_overrideSprite")]
 internal static class ImageOverridePatch
 {
     private static void Prefix(Image __instance, ref Sprite? value)
-    { try { Plugin.Instance.Images.Assign(__instance, ref value, true); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image override: " + ex.Message); } }
+    {
+        if (!Hooks.Images.Active) return;
+        try { Plugin.Instance.Images.Assign(__instance, ref value, true); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image override: " + ex.Message); } }
 }
 [HarmonyPatch(typeof(Image), "OnEnable")]
 internal static class ImageEnablePatch
 {
     private static void Postfix(Image __instance)
-    { try { Plugin.Instance.Images.Refresh(__instance); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image enable: " + ex.Message); } }
+    {
+        if (!Hooks.Images.Active) return;
+        try { Plugin.Instance.Images.Refresh(__instance); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image enable: " + ex.Message); } }
 }
 [HarmonyPatch(typeof(RawImage), "set_texture")]
 internal static class RawImageTexturePatch
 {
     private static void Prefix(RawImage __instance, ref Texture? value)
-    { try { Plugin.Instance.Images.Assign(__instance, ref value); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image texture: " + ex.Message); } }
+    {
+        if (!Hooks.Images.Active) return;
+        try { Plugin.Instance.Images.Assign(__instance, ref value); } catch (Exception ex) { Plugin.Instance.Log.LogWarning("Image texture: " + ex.Message); } }
 }
 [HarmonyPatch(typeof(MaskableGraphic), "OnEnable")]
 internal static class RawImageEnablePatch
 {
     private static void Postfix(MaskableGraphic __instance)
     {
+        if (!Hooks.Images.Active) return;
         try { var raw = __instance.TryCast<RawImage>(); if (raw) Plugin.Instance.Images.Refresh(raw!); }
         catch (Exception ex) { Plugin.Instance.Log.LogWarning("Raw image enable: " + ex.Message); }
     }
@@ -369,17 +378,23 @@ internal static class RawImageEnablePatch
 internal static class ThemeTitleImagePatch
 {
     private static void Prefix(RogueThemeSelectContent __instance, Rog.Domain.RogueThemeModel __0)
-        => Plugin.Instance.Images.Bind(__instance.m_titleImage, __0.Id);
+    {
+        if (Hooks.Images.Active) Plugin.Instance.Images.Bind(__instance.m_titleImage, __0.Id);
+    }
 }
 [HarmonyPatch(typeof(RogueThemeBannerView), nameof(RogueThemeBannerView.Setup))]
 internal static class ThemeBannerImagePatch
 {
     private static void Prefix(RogueThemeBannerView __instance, Rog.Domain.RogueThemeModel __0)
-        => Plugin.Instance.Images.Bind(__instance.m_image, __0.Id);
+    {
+        if (Hooks.Images.Active) Plugin.Instance.Images.Bind(__instance.m_image, __0.Id);
+    }
 }
 [HarmonyPatch(typeof(RogueThemeTopPage), nameof(RogueThemeTopPage.Setup))]
 internal static class ThemeLogoImagePatch
 {
     private static void Prefix(RogueThemeTopPage __instance, Rog.Domain.RogueThemeModel __0)
-        => Plugin.Instance.Images.Bind(__instance.m_logoImage, __0.Id);
+    {
+        if (Hooks.Images.Active) Plugin.Instance.Images.Bind(__instance.m_logoImage, __0.Id);
+    }
 }

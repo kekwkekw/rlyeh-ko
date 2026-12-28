@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../runtime/Rlyeh.Localizer/HookGroup.cs" />
+    <Reference Include="$(LoaderDir)/0Harmony.dll;$(LoaderDir)/MonoMod*.dll;$(LoaderDir)/Mono.Cecil*.dll;$(LoaderDir)/Iced.dll" />
+  </ItemGroup>
+</Project>

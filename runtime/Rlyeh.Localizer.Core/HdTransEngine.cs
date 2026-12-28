@@ -18,6 +18,7 @@ public sealed class HdTransEngine : IDisposable
     private readonly FreeCall free;
     private readonly EndCall terminate;
     private bool disposed;
+    public string DictionaryDiagnostics { get; }
     public string Version { get; }
 
     public HdTransEngine(string libraryPath, string snapshotPath)
@@ -31,8 +32,8 @@ public sealed class HdTransEngine : IDisposable
         Version = Marshal.PtrToStringUTF8(Get<VersionCall>("hdTrans_Version")()) ?? "unknown";
         if (Get<Init>("hdTrans_Initialize")(Encoding.UTF8.GetBytes(Path.GetFullPath(snapshotPath) + "\0\0")) != 0)
             throw new InvalidOperationException("hdTrans initialization failed: " + Diagnostics());
-        string errors = Diagnostics();
-        if (!string.IsNullOrWhiteSpace(errors)) throw new InvalidOperationException("hdTrans dictionary diagnostics: " + errors);
+        // The C API reports recoverable dictionary errors separately from Init.
+        DictionaryDiagnostics = Diagnostics();
     }
 
     public string Translate(string text)
@@ -52,7 +53,7 @@ public sealed class HdTransEngine : IDisposable
     private string Diagnostics()
     {
         IntPtr output = IntPtr.Zero;
-        try { diagnostics(out output, out var size); return output == IntPtr.Zero ? "" : Marshal.PtrToStringUTF8(output, checked((int)size.ToUInt64())) ?? ""; }
+        try { if (diagnostics(out output, out var size) != 0) return "Dictionary diagnostics unavailable"; return output == IntPtr.Zero ? "" : Marshal.PtrToStringUTF8(output, checked((int)size.ToUInt64())) ?? ""; }
         finally { if (output != IntPtr.Zero) free(output); }
     }
     public void Dispose() { if (!disposed) { terminate(); disposed = true; } }

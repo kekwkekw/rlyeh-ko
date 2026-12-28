@@ -73,3 +73,11 @@ PowerShell 7으로 플러그인 속성, 빌드 커밋, 진단용 형식 포함 �
     python -B -X utf8 tools/verify_release.py <산출물폴더> <새검증폴더>
 
 검증 폴더에 풀린 설치본으로 설치·복구와 게임 실행을 시험합니다.
+
+### 후킹 장애 격리 검사
+
+Windows x64와 .NET 6 런타임에서 설치 패키지의 BepInEx core 경로를 지정합니다. 시험용 메서드에 대상 누락과 등록 도중 예외를 일으켜 같은 대상의 다른 소유자와 뒤쪽 기능이 유지되는지 검사합니다. 게임은 실행하지 않습니다.
+
+```powershell
+dotnet run --project tests/HookChecks -c Release "-p:LoaderDir=C:\Games\rlyehshoujotaix_cl\BepInEx\core"
+```

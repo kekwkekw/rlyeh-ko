@@ -248,15 +248,36 @@ public sealed class TranslationService
 
     // hdTrans can reload user files independently. After a live edit, avoid
     // serving or persisting engine output under the previous revision.
+    private static bool Metadata(string? name) =>
+        string.Equals(name, "desktop.ini", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(name, "Thumbs.db", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(name, ".DS_Store", StringComparison.OrdinalIgnoreCase);
+
+    private const string ConfigName = "hdtrans.config.yaml";
+    private static bool StockConfig(string user) =>
+        File.ReadAllText(Path.Combine(user, ConfigName)).Replace("\r\n", "\n") ==
+        "ehnd: false\nstrict_dict: true\nspeech_levels: auto\n";
+
     private FileSystemWatcher? WatchUserFiles(string user)
     {
         FileSystemWatcher? watcher = null;
         try
         {
             watcher = new FileSystemWatcher(user);
+            bool stock;
+            try { stock = StockConfig(user); } catch { stock = false; }
             void Invalidate(object sender, EventArgs args)
             {
                 if (inputsChanged) return;
+                if (args is FileSystemEventArgs file)
+                {
+                    if (Metadata(file.Name) && (file is not RenamedEventArgs rename || Metadata(rename.OldName))) return;
+                    if (stock && file.ChangeType == WatcherChangeTypes.Changed &&
+                        string.Equals(file.Name, ConfigName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        try { if (StockConfig(user)) return; } catch { /* suspend if uncertain */ }
+                    }
+                }
                 inputsChanged = true;
                 Warn("hdTrans inputs changed; translation cache suspended until restart");
             }
@@ -283,8 +304,8 @@ public sealed class TranslationService
             if (exactJson == null || catalogJson == null)
                 throw new InvalidDataException("Reviewed input unavailable");
             // Only stock inputs can reuse the v0.4.0 namespace.
-            if (Directory.EnumerateFileSystemEntries(user).Count() != 3 ||
-                File.ReadAllText(Path.Combine(user, "hdtrans.config.yaml")) != "ehnd: false\nstrict_dict: true\nspeech_levels: auto\n")
+            if (Directory.EnumerateFileSystemEntries(user).Count(p => !Metadata(Path.GetFileName(p)) || Directory.Exists(p)) != 3 ||
+                !StockConfig(user))
                 throw new InvalidDataException("Custom hdTrans inputs");
             using var input = File.OpenRead(dictionary);
             using var hasher = SHA256.Create();
@@ -318,7 +339,11 @@ public sealed class TranslationService
             }
             using var watcher = WatchUserFiles(user);
             using var engine = new HdTransEngine(Path.Combine(native, "hdTransEngine.dll"), dictionary);
-            string? cachePath = watcher == null ? null : CachePath(engine.Version, dictionary, exports, user);
+            string? cachePath = null;
+            if (!string.IsNullOrWhiteSpace(engine.DictionaryDiagnostics))
+                Warn("hdTrans dictionary diagnostics; translation cache memory only: " + engine.DictionaryDiagnostics);
+            else if (watcher != null)
+                cachePath = CachePath(engine.Version, dictionary, exports, user);
             exactJson = catalogJson = null;
             using var writer = new LocalJournal(cachePath,"translation cache",ReadCache,Warn);
             using var observations = new LocalJournal(Path.Combine(root,"cache","ui-observations.jsonl"),

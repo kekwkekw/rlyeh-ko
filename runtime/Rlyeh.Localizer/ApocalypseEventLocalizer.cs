@@ -207,12 +207,15 @@ internal sealed class ApocalypseEventLocalizer
 [HarmonyPatch(typeof(TMP_Typewriter), nameof(TMP_Typewriter.Play))]
 internal static class ApocalypseEventPlayPatch
 {
-    private static bool Prefix(TMP_Typewriter __instance) => Plugin.Instance.ApocalypseEvents.Play(__instance);
+    private static bool Prefix(TMP_Typewriter __instance) => !Hooks.Events.Active || Plugin.Instance.ApocalypseEvents.Play(__instance);
 }
 [HarmonyPatch(typeof(TMP_Typewriter), nameof(TMP_Typewriter.SkipToEnd))]
 internal static class ApocalypseEventSkipPatch
 {
-    private static void Prefix(TMP_Typewriter __instance) => Plugin.Instance.ApocalypseEvents.SkipPending(__instance);
+    private static void Prefix(TMP_Typewriter __instance)
+    {
+        if (Hooks.Events.Active) Plugin.Instance.ApocalypseEvents.SkipPending(__instance);
+    }
 }
 [HarmonyPatch]
 internal static class ApocalypseEventInputPatch
@@ -221,7 +224,10 @@ internal static class ApocalypseEventInputPatch
         AccessTools.Method(typeof(RogueEventStoryPage), nameof(RogueEventStoryPage.OnNextClick)),
         AccessTools.Method(typeof(RogueEventStoryPage), nameof(RogueEventStoryPage.OnMessageSkipClick)),
         AccessTools.Method(typeof(RogueEventStoryPage), nameof(RogueEventStoryPage.OnBackgroundClick)) };
-    private static void Prefix(RogueEventStoryPage __instance) => Plugin.Instance.ApocalypseEvents.SkipPending(__instance.m_typewriter);
+    private static void Prefix(RogueEventStoryPage __instance)
+    {
+        if (Hooks.Events.Active) Plugin.Instance.ApocalypseEvents.SkipPending(__instance.m_typewriter);
+    }
 }
 [HarmonyPatch]
 internal static class ApocalypseEventReplacePatch
@@ -229,5 +235,8 @@ internal static class ApocalypseEventReplacePatch
     private static System.Reflection.MethodBase[] TargetMethods() => new[] {
         AccessTools.Method(typeof(RogueEventStoryPage), nameof(RogueEventStoryPage.Setup)),
         AccessTools.Method(typeof(RogueEventStoryPage), nameof(RogueEventStoryPage.ContinuePlay)) };
-    private static void Prefix(RogueEventStoryPage __instance) => Plugin.Instance.ApocalypseEvents.Release(__instance);
+    private static void Prefix(RogueEventStoryPage __instance)
+    {
+        if (Hooks.Events.Active) Plugin.Instance.ApocalypseEvents.Release(__instance);
+    }
 }

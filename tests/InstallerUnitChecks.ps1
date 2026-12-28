@@ -178,13 +178,23 @@ try {
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dll)) | Out-Null
     [IO.File]::WriteAllText($dll,'fixture')
     [IO.File]::SetAttributes($dll,[IO.FileAttributes]::Hidden)
-    Expect-Error { Fixture Plan } 'Other plugin'
+    $secondDll = "$gameSpecial\BepInEx\plugins\more.dll"
+    [IO.File]::WriteAllText($secondDll,'fixture')
+    & "$pkgSpecial\Install.ps1" -Mode Plan -GameRoot $gameSpecial -WarningVariable warnings
+    $messages = $warnings -join ' '
+    Assert ($messages.Contains('more.dll') -and $messages.Contains('other.dll')) "Plan lists both conflicts ($messages)"
+    Expect-Error { Fixture Install } 'Other plugin'
+    [IO.File]::Delete($secondDll)
     [IO.File]::Delete($dll)
     $cfg = "$gameSpecial\doorstop_config.ini"
     [IO.File]::WriteAllText($cfg,'before')
     [IO.File]::SetAttributes($cfg,[IO.FileAttributes]::ReadOnly)
     try { Expect-Error { Fixture Install } 'Read-only target' }
     finally { [IO.File]::SetAttributes($cfg,[IO.FileAttributes]::Normal) }
+    $backups = "$gameSpecial\RlyehPatchBackups"
+    $abandoned = "$backups\.stage-0123456789abcdefabcd"
+    [IO.Directory]::CreateDirectory($abandoned) | Out-Null
+    [IO.File]::WriteAllText("$abandoned\manifest.json",'{')
     Fixture Install
     function Latest-Record {
         return (Get-ChildItem -LiteralPath "$gameSpecial\RlyehPatchBackups" -Recurse -Filter manifest.json | Sort-Object FullName -Descending | Select-Object -First 1).FullName
@@ -198,6 +208,38 @@ try {
     Assert ($first -ne $second) 'Separate backup per install'
     Expect-Error { Fixture Restore $first } 'newest receipt first'
     $saved = [IO.File]::ReadAllText($second)
+    [IO.File]::Move($second,"$second.saved")
+    Expect-Error { Fixture Restore $first } 'Missing recovery record'
+    Expect-Error { Fixture Install } 'Missing recovery record'
+    [IO.File]::Move("$second.saved",$second)
+    [IO.File]::WriteAllText($second,$saved.Replace('"installed"','"installing"'))
+    Expect-Error { Fixture Install } 'RESTORE.cmd'
+    [IO.File]::WriteAllText($second,'{')
+    Expect-Error { Fixture Install } 'Unreadable recovery record'
+    [IO.File]::WriteAllText($second,$saved.Replace('"installed"','"unknown"'))
+    Expect-Error { Fixture Install } 'Unknown recovery status'
+    [IO.File]::WriteAllText($second,$saved)
+    $other = "$work\moved"
+    Copy-Item -LiteralPath $gameSpecial -Destination $other -Recurse -Force
+    $tool = "$pkgSpecial\Install.ps1"
+    Expect-Error { & $tool -Mode Install -GameRoot $other } 'different game folder'
+    Expect-Error { & $tool -Mode Relink -GameRoot $other -PreviousRoot $other } 'PreviousRoot'
+    $movedCfg = "$other\doorstop_config.ini"
+    $original = [IO.File]::ReadAllBytes($movedCfg)
+    [IO.File]::WriteAllText($movedCfg,'modified')
+    Expect-Error { & $tool -Mode Relink -GameRoot $other -PreviousRoot $gameSpecial } 'Moved files differ'
+    [IO.File]::WriteAllBytes($movedCfg,$original)
+    & $tool -Mode Relink -GameRoot $other -PreviousRoot $gameSpecial
+    & $tool -Mode Restore -Receipt $second.Replace($gameSpecial,$other)
+    & $tool -Mode Restore -Receipt $first.Replace($gameSpecial,$other)
+    Assert ([IO.File]::ReadAllText($movedCfg) -eq 'before') 'Restore after confirmed relocation'
+    $backupIni = "$payload\winhttp.dll"
+    $contents = [IO.File]::ReadAllBytes($backupIni)
+    [IO.File]::Delete($backupIni)
+    Expect-Error { Fixture VerifyPackage } 'Missing package file'
+    [IO.File]::WriteAllText($backupIni,'bad')
+    Expect-Error { Fixture VerifyPackage } 'checksum mismatch'
+    [IO.File]::WriteAllBytes($backupIni,$contents)
     [IO.File]::WriteAllText($second,'{"schema":2}')
     Expect-Error { Fixture Restore $first } 'Newer installer required'
     [IO.File]::WriteAllText($second,$saved)
@@ -205,6 +247,17 @@ try {
     Fixture Restore $first
     Assert (![IO.File]::Exists("$gameSpecial\winhttp.dll") -and [IO.File]::ReadAllText($cfg) -eq 'before') 'Strict reverse recovery'
 
+    Fixture Install
+    $last = Latest-Record
+    $future = "$backups\20990101-010101-01234567"
+    [IO.Directory]::Move([IO.Path]::GetDirectoryName($last),$future)
+    [IO.File]::WriteAllText("$gameSpecial\winhttp.dll",'changed')
+    Fixture Install
+    $top = (Get-ChildItem -LiteralPath $backups -Directory -Filter '20990101-010101001-*' | Get-ChildItem -Filter manifest.json).FullName
+    Assert ($top.Contains('20990101-010101001-')) 'Clock rollback and old second precision'
+    Expect-Error { Fixture Restore "$future\manifest.json" } 'newest receipt first'
+    Fixture Restore $top
+    Assert ([IO.File]::ReadAllText("$gameSpecial\winhttp.dll") -eq 'changed') 'Newest rollback restores edited state'
     Write-Host "ALL $passed INSTALLER UNIT CHECKS PASSED ($($PSVersionTable.PSVersion))"
 } finally {
     if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }

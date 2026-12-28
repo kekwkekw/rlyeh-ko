@@ -41,6 +41,7 @@ internal static class SkillTextPatch
 {
     private static void Postfix(SkillData __instance, CharacterDataBase __0, ref string __result)
     {
+        if (!Hooks.Skills.Active) return;
 #if NATIVE_CATALOG_PROBE
         if (CatalogProbe.Running) return;
 #endif
@@ -58,6 +59,7 @@ internal static class AbilityTextPatch
 {
     private static void Postfix(AbilityData __instance, CharacterDataBase __0, ref string __result)
     {
+        if (!Hooks.Skills.Active) return;
 #if NATIVE_CATALOG_PROBE
         if (CatalogProbe.Running) return;
 #endif
@@ -74,6 +76,7 @@ internal static class SkillDiffTextPatch
 {
     private static void Postfix(SkillData __instance, SkillData __0, string __1, CharacterDataBase __2, ref string __result)
     {
+        if (!Hooks.Skills.Active) return;
 #if NATIVE_CATALOG_PROBE
         if (CatalogProbe.Running) return;
 #endif
@@ -93,6 +96,7 @@ internal static class AbilityDiffTextPatch
 {
     private static void Postfix(AbilityData __instance, AbilityData __0, string __1, CharacterDataBase __2, ref string __result)
     {
+        if (!Hooks.Skills.Active) return;
 #if NATIVE_CATALOG_PROBE
         if (CatalogProbe.Running) return;
 #endif

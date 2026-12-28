@@ -16,6 +16,7 @@ internal static class GachaConfirmText
     }
     private static void Postfix(GachaDrawConfirmPage __instance)
     {
+        if (!Hooks.Gacha.Active) return;
         var ui = Plugin.Instance.Ui;
         if (ui == null || !Plugin.Instance.Mode.Enabled) return;
         string? name = __instance.m_gachaButton?.CostWallet?.DisplayName;

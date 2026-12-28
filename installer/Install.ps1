@@ -2,9 +2,10 @@
 # Windows PowerShell 5.1 and PowerShell 7. No download, game launch or global setting change.
 [CmdletBinding()]
 param(
-    [ValidateSet('VerifyPackage','Plan','Install','Restore')][string]$Mode = 'VerifyPackage',
+    [ValidateSet('VerifyPackage','Plan','Install','Restore','Relink')][string]$Mode = 'VerifyPackage',
     [string]$GameRoot,
-    [string]$Receipt
+    [string]$Receipt,
+    [string]$PreviousRoot
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
@@ -232,19 +233,106 @@ function Check-Schema($Value,[string]$Path) {
     if ($Value.schema -gt 1) { throw "Newer installer required for schema $($Value.schema): $Path" }
     if ($Value.schema -ne 1) { throw "Unsupported schema: $Path" }
 }
-function Active-Receipts([string]$Game) {
+function Read-Receipt([string]$Path) {
+    try { $rec = [IO.File]::ReadAllText($Path) | ConvertFrom-Json -ErrorAction Stop }
+    catch { throw "Unreadable recovery record. Recover the original manifest.json before continuing: $Path. $_" }
+    if (!$rec -or !$rec.PSObject.Properties['schema']) { throw "Missing recovery schema: $Path" }
+    Check-Schema $rec $Path
+    if (!$rec.PSObject.Properties['status'] -or $rec.status -notin @('installed','installing','restored')) {
+        throw "Unknown recovery status. Check the original record: $Path"
+    }
+    if ($rec.status -eq 'restored') { return $rec }
+    foreach ($key in @('package','gameRoot','files')) {
+        if (!$rec.PSObject.Properties[$key] -or !$rec.$key) { throw "Missing recovery field $key in $Path" }
+    }
+    $seen = @{}
+    foreach ($entry in $rec.files) {
+        if (!(Allowed $entry.path) -or $seen.ContainsKey($entry.path)) { throw "Invalid recovery path or incompatible layout. Use the matching or newer installer: $Path" }
+        if (!$entry.after -or $entry.after -notmatch '^[a-f0-9]{64}$' -or ($null -ne $entry.before -and $entry.before -notmatch '^[a-f0-9]{64}$')) { throw "Invalid receipt hashes: $Path" }
+        $seen[$entry.path] = $true
+    }
+    return $rec
+}
+function Backup-Time([string]$Id) {
+    $stamp = $Id -replace '-[a-fA-F0-9]{8}$',''
+    try {
+        return [datetime]::ParseExact($stamp,[string[]]@('yyyyMMdd-HHmmssfff','yyyyMMdd-HHmmss'),[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::None)
+    } catch { throw "Invalid backup timestamp. Restore the original folder name: $Id" }
+}
+function New-BackupId($Active) {
+    $now = Get-Date
+    if ($Active.Count) {
+        $latest = Backup-Time $Active[0].id
+        if ($now.Ticks -lt $latest.Ticks + [timespan]::TicksPerMillisecond) {
+            try { $now = $latest.AddMilliseconds(1) }
+            catch { throw 'Backup timestamp out of range. Check the latest record.' }
+            Write-Warning 'Clock behind latest receipt. Continuing in recovery order.'
+        }
+    }
+    return $now.ToString('yyyyMMdd-HHmmssfff',[Globalization.CultureInfo]::InvariantCulture) + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
+}
+function Active-Receipts([string]$Game,[switch]$Moving) {
     $root = Safe-Path $Game 'RlyehPatchBackups'
     if (![IO.Directory]::Exists($root)) { return }
-    foreach ($dir in (Get-ChildItem -LiteralPath $root -Force -Directory | Sort-Object Name -Descending)) {
+    $records = foreach ($dir in (Get-ChildItem -LiteralPath $root -Force -Directory)) {
+        if ($dir.Name -match '^\.stage-[a-f0-9]{20}$') { continue }
+        $numbered = $dir.Name -match '^\d{8}-\d{6}(?:\d{3})?-[a-f0-9]{8}$'
         $mp = Safe-Path $root ($dir.Name + '/manifest.json')
-        if (!(Test-Path -LiteralPath $mp -PathType Leaf)) { continue }
-        $rec = Get-Content -LiteralPath $mp -Raw -Encoding UTF8 | ConvertFrom-Json
-        Check-Schema $rec $mp
+        if (!(Test-Path -LiteralPath $mp -PathType Leaf)) {
+            if ($numbered) { throw "Missing recovery record. Restore the original manifest.json or verify this was an abandoned preparation before moving it outside the backup folder: $mp" }
+            continue
+        }
+        $rec = Read-Receipt $mp
         if ($rec.status -eq 'restored') { continue }
-        if ($rec.status -notin @('installed','installing') -or $rec.gameRoot -ne $Game -or
-            $dir.Name -notmatch '^\d{8}-\d{6}(?:\d{3})?-[a-f0-9]{8}$') { throw "Check recovery record: $mp" }
-        [pscustomobject]@{ id=$dir.Name; path=$mp; package=$rec.package; status=$rec.status; count=@($rec.files).Count }
+        if (!$numbered) { throw "Unexpected backup folder name. Restore the original folder name: $mp" }
+        $stamp = Backup-Time $dir.Name
+        if (!$Moving -and $rec.gameRoot -ne $Game) { throw "Receipt belongs to a different game folder: $($rec.gameRoot) -> $Game. If moved, run Install.ps1 -Mode Relink -GameRoot '$Game'." }
+        [pscustomobject]@{ id=$dir.Name; stamp=$stamp; path=$mp; package=$rec.package; status=$rec.status; count=@($rec.files).Count }
     }
+    # Culture-sensitive name sorting can put a legacy seconds-only ID ahead
+    # of a millisecond ID in the same second.
+    $records | Sort-Object stamp,id -Descending
+}
+function Connect-Receipts([string]$Game) {
+    $active = @(Active-Receipts $Game -Moving)
+    $pending = @{}
+    $latest = @{}
+    $old = $null
+    foreach ($item in $active) {
+        $rec = Read-Receipt $item.path
+        if ($rec.gameRoot -ne $Game) {
+            if ($old -and $rec.gameRoot -ne $old) { throw 'Multiple original game roots. Check the backup history.' }
+            $old = $rec.gameRoot
+            $pending[$item.path] = $rec
+        }
+        foreach ($entry in $rec.files) {
+            if ($entry.before) {
+                $copy = Safe-Path ([IO.Path]::GetDirectoryName($item.path)) ('before/' + $entry.path)
+                if ((Hash $copy) -ne $entry.before) { throw "Invalid backup: $copy" }
+            }
+            # Each path may have been updated by more than one release.
+            if ($latest.ContainsKey($entry.path)) { continue }
+            $latest[$entry.path] = $true
+            $current = Hash (Safe-Path $Game $entry.path)
+            if ($current -ne $entry.after -and !($rec.status -eq 'installing' -and $current -eq $entry.before)) {
+                throw "Moved files differ from latest recovery state. Preserve changes before relinking: $($entry.path)"
+            }
+        }
+    }
+    if (!$pending.Count) { Write-Host 'No moved recovery records.'; return }
+    Write-Host "Relink $($pending.Count) active recovery records: $old -> $Game"
+    if ($PreviousRoot) {
+        if ($PreviousRoot.Replace('/','\').TrimEnd('\') -ne $old) { throw 'PreviousRoot does not match the recorded path.' }
+    } elseif ((Read-Host 'Confirm these moved backups belong to this game. Type RELINK') -ine 'RELINK') {
+        throw 'Relink cancelled'
+    }
+    # Atomic per file. A retry also accepts records already relinked here.
+    foreach ($path in $pending.Keys) {
+        $rec = $pending[$path]
+        $rec.gameRoot = $Game
+        Save-Receipt $rec $path
+    }
+    Write-Host 'Recovery records relinked. No game files changed.'
 }
 function Select-RestoreReceipt([string]$Game) {
     $backupRoot = Safe-Path $Game 'RlyehPatchBackups'
@@ -292,7 +380,9 @@ function Verify-Package {
             Write-Warning 'Internet mark detected. Verify the ZIP and publisher, then use ZIP Properties > Unblock and extract again if needed.'
             $marked = $true
         }
-        if ((Hash $path) -ne $file.sha256) { throw "Package checksum mismatch: $($file.path)" }
+        $digest = Hash $path
+        if (!$digest) { throw "Missing package file. Extract the whole ZIP to a new folder and check antivirus quarantine: $($file.path)" }
+        if ($digest -ne $file.sha256) { throw "Package checksum mismatch. Verify the original ZIP against SHA256SUMS.txt and extract again: $($file.path)" }
         if ((Get-Item -LiteralPath $path).Length -ne $file.size) { throw "Package size mismatch: $($file.path)" }
         if ($file.path.StartsWith('payload/') -and !(Allowed $file.path.Substring(8))) { throw "Unexpected payload path: $($file.path)" }
     }
@@ -320,18 +410,19 @@ if ($Mode -eq 'Restore') {
         $Receipt = Select-RestoreReceipt $GameRoot
     }
     $Receipt = (Resolve-Path -LiteralPath $Receipt).Path
-    $record = Get-Content -LiteralPath $Receipt -Raw -Encoding UTF8 | ConvertFrom-Json
-    Check-Schema $record $Receipt
-    if (!$GameRoot) { $GameRoot = $record.gameRoot }
+    $record = Read-Receipt $Receipt
+    if (!$GameRoot) {
+        $GameRoot = [IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($Receipt)))
+    }
 }
 if (!$GameRoot) { $GameRoot = Select-GameRoot }
 $GameRoot = (Resolve-Path -LiteralPath $GameRoot).Path.TrimEnd('\')
 if (!(Test-Path -LiteralPath (Safe-Path $GameRoot 'rlyehshoujotaix_cl.exe') -PathType Leaf)) { throw 'Wrong game folder' }
 $pkgFull = [IO.Path]::GetFullPath($PackageRoot).TrimEnd('\')
-if ($Mode -ne 'Restore' -and ($pkgFull.Equals($GameRoot, [StringComparison]::OrdinalIgnoreCase) -or $pkgFull.StartsWith($GameRoot + '\', [StringComparison]::OrdinalIgnoreCase))) {
+if ($Mode -notin @('Restore','Relink') -and ($pkgFull.Equals($GameRoot, [StringComparison]::OrdinalIgnoreCase) -or $pkgFull.StartsWith($GameRoot + '\', [StringComparison]::OrdinalIgnoreCase))) {
     throw "Installer package is inside the game folder ($GameRoot). Extract the ZIP into a new folder outside the game folder (for example C:\rlyeh-ko) and run INSTALL.cmd from there."
 }
-if ($Mode -ne 'Restore') {
+if ($Mode -notin @('Restore','Relink')) {
     if ($GameRoot.StartsWith($pkgFull + '\payload\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Move the game outside the payload folder.' }
     $manifest = Verify-Package
 }
@@ -339,8 +430,13 @@ while ($Mode -ne 'Plan' -and (Get-Process -Name 'rlyehshoujotaix_cl' -ErrorActio
     if (!$interactive -or (Read-Host 'Close the game first. Type Y to retry') -ine 'Y') { throw 'Close the game first' }
 }
 
+if ($Mode -eq 'Relink') {
+    $lock = Open-OperationLock $GameRoot
+    try { Connect-Receipts $GameRoot } finally { $lock.Dispose() }
+    return
+}
 if ($Mode -eq 'Restore') {
-    if ($GameRoot -ne $record.gameRoot) { throw 'Receipt belongs to a different game folder' }
+    if ($GameRoot -ne $record.gameRoot) { throw "Receipt belongs to a different game folder: $($record.gameRoot) -> $GameRoot. If moved, run Install.ps1 -Mode Relink -GameRoot '$GameRoot'." }
     $backup = Split-Path $Receipt -Parent
     $backupRoot = Safe-Path $GameRoot 'RlyehPatchBackups'
     if (!$Receipt.StartsWith($backupRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Receipt must stay in its original backup folder' }
@@ -349,14 +445,9 @@ if ($Mode -eq 'Restore') {
         $active = @(Active-Receipts $GameRoot)
         if (!$active.Count) { throw 'No active recovery receipt' }
         if ($Receipt -ne $active[0].path) { throw "Restore newest receipt first: $($active[0].path)" }
-        $record = Get-Content -LiteralPath $Receipt -Raw -Encoding UTF8 | ConvertFrom-Json
-        Check-Schema $record $Receipt
-        if ($GameRoot -ne $record.gameRoot -or !@($record.files).Count) { throw 'Invalid receipt' }
-        $seen = @{}
+        $record = Read-Receipt $Receipt
+        if ($GameRoot -ne $record.gameRoot -or $record.status -eq 'restored') { throw 'Invalid receipt' }
         foreach ($entry in $record.files) {
-            if (!(Allowed $entry.path) -or $seen.ContainsKey($entry.path)) { throw 'Invalid recovery path or incompatible layout. Use the matching or newer installer.' }
-            if ($entry.after -notmatch '^[a-f0-9]{64}$' -or ($null -ne $entry.before -and $entry.before -notmatch '^[a-f0-9]{64}$')) { throw 'Invalid receipt hashes' }
-            $seen[$entry.path] = $true
             $current = Hash (Safe-Path $GameRoot $entry.path)
             if ($current -ne $entry.before -and $current -ne $entry.after) { throw "File changed since installation; preserve it before recovery: $($entry.path)" }
             if ($entry.before -and (Hash (Safe-Path $backup ('before/' + $entry.path))) -ne $entry.before) { throw "Invalid backup: $($entry.path)" }
@@ -382,16 +473,22 @@ if ($Mode -eq 'Restore') {
 if (Test-Path -LiteralPath (Safe-Path $GameRoot 'BepInEx/core/XUnity.Common.dll')) {
     Write-Warning 'Legacy XUnity.Common.dll found in core. Check old translator files; none will be removed.'
 }
+$conflicts = @()
 foreach ($folder in @('BepInEx/plugins','BepInEx/patchers')) {
     $path = Safe-Path $GameRoot $folder
     if (Test-Path -LiteralPath $path) {
         foreach ($dll in Get-ChildItem -LiteralPath $path -Filter '*.dll' -Recurse -File -Force) {
             $relative = $dll.FullName.Substring($GameRoot.Length + 1).Replace('\','/')
             if ($relative -notin @('BepInEx/plugins/Rlyeh.Localizer/Rlyeh.Localizer.dll','BepInEx/plugins/Rlyeh.Localizer/Rlyeh.Localizer.Core.dll','BepInEx/plugins/Rlyeh.Localizer/native/hdTransEngine.dll')) {
-                throw "Other plugin found. Back up/remove the old patch before installing: $relative"
+                $conflicts += $relative
             }
         }
     }
+}
+if ($conflicts.Count) {
+    $msg = "Other plugin files found. Installation blocked until conflicting DLLs are backed up outside the game: " + ($conflicts -join ', ')
+    if ($Mode -ne 'Plan') { throw $msg }
+    Write-Warning $msg
 }
 try {
     $config = Safe-Path $GameRoot 'BepInEx/config/local.rlyeh.korean.cfg'
@@ -402,35 +499,44 @@ try {
         }
     }
  } catch { Write-Warning "Optional Dictionary setting unavailable. Config preserved. $_" }
-$files = @($manifest.files | Where-Object {$_.path.StartsWith('payload/')} | ForEach-Object {
-    $relative = $_.path.Substring(8)
-    [pscustomobject]@{path=$relative;before=(Hash (Safe-Path $GameRoot $relative));after=$_.sha256}
-})
-$changed = @($files | Where-Object {$_.before -ne $_.after})
-foreach ($entry in $changed) {
-    if ($entry.before -and $entry.path -like '*/native/hdtrans-data/user/*') {
-        Write-Warning "Existing dictionary input differs. Install will back up and replace $($entry.path)"
-    }
-}
-Write-Host "Plan: $($files.Count) managed files; $($changed.Count) will change."
-if ($Mode -eq 'Plan' -or !$changed.Count) { return }
-$backupRoot = Safe-Path $GameRoot 'RlyehPatchBackups'
-$lock = Open-OperationLock $GameRoot
+# Plan is read-only. Install snapshots the targets under the same lock as
+# the commit. Still verify each changed target immediately before writing.
+$lock = $null
 try {
-    $active = @(Active-Receipts $GameRoot)
-    if ($active.Count -and $active[0].status -eq 'installing') { throw "Resolve incomplete installation first: $($active[0].path)" }
-    # Recheck after acquiring the lock; another installer must not invalidate our plan.
-    foreach ($entry in $files) { if ((Hash (Safe-Path $GameRoot $entry.path)) -ne $entry.before) { throw 'Game files changed during planning' } }
-    $id = (Get-Date -Format 'yyyyMMdd-HHmmssfff') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8)
-    $backup = Safe-Path $backupRoot $id
-    if ($active.Count -and $id.Substring(0,18) -le ($active[0].id -split '-[a-f0-9]{8}$')[0]) { throw 'Check system clock and retry; backup order uncertain.' }
-    $Receipt = Safe-Path $backup 'manifest.json'
-    Check-Targets $changed $GameRoot $backup $Receipt $false
+    if ($Mode -eq 'Install') {
+        $lock = Open-OperationLock $GameRoot
+        $active = @(Active-Receipts $GameRoot)
+        foreach ($item in $active) {
+            if ($item.status -eq 'installing') { throw "Resolve incomplete installation first. Run RESTORE.cmd newest first through this record: $($item.path)" }
+        }
+    }
+    $files = @($manifest.files | Where-Object {$_.path.StartsWith('payload/')} | ForEach-Object {
+        $relative = $_.path.Substring(8)
+        [pscustomobject]@{path=$relative;before=(Hash (Safe-Path $GameRoot $relative));after=$_.sha256}
+    })
+    $changed = @($files | Where-Object {$_.before -ne $_.after})
     foreach ($entry in $changed) {
-        if ($entry.before) { Atomic-Copy (Safe-Path $GameRoot $entry.path) (Safe-Path $backup ('before/' + $entry.path)) $entry.before }
+        if ($entry.before -and $entry.path -like '*/native/hdtrans-data/user/*') {
+            Write-Warning "Existing dictionary input differs. Install will back up and replace $($entry.path)"
+        }
+    }
+    Write-Host "Plan: $($files.Count) managed files; $($changed.Count) will change."
+    if ($Mode -eq 'Plan' -or !$changed.Count) { return }
+    $backupRoot = Safe-Path $GameRoot 'RlyehPatchBackups'
+    $id = New-BackupId $active
+    $backup = Safe-Path $backupRoot $id
+    $Receipt = Safe-Path $backup 'manifest.json'
+    # A staging name has the same length as the published backup ID. Even a
+    # process crash here cannot leave a numbered folder without a receipt.
+    $stage = Safe-Path $backupRoot ('.stage-' + [guid]::NewGuid().ToString('N').Substring(0,20))
+    $pending = Safe-Path $stage 'manifest.json'
+    Check-Targets $changed $GameRoot $stage $pending $false
+    foreach ($entry in $changed) {
+        if ($entry.before) { Atomic-Copy (Safe-Path $GameRoot $entry.path) (Safe-Path $stage ('before/' + $entry.path)) $entry.before }
     }
     $record = [pscustomobject]@{schema=1;package=$manifest.version;gameRoot=$GameRoot;status='installing';files=$changed}
-    Save-Receipt $record $Receipt
+    Save-Receipt $record $pending
+    Retry-IO { [IO.Directory]::Move($stage,$backup) }
     Write-Host "Recovery receipt: $Receipt"
     foreach ($entry in $changed) {
         $target = Safe-Path $GameRoot $entry.path
@@ -441,4 +547,4 @@ try {
     $record.status = 'installed'
     Complete-Receipt $record $Receipt
     Write-Host 'Installed. Start the game with your normal DMM launcher.'
-} finally { $lock.Dispose() }
+} finally { if ($null -ne $lock) { $lock.Dispose() } }
